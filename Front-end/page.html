@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>YOFI | Início</title>
+
+<link rel="stylesheet" href="dashboard.css">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</head>
+
+<body>
+
+<!-- ========================================================= -->
+<!-- BARRA LATERAL -->
+<!-- ========================================================= -->
+
+<aside id="sidebar" class="sidebar">
+
+    <!-- LOGO -->
+    <div class="sidebar-logo">
+
+        <a href="#">
+
+            <img
+                src="../Imagens-Audios/homepage/yofi-logo.png"
+                alt="YOFI"
+                class="logo-img"
+            >
+
+            <span class="logo-text">
+                YOFI
+            </span>
+
+        </a>
+
+    </div>
+
+
+    <!-- USUÁRIO -->
+    <div class="sidebar-user">
+        <div class="userWarper"> 
+        <img
+            id="usuarioImagem"
+            src="usuarioGenerico.png"
+            alt="Usuário"
+            class="usuario-imagem"
+        > </div>
+        
+        <div class="user-info">
+
+            <strong id="usuarioNome">
+                Usuário
+            </strong>
+
+            <span id="usuarioEmail">
+                email@email.com
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- NAVEGAÇÃO -->
+    <!-- ===================================================== -->
+
+        <nav class="sidebar-nav">
+
+            <!-- RESUMO -->
+
+            <a
+                href="https://luiscript-ed.github.io/YOFI/Front-end/Inicial/page.html"
+                class="sidebar-link active"
+             >
+
+                <img
+                    src="../Imagens-Audios/homepage/resumo.png"
+                    alt="Resumo"
+                    class="nav-icon"
+                >
+
+                <span>
+                    Resumo
+                </span>
+
+            </a>
+
+            <div class="sidebar-section-title">
+                Cadastrar
+            </div>
+
+            <!-- CONTAS -->
+
+            <a
+                href="https://luiscript-ed.github.io/YOFI/Front-end/contas/conta.html"
+                class="sidebar-link"
+             >
+
+                <img
+                    src="../Imagens-Audios/homepage/contas.png"
+                    alt="Contas"
+                    class="nav-icon"
+                >
+
+                <span>
+                    Contas
+                </span>
+
+            </a>
+
+
+            <!-- CARTÕES -->
+
+            <a
+                href="https://luiscript-ed.github.io/YOFI/Front-end/cartoes/cartoes.html"
+                class="sidebar-link"
+             >
+
+                <img
+                    src="../Imagens-Audios/homepage/cartoes.png"
+                    alt="Cartões"
+                    class="nav-icon"
+                >
+
+                <span>
+                    Cartões
+                </span>
+
+            </a>
+
+
+            <!-- TRANSAÇÕES -->
+
+            <a
+                href="https://luiscript-ed.github.io/YOFI/Front-end/forms/form.html"
+                class="sidebar-link"
+             >
+
+                <img
+                    src="../Imagens-Audios/homepage/transac.png"
+                    alt="Transações"
+                    class="nav-icon"
+                >
+
+                <span>
+                    Transações
+                </span>
+
+            </a>
+
+            <div class="sidebar-section-title">
+                Planejar
+            </div>
+
+            <!-- PREVISÃO -->
+
+            <a
+                href="https://luiscript-ed.github.io/YOFI/Front-end/previsao/financeira.html"
+                class="sidebar-link"
+             >
+
+                <img
+                    src="../Imagens-Audios/homepage/previsao.png"
+                    alt="Previsão Financeira"
+                    class="nav-icon"
+                >
+
+                <span>
+                    Previsão Financeira
+                </span>
+
+            </a>
+
+            <!-- OBJETIVOS -->
+
+            <a
+                href="https://luiscript-ed.github.io/YOFI/Front-end/Objetivos/objetivos.html"
+                class="sidebar-link"
+             >
+
+                <img
+                    src="../Imagens-Audios/homepage/metas.png"
+                    alt="Objetivos"
+                    class="nav-icon"
+                >
+
+                <span>
+                    Objetivos
+                </span>
+
+            </a>
+
+
+            <!-- ORÇAMENTOS -->
+
+            <a
+                href="https://luiscript-ed.github.io/YOFI/Front-end/orcamentos/orcamento.html"
+                class="sidebar-link"
+             >
+
+                <img
+                    src="../Imagens-Audios/homepage/orca.png"
+                    alt="Orçamentos"
+                    class="nav-icon"
+                >
+
+                <span>
+                    Orçamentos
+                </span>
+
+            </a>
+
+            <!-- COFRINHO -->
+
+            <a
+                href="https://luiscript-ed.github.io/YOFI/Front-end/cofrinhos/cofrinho.html"
+                class="sidebar-link"
+             >
+
+                <img
+                    src="../Imagens-Audios/homepage/cofrinho.png"
+                    alt="Cofrinho"
+                    class="nav-icon"
+                >
+
+                <span>
+                    Cofrinho
+                </span>
+
+            </a>
+
+            <div class="sidebar-section-title">
+                Analisar
+            </div>
+
+            <!-- MYA -->
+
+            <a
+                href="https://luiscript-ed.github.io/YOFI/Front-end/Mya/Ia.html"
+                class="sidebar-link"
+             >
+
+                <img
+                    src="../Imagens-Audios/MYA.png"
+                    alt="MYA"
+                    class="nav-icon"
+                >
+
+                <span>
+                    MYA
+                </span>
+
+            </a>
+
+            <!-- GRÁFICOS -->
+
+            <a
+                href="https://luiscript-ed.github.io/YOFI/Front-end/graficos/grafico.html"
+                class="sidebar-link"
+             >
+
+                <img
+                    src="../Imagens-Audios/homepage/graf.png"
+                    alt="Gráficos"
+                    class="nav-icon"
+                >
+
+                <span>
+                    Gráficos
+                </span>
+
+            </a>
+
+
+            <!-- CATEGORIAS -->
+
+            <a
+                href="https://luiscript-ed.github.io/YOFI/Front-end/categorias/categoria.html"
+                class="sidebar-link"
+             >
+
+                <img
+                    src="../Imagens-Audios/homepage/categorias.png"
+                    alt="Categorias"
+                    class="nav-icon"
+                >
+
+                <span>
+                    Categorias
+                </span>
+
+            </a>
+
+
+            <!-- CALENDÁRIO -->
+
+            <a
+                href="https://luiscript-ed.github.io/YOFI/Front-end/calendario/agenda.html"
+                class="sidebar-link"
+             >
+
+                <img
+                    src="../Imagens-Audios/homepage/calendario.png"
+                    alt="Calendário"
+                    class="nav-icon"
+                >
+
+                <span>
+                    Calendário
+                </span>
+
+            </a>
+
+
+            <hr class="sidebar-divider">
+
+
+            <!-- CONQUISITAS -->
+
+            <a
+                href="https://luiscript-ed.github.io/YOFI/Front-end/conquistas/conquista.html"
+                class="sidebar-link"
+             >
+
+                <img
+                    src="../Imagens-Audios/homepage/conquista.png"
+                    alt="Conquistas"
+                    class="nav-icon"
+                >
+
+                <span>
+                    Conquistas
+                </span>
+
+            </a>
+
+            <!-- IMPORTAR/EXPORTAR -->
+
+            <a
+                href="https://luiscript-ed.github.io/YOFI/Front-end/importar/exportar.html"
+                class="sidebar-link"
+             >
+
+                <img
+                    src="../Imagens-Audios/homepage/import.png"
+                    alt="Importar/Exportar"
+                    class="nav-icon"
+                >
+
+                <span>
+                    Importar/Exportar
+                </span>
+
+            </a>
+
+            <!-- CONFIGURAÇÕES -->
+
+            <a
+                href="https://luiscript-ed.github.io/YOFI/Front-end/configuracoes/config.html"
+                class="sidebar-link"
+             >
+
+                <img
+                    src="../Imagens-Audios/homepage/configura.png"
+                    alt="Configurações"
+                    class="nav-icon"
+                >
+
+                <span>
+                    Configurações
+                </span>
+
+            </a>
+
+
+            <!-- SOBRE -->
+
+            <a
+                href="https://luiscript-ed.github.io/YOFI/Front-end/Recursos/Pagina.html"
+                class="sidebar-link"
+             >
+
+                <img
+                    src="../Imagens-Audios/homepage/sobre.png"
+                    alt="Sobre"
+                    class="nav-icon"
+                >
+
+                <span>
+                    Sobre / Recursos
+                </span>
+
+            </a>
+
+
+            <!-- VISUALIZAÇÃO -->
+
+            <a
+                class="sidebar-link"
+                id="alterarModo"
+             >
+
+                <img
+                    src="../Imagens-Audios/homepage/visualiza.png"
+                    alt="Alterar visualização"
+                    class="nav-icon"
+                >
+
+                <span>
+                    Alterar visualização
+                </span>
+
+            </a>
+
+        </nav>
+
+</aside>
+
+<img alt="GIF MYA"class="MYAload" src="../Imagens-Audios/loadings/myaLoad.gif"> 
+
+
+<!-- Pagina Principal -->
+
+<div class="DashBoardPageOne"> 
+    
+    <div class="app">
+
+
+        <!-- ===================================================== -->
+        <!-- NAVBAR SUPERIOR -->
+        <!-- ===================================================== -->
+
+        <header class="topbar">
+
+
+            <!-- BOTÃO MENU -->
+            <button
+                id="menuBtn"
+                class="menu-btn"
+                aria-label="Abrir menu"
+            >
+                ☰
+            </button>
+
+
+            <!-- LOGO / NOME -->
+            <div class="topbar-logo">
+                RESUMO FINANCEIRO
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- MÊS -->
+            <!-- ================================================= -->
+
+            <div class="month-selector">
+
+                <button
+                    id="mesAnterior"
+                    class="month-btn"
+                    aria-label="Mês anterior"
+                >
+                    ‹
+                </button>
+
+                <div class="month-info">
+
+                    <span id="mesAtual">
+                        Agosto
+                    </span>
+
+                    <small id="anoAtual">
+                        2026
+                    </small>
+
+                </div>
+
+                <button
+                    id="proximoMes"
+                    class="month-btn"
+                    aria-label="Próximo mês"
+                >
+                    ›
+                </button>
+
+            </div>
+
+
+            <!-- NOTIFICAÇÕES -->
+            <div class="notification-container">
+
+                <button
+                    class="notification-btn"
+                    aria-label="Notificações"
+                >
+
+                    🔔
+
+                    <span id="notificationCount">
+                        0
+                    </span>
+
+                </button>
+
+
+                <div
+                    id="notificationPanel"
+                    class="notification-panel hidden"
+                >
+
+                    <h3>
+                        Notificações
+                    </h3>
+
+                    <div id="notificationList">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ===================================================== -->
+        <!-- CONTEÚDO -->
+        <!-- ===================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- ================================================= -->
+            <!-- RESUMO DO MÊS -->
+            <!-- ================================================= -->
+
+            <section class="month-summary">
+
+
+                <div class="summary-card">
+
+                    <span>
+                        Saldo Atual
+                    </span>
+
+                    <strong id="saldo">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span>
+                        Receitas
+                    </span>
+
+                    <strong id="ganhos">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span>
+                        Despesas
+                    </span>
+
+                    <strong id="gastos">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ================================================= -->
+            <!-- CONTAS -->
+            <!-- ================================================= -->
+
+            <section
+                id="contas"
+                class="dashboard-section accounts-section"
+                >
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Contas
+                        </h2>
+
+                        <p>
+                            Acompanhe seus principais recursos financeiros.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="accounts-grid">
+
+
+                    <!-- INVESTIMENTOS -->
+                    <div class="account-card">
+
+                        <div class="account-icon">
+
+                            <img
+                                src="../Imagens-Audios/homepage/investi.png"
+                                alt="Investimentos"
+                            >
+
+                        </div>
+
+                        <div class="account-info">
+
+                            <span>
+                                Investimentos
+                            </span>
+
+                            <strong id="investimentos">
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CARTEIRA -->
+                    <div class="account-card">
+
+                        <div class="account-icon">
+
+                            <img
+                                src="../Imagens-Audios/homepage/carteira.png"
+                                alt="Carteira"
+                            >
+
+                        </div>
+
+                        <div class="account-info">
+
+                            <span>
+                                Minha carteira
+                            </span>
+
+                            <strong id="carteira">
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONTA CORRENTE -->
+                    <div class="account-card">
+
+                        <div class="account-icon">
+
+                            <img
+                                src="../Imagens-Audios/homepage/corrente.png"
+                                alt="Conta Corrente"
+                            >
+
+                        </div>
+
+                        <div class="account-info">
+
+                            <span>
+                                Minha conta corrente
+                            </span>
+
+                            <strong id="contaCorrente">
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+            <!-- ================================================= -->
+            <!-- CARTÕES -->
+            <!-- ================================================= -->
+
+        <section
+            id="cartoes"
+            class="dashboard-section accounts-section"
+            >
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                    Cartões
+                    </h2>
+
+                    <p>
+                        Acompanhe seus cartões de crédito.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="accounts-grid"
+                id="lista-cartoes"
+            >
+
+            </div>
+
+        </section>
+
+            <!-- ================================================= -->
+            <!-- ECONOMIA MENSAL -->
+            <!-- ================================================= -->
+
+            <section
+                class="dashboard-section economia-section"
+                >
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Economia Mensal
+                        </h2>
+
+                        <p>
+                            Veja quanto da sua renda está sendo preservada.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="economia-card">
+
+
+                    <!-- RECEITAS CONSIDERADAS -->
+                    <div class="economia-info">
+
+                        <span>
+                            Receitas consideradas
+                        </span>
+
+                        <strong id="economiaReceitas">
+                            R$ 0,00
+                        </strong>
+
+                    </div>
+
+
+                    <!-- DESPESAS CONSIDERADAS -->
+                    <div class="economia-info">
+
+                        <span>
+                            Despesas consideradas
+                        </span>
+
+                        <strong id="economiaDespesas">
+                            R$ 0,00
+                        </strong>
+
+                    </div>
+
+
+                    <!-- PROGRESSO -->
+                    <div class="economia-progress-area">
+
+                        <div class="economia-progress-header">
+
+                            <span>
+                                Taxa de economia
+                            </span>
+
+                            <strong id="taxaEconomia">
+                                0%
+                            </strong>
+
+                        </div>
+
+
+                        <div
+                            class="economia-progress"
+                            aria-label="Taxa de economia"
+                        >
+
+                            <div
+                                id="economiaProgressBar"
+                                class="economia-progress-fill"
+                            >
+                            </div>
+
+                        </div>
+
+
+                        <div class="economia-saved">
+
+                            <span>
+                                Valor economizado
+                            </span>
+
+                            <strong id="valorEconomizado">
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================================================= -->
+            <!-- GRÁFICO DE DESPESAS POR CATEGORIA -->
+            <!-- ================================================= -->
+
+            <section
+                id="categorias"
+                class="dashboard-section"
+                >
+
+                <div class="chart-card">
+
+                    <div class="section-header">
+
+                        <div>
+
+                            <h2>
+                                Gastos por Categoria
+                            </h2>
+
+                            <p>
+                                Veja onde seu dinheiro está sendo gasto.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-container">
+
+                        <canvas
+                            id="graficoCategorias"
+                        ></canvas>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================================================= -->
+            <!-- EVOLUÇÃO DAS DESPESAS -->
+            <!-- ================================================= -->
+
+            <section
+                id="graficos"
+                class="dashboard-section"
+            >
+
+                <div class="chart-card">
+
+                    <div class="section-header">
+
+                        <div>
+
+                            <h2>
+                                Evolução das Despesas
+                            </h2>
+
+                            <p>
+                                Acompanhe seus gastos ao longo das semanas do mês.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-container">
+
+                        <canvas
+                            id="graficoEvolucaoDespesas"
+                        ></canvas>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================================================= -->
+            <!-- ÚLTIMAS TRANSAÇÕES -->
+            <!-- ================================================= -->
+
+            <section class="dashboard-section">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Últimas Transações
+                        </h2>
+
+                        <p>
+                            Suas movimentações mais recentes.
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        href="https://luiscript-ed.github.io/YOFI/Front-end/forms/form"
+                        class="section-action"
+                    >
+                        Ver todas
+                    </a>
+
+                </div>
+
+
+                <div
+                    id="lista-transacoes"
+                    class="transactions-list"
+                >
+
+                    <div class="sem-transacoes">
+
+                        Nenhuma transação encontrada.
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+        </main>
+
+    </div>
+
+ 
+
+    <div class="button-container">
+        <button id="abrirIA" class="ia-button"> IA </button>
+        <button class="tra-button"> + </button>
+    </div>
+
+
+    <aside id="painelIA" class="ia-sidebar">
+         <div class="ia-header">
+            <h2>MYA</h2>
+            <button id="fecharIA">
+                ✕
+            </button>
+             </div>
+             <div class="ia-content">
+                  <div class="mya-welcome">
+                     <h3>Olá! Eu sou a MYA 👋</h3>
+                      <p>
+                    Posso analisar seus hábitos financeiros e ajudá-lo a tomar decisões melhores.
+                        </p>
+                         </div>
+                    <div class="mya-actions">
+
+                <button class="mya-action-btn" id="btnAnalise">
+                    ✨ Analisar minhas finanças
+                </button>
+
+                <button class="mya-action-btn" id="btnGastos">
+                    📊 Onde estou gastando mais?
+                </button>
+
+                <button class="mya-action-btn" id="btnEconomia">
+                    🎯 Como posso economizar este mês?
+                </button>  
+                </div>
+                 <div id="myaResultado" class="mya-result">
+
+        <p>
+            Escolha uma análise acima.
+        </p>             
+                  </div>
+             </div>
+         </div>
+    </aside>
+
+
+</div>
+
+<!-- Pagina Principal -->
+
+<div class="Contas">
+
+    <div class="app" id="app">
+
+
+        <!-- ===================================================== -->
+        <!-- TOPBAR -->
+        <!-- ===================================================== -->
+
+        <header class="topbar">
+
+
+            <button
+                id="menuBtn"
+                class="menu-btn"
+                aria-label="Abrir menu"
+                aria-expanded="true"
+            >
+                ☰
+            </button>
+
+
+            <div class="topbar-logo">
+                CONTAS
+            </div>
+
+
+            <!-- NOTIFICAÇÕES -->
+
+            <div class="notification-container">
+
+                <button
+                    id="notificationBtn"
+                    class="notification-btn"
+                    aria-label="Notificações"
+                >
+
+                    🔔
+
+                    <span id="notificationCount">
+                        0
+                    </span>
+
+                </button>
+
+
+                <div
+                    id="notificationPanel"
+                    class="notification-panel hidden"
+                >
+
+                    <h3>
+                        Notificações
+                    </h3>
+
+                    <div id="notificationList">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ===================================================== -->
+        <!-- CONTEÚDO -->
+        <!-- ===================================================== -->
+
+        <main class="main-content" id="contas">
+
+
+            <section class="page-header">
+
+                <div>
+
+                    <span class="page-eyebrow">
+                        FINANÇAS
+                    </span>
+
+                    <h1>
+                        Minhas contas
+                    </h1>
+
+                    <p>
+                        Organize suas contas, acompanhe seus saldos e mantenha tudo sob controle.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- FORMULÁRIO -->
+            <!-- ================================================= -->
+
+            <section class="account-form-section">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2 id="formTitulo">
+                            Criar conta
+                        </h2>
+
+                        <p>
+                            Cadastre uma conta bancária, carteira ou outro tipo de recurso.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form id="contaForm" class="account-form">
+
+                    <input type="hidden" id="contaId">
+
+
+                    <div class="form-group form-group-wide">
+
+                        <label for="nomeConta">
+                            Nome da conta
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nomeConta"
+                            placeholder="Ex.: Minha conta Nubank"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="tipoConta">
+                            Tipo
+                        </label>
+
+                        <select
+                            id="tipoConta"
+                            required
+                        >
+
+                            <option value="">
+                                Selecione
+                            </option>
+
+                            <option value="corrente">
+                                Conta corrente
+                            </option>
+
+                            <option value="poupanca">
+                                Poupança
+                            </option>
+
+                            <option value="carteira">
+                                Carteira
+                            </option>
+
+                            <option value="investimento">
+                                Investimento
+                            </option>
+
+                            <option value="outro">
+                                Outro
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="saldoInicial">
+                            Saldo inicial
+                        </label>
+
+                        <div class="money-input">
+
+                            <span>
+                                R$
+                            </span>
+
+                            <input
+                                type="number"
+                                id="saldoInicial"
+                                min="0"
+                                step="0.01"
+                                value="0"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            id="salvarConta"
+                            class="primary-btn"
+                        >
+                            Criar conta
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelarEdicao"
+                            class="secondary-btn hidden"
+                        >
+                            Cancelar edição
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <p
+                    id="mensagem"
+                    class="form-message"
+                ></p>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- RESUMO -->
+            <!-- ================================================= -->
+
+            <section class="account-summary">
+
+                <div class="summary-card">
+
+                    <span>
+                        Contas cadastradas
+                    </span>
+
+                    <strong id="totalContas">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span>
+                        Saldo total
+                    </span>
+
+                    <strong id="saldoTotal">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span>
+                        Contas ativas
+                    </span>
+
+                    <strong id="contasAtivas">
+                        0
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- LISTA -->
+            <!-- ================================================= -->
+
+            <section class="accounts-section">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Minhas contas
+                        </h2>
+
+                        <p>
+                            Veja seus saldos atuais e gerencie suas contas.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="contasList"
+                    class="accounts-grid"
+                >
+
+                    <div
+                        id="loadingContas"
+                        class="empty-state"
+                    >
+                        Carregando contas...
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- Pagina Principal -->
+
+<div class="Calendario">
+    <div class="app">
+        <!-- ===================================================== -->
+        <!-- NAVBAR SUPERIOR -->
+        <!-- ===================================================== -->
+
+        <header class="topbar">
+            <!-- BOTÃO MENU -->
+            <button id="menuBtn" class="menu-btn" aria-label="Abrir menu">
+            ☰
+            </button>
+
+            <!-- LOGO / NOME -->
+            <div class="topbar-logo">CALENDÁRIO</div>
+
+            <!-- NOTIFICAÇÕES -->
+            <div class="notification-container">
+            <button class="notification-btn" aria-label="Notificações">
+                🔔
+
+                <span id="notificationCount"> 0 </span>
+            </button>
+
+            <div id="notificationPanel" class="notification-panel hidden">
+                <h3>Notificações</h3>
+
+                <div id="notificationList"></div>
+            </div>
+            </div>
+        </header>
+
+        <!-- ===================================================== -->
+        <!-- CONTEÚDO -->
+        <!-- ===================================================== -->
+
+        <main class="main-content">
+            <!-- ===================================================== -->
+            <!-- AQUI É ONDE FICA O CALENDÁRIO -->
+            <!-- ===================================================== -->
+
+            <section class="calendar-section">
+            <!-- CABEÇALHO DO CALENDÁRIO -->
+            <div class="calendar-header">
+                <button id="calMesAnterior" class="calendar-nav-btn">‹</button>
+
+                <div class="calendar-month-info">
+                <h2 id="calMesAtual">Agosto</h2>
+                <span id="calAnoAtual">2026</span>
+                </div>
+
+                <button id="calProximoMes" class="calendar-nav-btn">›</button>
+            </div>
+
+            <!-- AGENDA -->
+            <div class="calendar">
+                <!-- DIAS DA SEMANA -->
+                <div class="calendar-weekdays">
+                <div>DOM</div>
+                <div>SEG</div>
+                <div>TER</div>
+                <div>QUA</div>
+                <div>QUI</div>
+                <div>SEX</div>
+                <div>SÁB</div>
+                </div>
+
+                <!-- DIAS DO MÊS -->
+                <div id="calendarDays" class="calendar-days">
+                <!-- O JS vai criar os dias aqui -->
+                </div>
+            </div>
+            </section>
+
+            <!-- POPUP DE DETALHES -->
+            <div id="transactionModal" class="transaction-modal hidden">
+            <div class="transaction-modal-content">
+                <button
+                id="closeTransactionModal"
+                class="transaction-modal-close"
+                aria-label="Fechar"
+                >
+                ×
+                </button>
+
+                <div class="transaction-modal-header">
+                <div id="transactionModalIcon" class="transaction-modal-icon">
+                    $
+                </div>
+
+                <div>
+                    <h3 id="transactionModalTitle">Transação</h3>
+
+                    <span id="transactionModalDate"> 00/00/0000 </span>
+                </div>
+                </div>
+
+                <div class="transaction-modal-body">
+                <div class="transaction-detail">
+                    <span>Tipo</span>
+                    <strong id="transactionModalType"> - </strong>
+                </div>
+
+                <div class="transaction-detail">
+                    <span>Categoria</span>
+                    <strong id="transactionModalCategory"> - </strong>
+                </div>
+
+                <div class="transaction-detail">
+                    <span>Valor</span>
+                    <strong id="transactionModalValue"> R$ 0,00 </strong>
+                </div>
+
+                <div class="transaction-detail">
+                    <span>Descrição</span>
+                    <strong id="transactionModalDescription"> - </strong>
+                </div>
+
+                <div class="transaction-detail">
+                    <span>Conta / Cartão</span>
+                    <strong id="transactionModalSource"> - </strong>
+                </div>
+                </div>
+            </div>
+            </div>
+        </main>
+
+    </div>
+</div>
+
+<!-- Pagina Principal -->
+
+<div class="Cartoes">
+    <div class="app" id="app">
+
+
+        <!-- ===================================================== -->
+        <!-- TOPBAR -->
+        <!-- ===================================================== -->
+
+        <header class="topbar">
+
+
+            <button
+                id="menuBtn"
+                class="menu-btn"
+                aria-label="Abrir menu"
+                aria-expanded="true"
+            >
+                ☰
+            </button>
+
+
+            <div class="topbar-logo">
+                CARTÕES
+            </div>
+
+
+            <!-- NOTIFICAÇÕES -->
+
+            <div class="notification-container">
+
+                <button
+                    id="notificationBtn"
+                    class="notification-btn"
+                    aria-label="Notificações"
+                >
+
+                    🔔
+
+                    <span id="notificationCount">
+                        0
+                    </span>
+
+                </button>
+
+
+                <div
+                    id="notificationPanel"
+                    class="notification-panel hidden"
+                >
+
+                    <h3>
+                        Notificações
+                    </h3>
+
+                    <div id="notificationList">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ===================================================== -->
+        <!-- CONTEÚDO -->
+        <!-- ===================================================== -->
+
+        <main class="main-content" id="cartoes">
+
+
+            <section class="page-header">
+
+                <div>
+
+                    <span class="page-eyebrow">
+                        FINANÇAS
+                    </span>
+
+                    <h1>
+                        Meus cartões
+                    </h1>
+
+                    <p>
+                        Controle seus limites, acompanhe seus gastos e consulte suas faturas.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- FORMULÁRIO -->
+            <!-- ================================================= -->
+
+            <section class="card-form-section">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2 id="formTitulo">
+                            Adicionar cartão
+                        </h2>
+
+                        <p>
+                            Cadastre seus cartões de crédito para acompanhar seus gastos.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form
+                    id="cartaoForm"
+                    class="card-form"
+                >
+
+                    <input
+                        type="hidden"
+                        id="cartaoId"
+                    >
+
+
+                    <div class="form-group form-group-wide">
+
+                        <label for="nomeCartao">
+                            Nome do cartão
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nomeCartao"
+                            placeholder="Ex.: Nubank Platinum"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="bancoCartao">
+                            Banco / instituição
+                        </label>
+
+                        <input
+                            type="text"
+                            id="bancoCartao"
+                            placeholder="Ex.: Nubank"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="limiteCartao">
+                            Limite
+                        </label>
+
+                        <div class="money-input">
+
+                            <span>
+                                R$
+                            </span>
+
+                            <input
+                                type="number"
+                                id="limiteCartao"
+                                min="0"
+                                step="0.01"
+                                value="0"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="diaFechamento">
+                            Dia de fechamento
+                        </label>
+
+                        <input
+                            type="number"
+                            id="diaFechamento"
+                            min="1"
+                            max="31"
+                            placeholder="Ex.: 10"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="diaVencimento">
+                            Dia de vencimento
+                        </label>
+
+                        <input
+                            type="number"
+                            id="diaVencimento"
+                            min="1"
+                            max="31"
+                            placeholder="Ex.: 17"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            id="salvarCartao"
+                            class="primary-btn"
+                        >
+                            Adicionar cartão
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelarEdicao"
+                            class="secondary-btn hidden"
+                        >
+                            Cancelar edição
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <p
+                    id="mensagem"
+                    class="form-message"
+                ></p>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- RESUMO -->
+            <!-- ================================================= -->
+
+            <section class="card-summary">
+
+                <div class="summary-card">
+
+                    <span>
+                        Cartões cadastrados
+                    </span>
+
+                    <strong id="totalCartoes">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span>
+                        Limite total
+                    </span>
+
+                    <strong id="limiteTotal">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span>
+                        Total utilizado
+                    </span>
+
+                    <strong id="utilizadoTotal">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span>
+                        Limite disponível
+                    </span>
+
+                    <strong id="disponivelTotal">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================================= -->
+            <!-- CARTÕES -->
+            <!-- ================================================= -->
+
+            <section class="cards-section">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Meus cartões
+                        </h2>
+
+                        <p>
+                            Acompanhe o limite e os gastos de cada cartão.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="cartoesList"
+                    class="cards-grid"
+                >
+
+                    <div class="empty-state">
+                        Carregando cartões...
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+</div>
+
+<!-- Pagina Principal -->
+
+<div class="Categorias">
+    <div class="app">
+      <!-- ===================================================== -->
+      <!-- NAVBAR SUPERIOR -->
+      <!-- ===================================================== -->
+
+      <header class="topbar">
+        <!-- BOTÃO MENU -->
+        <button id="menuBtn" class="menu-btn" aria-label="Abrir menu">
+          ☰
+        </button>
+
+        <!-- LOGO / NOME -->
+        <div class="topbar-logo">CATEGORIAS</div>
+
+        <!-- ================================================= -->
+        <!-- MÊS -->
+        <!-- ================================================= -->
+
+        <div class="month-selector">
+          <button id="mesAnterior" class="month-btn" aria-label="Mês anterior">
+            ‹
+          </button>
+
+          <div class="month-info">
+            <span id="mesAtual"> Agosto </span>
+
+            <small id="anoAtual"> 2026 </small>
+          </div>
+
+          <button id="proximoMes" class="month-btn" aria-label="Próximo mês">
+            ›
+          </button>
+        </div>
+
+        <!-- NOTIFICAÇÕES -->
+        <div class="notification-container">
+          <button class="notification-btn" aria-label="Notificações">
+            🔔
+
+            <span id="notificationCount"> 0 </span>
+          </button>
+
+          <div id="notificationPanel" class="notification-panel hidden">
+            <h3>Notificações</h3>
+
+            <div id="notificationList"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===================================================== -->
+      <!-- CONTEÚDO -->
+      <!-- ===================================================== -->
+
+      <main class="main-content">
+        <!-- ===================================================== -->
+        <!-- AQUI É ONDE FICARÁ AS CATEGORIAS -->
+        <!-- ===================================================== -->
+
+        <div class="categorias">
+          <div class="category-total despesas" id="total-despesas">
+            <div class="aba-header">
+              <span class="nome-categoria">Despesas</span>
+              <div class="wrapper-info">
+                <span class="bolinha-transacoes">0</span>
+                <span class="valor-categoria">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="category" id="alimentacao">
+              <span class="bolinha-cor"><img src="" alt="" /></span>
+              <span class="nome-categoria">Alimentação</span>
+              <div class="wrapper-info">
+                <span class="bolinha-transacoes">0</span>
+                <span class="valor-categoria">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="category" id="transporte">
+              <span class="bolinha-cor"><img src="" alt="" /></span>
+              <span class="nome-categoria">Transporte</span>
+              <div class="wrapper-info">
+                <span class="bolinha-transacoes">0</span>
+                <span class="valor-categoria">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="category" id="moradia">
+              <span class="bolinha-cor"><img src="" alt="" /></span>
+              <span class="nome-categoria">Moradia</span>
+              <div class="wrapper-info">
+                <span class="bolinha-transacoes">0</span>
+                <span class="valor-categoria">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="category" id="lazer">
+              <span class="bolinha-cor"><img src="" alt="" /></span>
+              <span class="nome-categoria">Lazer</span>
+              <div class="wrapper-info">
+                <span class="bolinha-transacoes">0</span>
+                <span class="valor-categoria">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="category" id="saude">
+              <span class="bolinha-cor"><img src="" alt="" /></span>
+              <span class="nome-categoria">Saúde</span>
+              <div class="wrapper-info">
+                <span class="bolinha-transacoes">0</span>
+                <span class="valor-categoria">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="category" id="educacao">
+              <span class="bolinha-cor"><img src="" alt="" /></span>
+              <span class="nome-categoria">Educação</span>
+              <div class="wrapper-info">
+                <span class="bolinha-transacoes">0</span>
+                <span class="valor-categoria">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="category" id="compras">
+              <span class="bolinha-cor"><img src="" alt="" /></span>
+              <span class="nome-categoria">Compras</span>
+              <div class="wrapper-info">
+                <span class="bolinha-transacoes">0</span>
+                <span class="valor-categoria">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="category" id="assinaturas">
+              <span class="bolinha-cor"><img src="" alt="" /></span>
+              <span class="nome-categoria">Assinaturas</span>
+              <div class="wrapper-info">
+                <span class="bolinha-transacoes">0</span>
+                <span class="valor-categoria">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="category" id="outros-despesas">
+              <span class="bolinha-cor"><img src="" alt="" /></span>
+              <span class="nome-categoria">Outros</span>
+              <div class="wrapper-info">
+                <span class="bolinha-transacoes">0</span>
+                <span class="valor-categoria">R$ 0,00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="category-total receitas" id="total-receitas">
+            <div class="aba-header">
+              <span class="nome-categoria">Receitas</span>
+              <div class="wrapper-info">
+                <span class="bolinha-transacoes">0</span>
+                <span class="valor-categoria">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="category" id="salario">
+              <span class="bolinha-cor"><img src="" alt="" /></span>
+              <span class="nome-categoria">Salário</span>
+              <div class="wrapper-info">
+                <span class="bolinha-transacoes">0</span>
+                <span class="valor-categoria">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="category" id="freelance">
+              <span class="bolinha-cor"><img src="" alt="" /></span>
+              <span class="nome-categoria">Freelance</span>
+              <div class="wrapper-info">
+                <span class="bolinha-transacoes">0</span>
+                <span class="valor-categoria">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="category" id="investimentos">
+              <span class="bolinha-cor"><img src="" alt="" /></span>
+              <span class="nome-categoria">Investimentos</span>
+              <div class="wrapper-info">
+                <span class="bolinha-transacoes">0</span>
+                <span class="valor-categoria">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="category" id="presente">
+              <span class="bolinha-cor"><img src="" alt="" /></span>
+              <span class="nome-categoria">Presente</span>
+              <div class="wrapper-info">
+                <span class="bolinha-transacoes">0</span>
+                <span class="valor-categoria">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="category" id="reembolso">
+              <span class="bolinha-cor"><img src="" alt="" /></span>
+              <span class="nome-categoria">Reembolso</span>
+              <div class="wrapper-info">
+                <span class="bolinha-transacoes">0</span>
+                <span class="valor-categoria">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="category" id="beneficios">
+              <span class="bolinha-cor"><img src="" alt="" /></span>
+              <span class="nome-categoria">Benefícios</span>
+              <div class="wrapper-info">
+                <span class="bolinha-transacoes">0</span>
+                <span class="valor-categoria">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="category" id="vendas">
+              <span class="bolinha-cor"><img src="" alt="" /></span>
+              <span class="nome-categoria">Vendas</span>
+              <div class="wrapper-info">
+                <span class="bolinha-transacoes">0</span>
+                <span class="valor-categoria">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="category" id="servicos">
+              <span class="bolinha-cor"><img src="" alt="" /></span>
+              <span class="nome-categoria">Serviços</span>
+              <div class="wrapper-info">
+                <span class="bolinha-transacoes">0</span>
+                <span class="valor-categoria">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="category" id="outros-receitas">
+              <span class="bolinha-cor"><img src="" alt="" /></span>
+              <span class="nome-categoria">Outros</span>
+              <div class="wrapper-info">
+                <span class="bolinha-transacoes">0</span>
+                <span class="valor-categoria">R$ 0,00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+</div>
+
+<!-- Pagina Principal -->
+
+<div class="Cofrinho">
+    <div class="app">
+
+
+        <!-- ===================================================== -->
+        <!-- NAVBAR SUPERIOR -->
+        <!-- ===================================================== -->
+
+        <header class="topbar">
+
+
+            <!-- BOTÃO MENU -->
+            <button
+                id="menuBtn"
+                class="menu-btn"
+                aria-label="Abrir menu"
+            >
+                ☰
+            </button>
+
+
+            <!-- LOGO / NOME -->
+            <div class="topbar-logo">
+                COFRINHOS
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- MÊS -->
+            <!-- ================================================= -->
+
+            <div class="month-selector">
+
+                <button
+                    id="mesAnterior"
+                    class="month-btn"
+                    aria-label="Mês anterior"
+                >
+                    ‹
+                </button>
+
+                <div class="month-info">
+
+                    <span id="mesAtual">
+                        Agosto
+                    </span>
+
+                    <small id="anoAtual">
+                        2026
+                    </small>
+
+                </div>
+
+                <button
+                    id="proximoMes"
+                    class="month-btn"
+                    aria-label="Próximo mês"
+                >
+                    ›
+                </button>
+
+            </div>
+
+
+            <!-- NOTIFICAÇÕES -->
+            <div class="notification-container">
+
+                <button
+                    class="notification-btn"
+                    aria-label="Notificações"
+                >
+
+                    🔔
+
+                    <span id="notificationCount">
+                        0
+                    </span>
+
+                </button>
+
+
+                <div
+                    id="notificationPanel"
+                    class="notification-panel hidden"
+                >
+
+                    <h3>
+                        Notificações
+                    </h3>
+
+                    <div id="notificationList">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ===================================================== -->
+        <!-- CONTEÚDO -->
+        <!-- ===================================================== -->
+
+        <main class="main-content">
+
+        <!-- ===================================================== -->
+        <!-- AQUI É ONDE FICARÁ OS COFRINHOS -->
+        <!-- ===================================================== -->
+
+        </main>
+
+    </div>
+</div>
+
+<!-- Pagina Principal -->
+
+<div class="Configurações">
+    <div class="app">
+
+
+        <!-- ===================================================== -->
+        <!-- NAVBAR SUPERIOR -->
+        <!-- ===================================================== -->
+
+        <header class="topbar">
+
+
+            <!-- BOTÃO MENU -->
+            <button
+                id="menuBtn"
+                class="menu-btn"
+                aria-label="Abrir menu"
+            >
+                ☰
+            </button>
+
+
+            <!-- LOGO / NOME -->
+            <div class="topbar-logo">
+                CONFIGURAÇÕES
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- MÊS -->
+            <!-- ================================================= -->
+
+            <div class="month-selector">
+
+                <button
+                    id="mesAnterior"
+                    class="month-btn"
+                    aria-label="Mês anterior"
+                >
+                    ‹
+                </button>
+
+                <div class="month-info">
+
+                    <span id="mesAtual">
+                        Agosto
+                    </span>
+
+                    <small id="anoAtual">
+                        2026
+                    </small>
+
+                </div>
+
+                <button
+                    id="proximoMes"
+                    class="month-btn"
+                    aria-label="Próximo mês"
+                >
+                    ›
+                </button>
+
+            </div>
+
+
+            <!-- NOTIFICAÇÕES -->
+            <div class="notification-container">
+
+                <button
+                    class="notification-btn"
+                    aria-label="Notificações"
+                >
+
+                    🔔
+
+                    <span id="notificationCount">
+                        0
+                    </span>
+
+                </button>
+
+
+                <div
+                    id="notificationPanel"
+                    class="notification-panel hidden"
+                >
+
+                    <h3>
+                        Notificações
+                    </h3>
+
+                    <div id="notificationList">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ===================================================== -->
+        <!-- CONTEÚDO -->
+        <!-- ===================================================== -->
+
+        <main class="main-content">
+
+        <!-- ===================================================== -->
+        <!-- AQUI É ONDE FICARÁ AS CONFIGURAÇÕES -->
+        <!-- ===================================================== -->
+
+        </main>
+
+    </div>
+</div>
+
+<!-- Pagina Principal -->
+
+<div class="Conquistas">
+    <div class="app">
+
+
+        <!-- ===================================================== -->
+        <!-- NAVBAR SUPERIOR -->
+        <!-- ===================================================== -->
+
+        <header class="topbar">
+
+
+            <!-- BOTÃO MENU -->
+            <button
+                id="menuBtn"
+                class="menu-btn"
+                aria-label="Abrir menu"
+            >
+                ☰
+            </button>
+
+
+            <!-- LOGO / NOME -->
+            <div class="topbar-logo">
+                CONQUISTAS
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- MÊS -->
+            <!-- ================================================= -->
+
+            <div class="month-selector">
+
+                <button
+                    id="mesAnterior"
+                    class="month-btn"
+                    aria-label="Mês anterior"
+                >
+                    ‹
+                </button>
+
+                <div class="month-info">
+
+                    <span id="mesAtual">
+                        Agosto
+                    </span>
+
+                    <small id="anoAtual">
+                        2026
+                    </small>
+
+                </div>
+
+                <button
+                    id="proximoMes"
+                    class="month-btn"
+                    aria-label="Próximo mês"
+                >
+                    ›
+                </button>
+
+            </div>
+
+
+            <!-- NOTIFICAÇÕES -->
+            <div class="notification-container">
+
+                <button
+                    class="notification-btn"
+                    aria-label="Notificações"
+                >
+
+                    🔔
+
+                    <span id="notificationCount">
+                        0
+                    </span>
+
+                </button>
+
+
+                <div
+                    id="notificationPanel"
+                    class="notification-panel hidden"
+                >
+
+                    <h3>
+                        Notificações
+                    </h3>
+
+                    <div id="notificationList">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ===================================================== -->
+        <!-- CONTEÚDO -->
+        <!-- ===================================================== -->
+
+        <main class="main-content">
+
+        <!-- ===================================================== -->
+        <!-- AQUI É ONDE FICARÁ AS CONQUISTAS -->
+        <!-- ===================================================== -->
+
+        </main>
+
+    </div>
+</div>
+
+
+
+<!-- ========================================================= -->
+<!-- JAVASCRIPT -->
+<!-- ========================================================= -->
+
+<script src="JS/dashboard.js"></script>
+
+</body>
+
+</html>
