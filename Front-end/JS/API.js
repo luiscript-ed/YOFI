@@ -2,19 +2,24 @@
 // CONFIGURAÇÃO
 // ============================================================
 
-const API_URL = "https://yofi-api.onrender.com";
-const AUTH_URL = "https://luiscript-ed.github.io/YOFI/Front-end/autentification/autentification";
+export const API_URL = "https://yofi-api.onrender.com";
+export const AUTH_URL = "https://luiscript-ed.github.io/YOFI/Front-end/autentification/autentification";
 
-// ===========================================================
-// AUXILIARES 
+// Cache em memória da sessão.
+// Por padrão, GETs NÃO são armazenados: cada chamada continua atualizando os dados.
+// Para habilitar cache em uma consulta, informe { cacheTTL: milissegundos }.
+const cacheGET = new Map();
+const requisicoesGETEmAndamento = new Map();
+
+// ============================================================
+// AUXILIARES
 // ============================================================
 
-function formatarMoeda(valor) {
+export function formatarMoeda(valor) {
     return `R$ ${(Number(valor) || 0).toFixed(2)}`;
 }
 
-
-async function obterJSON(resposta) {
+export async function obterJSON(resposta) {
     const texto = await resposta.text();
 
     if (!texto) {
@@ -28,8 +33,7 @@ async function obterJSON(resposta) {
     }
 }
 
-
-function escaparHTML(valor) {
+export function escaparHTML(valor) {
     if (valor === null || valor === undefined) {
         return "";
     }
@@ -42,60 +46,176 @@ function escaparHTML(valor) {
         .replaceAll("'", "&#039;");
 }
 
+// Compatibilidade com arquivos antigos que eventualmente usem o nome em PascalCase.
+export { escaparHTML as EscaparHTML };
+
 // ============================================================
-// API
+// CACHE
 // ============================================================
 
-async function apiGet(endpoint) {
-    const resposta = await fetch(
-        `${API_URL}${endpoint}`,
-        {
-            method: "GET",
-            credentials: "include",
-            headers: {
-                "Accept": "application/json"
-            }
+export function limparCacheAPI(endpointPrefix = null) {
+    if (!endpointPrefix) {
+        cacheGET.clear();
+        return;
+    }
+
+    for (const [chave, item] of cacheGET.entries()) {
+        if (item.endpoint.startsWith(endpointPrefix)) {
+            cacheGET.delete(chave);
         }
-    );
-
-    const dados = await obterJSON(resposta);
-
-    return {
-        resposta,
-        dados
-    };
+    }
 }
 
-async function apiDelete(endpoint) {
-    const resposta = await fetch(
-        `${API_URL}${endpoint}`,
-        {
-            method: "DELETE",
-            credentials: "include",
-            headers: {
-                "Accept": "application/json"
-            }
+// ============================================================
+// REQUISIÇÕES
+// ============================================================
+
+export async function apiRequest(endpoint, opcoes = {}) {
+    const {
+        method = "GET",
+        body,
+        headers = {},
+        cacheTTL = 0,
+        forceRefresh = false
+    } = opcoes;
+
+    const metodo = method.toUpperCase();
+    const chaveCache = `${metodo}:${endpoint}`;
+
+    if (metodo === "GET" && !forceRefresh && cacheTTL > 0) {
+        const item = cacheGET.get(chaveCache);
+
+        if (item && item.expiraEm > Date.now()) {
+            return {
+                resposta: { ...item.resposta, fromCache: true },
+                dados: item.dados,
+                fromCache: true
+            };
         }
-    );
 
-    const dados = await obterJSON(resposta);
+        if (item) {
+            cacheGET.delete(chaveCache);
+        }
+    }
 
-    return {
-        resposta,
-        dados
+    // Evita duas chamadas GET simultâneas idênticas.
+    if (metodo === "GET" && requisicoesGETEmAndamento.has(chaveCache)) {
+        return requisicoesGETEmAndamento.get(chaveCache);
+    }
+
+    const executarRequisicao = async () => {
+        const cabecalhos = {
+            "Accept": "application/json",
+            ...headers
+        };
+
+        let corpo = body;
+
+        if (
+            corpo !== undefined &&
+            corpo !== null &&
+            typeof corpo === "object" &&
+            !(typeof FormData !== "undefined" && corpo instanceof FormData) &&
+            !(corpo instanceof Blob)
+        ) {
+            corpo = JSON.stringify(corpo);
+            cabecalhos["Content-Type"] ??= "application/json";
+        }
+
+        const respostaHTTP = await fetch(`${API_URL}${endpoint}`, {
+            method: metodo,
+            credentials: "include",
+            headers: cabecalhos,
+            ...(corpo !== undefined ? { body: corpo } : {})
+        });
+
+        const dados = await obterJSON(respostaHTTP);
+
+        const resposta = {
+            ok: respostaHTTP.ok,
+            status: respostaHTTP.status,
+            statusText: respostaHTTP.statusText
+        };
+
+        if (metodo === "GET" && respostaHTTP.ok && cacheTTL > 0) {
+            cacheGET.set(chaveCache, {
+                endpoint,
+                resposta,
+                dados,
+                expiraEm: Date.now() + cacheTTL
+            });
+        }
+
+        // Qualquer mutação bem-sucedida invalida os GETs armazenados.
+        if (metodo !== "GET" && respostaHTTP.ok) {
+            limparCacheAPI();
+        }
+
+        return { resposta, dados, fromCache: false };
     };
+
+    if (metodo !== "GET") {
+        return executarRequisicao();
+    }
+
+    const requisicao = executarRequisicao();
+    requisicoesGETEmAndamento.set(chaveCache, requisicao);
+
+    try {
+        return await requisicao;
+    } finally {
+        requisicoesGETEmAndamento.delete(chaveCache);
+    }
+}
+
+export async function apiGet(endpoint, opcoes = {}) {
+    return apiRequest(endpoint, {
+        ...opcoes,
+        method: "GET"
+    });
+}
+
+export async function apiDelete(endpoint, opcoes = {}) {
+    return apiRequest(endpoint, {
+        ...opcoes,
+        method: "DELETE"
+    });
+}
+
+export async function apiPost(endpoint, body, opcoes = {}) {
+    return apiRequest(endpoint, {
+        ...opcoes,
+        method: "POST",
+        body
+    });
+}
+
+export async function apiPut(endpoint, body, opcoes = {}) {
+    return apiRequest(endpoint, {
+        ...opcoes,
+        method: "PUT",
+        body
+    });
+}
+
+export async function apiPatch(endpoint, body, opcoes = {}) {
+    return apiRequest(endpoint, {
+        ...opcoes,
+        method: "PATCH",
+        body
+    });
 }
 
 // ============================================================
 // DASHBOARD
 // ============================================================
 
-async function carregarDashboard(mesSelecionado, anoSelecionado) {
+export async function carregarDashboard(mesSelecionado, anoSelecionado, opcoes = {}) {
     try {
-        const { resposta, dados } =
-            await apiGet(
-                `/dashboard?mes=${mesSelecionado + 1}&ano=${anoSelecionado}`
-            );
+        const { resposta, dados } = await apiGet(
+            `/dashboard?mes=${mesSelecionado + 1}&ano=${anoSelecionado}`,
+            opcoes
+        );
 
         if (!resposta.ok) {
             console.error(
@@ -110,195 +230,68 @@ async function carregarDashboard(mesSelecionado, anoSelecionado) {
         return dados;
 
     } catch (erro) {
-        console.error(
-            "Erro ao carregar dashboard:",
-            erro
-        );
-
+        console.error("Erro ao carregar dashboard:", erro);
         return null;
     }
 }
 
 // ============================================================
-//  TRANSAÇÕES
+// TRANSAÇÕES
 // ============================================================
 
-async function carregarTransacoes() {
-
+async function carregarLista(endpoint, nomesAlternativos, mensagemErro, opcoes = {}) {
     try {
-
-        const {
-            resposta,
-            dados
-        } = await apiGet(
-            `/transacoes`
-        );
-
+        const { resposta, dados } = await apiGet(endpoint, opcoes);
 
         if (!resposta.ok) {
-
-            console.error(
-                "Erro ao carregar transações:",
-                resposta.status,
-                dados
-            );
-
+            console.error(mensagemErro, resposta.status, dados);
             return [];
         }
 
-
-        if (
-            Array.isArray(dados)
-        ) {
+        if (Array.isArray(dados)) {
             return dados;
         }
 
-
-        if (
-            Array.isArray(
-                dados?.transacoes
-            )
-        ) {
-            return dados.transacoes;
+        for (const nome of nomesAlternativos) {
+            if (Array.isArray(dados?.[nome])) {
+                return dados[nome];
+            }
         }
-
 
         return [];
 
     } catch (erro) {
-
-        console.error(
-            "Erro ao carregar transações:",
-            erro
-        );
-
+        console.error(mensagemErro, erro);
         return [];
     }
 }
 
-async function carregarTransacoesReservadas() {
-
-    try {
-
-        const {
-            resposta,
-            dados
-        } = await apiGet(
-            "/transacoes-reservadas"
-        );
-
-
-        if (!resposta.ok) {
-
-            console.error(
-                "Erro ao carregar transações reservadas:",
-                resposta.status,
-                dados
-            );
-
-            return [];
-        }
-
-
-        if (
-            Array.isArray(dados)
-        ) {
-            return dados;
-        }
-
-
-        if (
-            Array.isArray(
-                dados?.transacoes
-            )
-        ) {
-            return dados.transacoes;
-        }
-
-
-        if (
-            Array.isArray(
-                dados?.transacoes_reservadas
-            )
-        ) {
-            return dados.transacoes_reservadas;
-        }
-
-
-        return [];
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao carregar transações reservadas:",
-            erro
-        );
-
-        return [];
-    }
+export function carregarTransacoes(opcoes = {}) {
+    return carregarLista(
+        "/transacoes",
+        ["transacoes"],
+        "Erro ao carregar transações:",
+        opcoes
+    );
 }
 
-async function carregarCustosRecorrentes() {
-
-    try {
-
-        const {
-            resposta,
-            dados
-        } = await apiGet(
-            "/custos-recorrentes"
-        );
-
-
-        if (!resposta.ok) {
-
-            console.error(
-                "Erro ao carregar custos:",
-                resposta.status,
-                dados
-            );
-
-            return [];
-        }
-
-
-        if (
-            Array.isArray(dados)
-        ) {
-            return dados;
-        }
-
-
-        if (
-            Array.isArray(
-                dados?.custos
-            )
-        ) {
-            return dados.custos;
-        }
-
-
-        if (
-            Array.isArray(
-                dados?.custos_recorrentes
-            )
-        ) {
-            return dados.custos_recorrentes;
-        }
-
-
-        return [];
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao carregar custos:",
-            erro
-        );
-
-        return [];
-    }
+export function carregarTransacoesReservadas(opcoes = {}) {
+    return carregarLista(
+        "/transacoes-reservadas",
+        ["transacoes", "transacoes_reservadas"],
+        "Erro ao carregar transações reservadas:",
+        opcoes
+    );
 }
 
+// Alias temporário para compatibilidade com a grafia usada no calend.js atual.
+export { carregarTransacoesReservadas as carregarTransacoesReservados };
 
-
+export function carregarCustosRecorrentes(opcoes = {}) {
+    return carregarLista(
+        "/custos-recorrentes",
+        ["custos", "custos_recorrentes"],
+        "Erro ao carregar custos:",
+        opcoes
+    );
+}
