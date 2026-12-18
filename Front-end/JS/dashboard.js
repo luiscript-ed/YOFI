@@ -2,11 +2,9 @@
 // CONFIGURAÇÃO
 // ============================================================
 
-const API_URL = "https://yofi-api.onrender.com";
 
 let usuario = null;
 let usuarioId = null;
-let dashboardAtual = null;
 
 let mesSelecionado = new Date().getMonth();
 let anoSelecionado = new Date().getFullYear();
@@ -17,6 +15,13 @@ let graficoEvolucao = null;
 let ultimaNotificacaoId = null;
 let audioPermitido = false;
 
+// ============================================================
+// LISTA DE IMPORTS
+// ============================================================
+
+import { carregarDashboard } from "API.js";
+import { apiGet, apiDelete, EscaparHTML } from "API.js";
+import { iniciarCalendario } from "especifics/calend.js";
 
 // ============================================================
 // ELEMENTOS
@@ -40,99 +45,14 @@ if (MYAGIF) {
     MYAGIF.classList.add("active");
 }
 
+const notificationBtn = document.getElementById("notificationBtn");
 
+const notificationPanel = document.getElementById("notificationPanel");
 
-const notificationBtn =
-    document.getElementById("notificationBtn");
+const notificationList = document.getElementById("notificationList");
 
-const notificationPanel =
-    document.getElementById("notificationPanel");
+const notificationCount = document.getElementById("notificationCount");
 
-const notificationList =
-    document.getElementById("notificationList");
-
-const notificationCount =
-    document.getElementById("notificationCount");
-
-
-// ============================================================
-// UTILIDADES
-// ============================================================
-
-function formatarMoeda(valor) {
-    return `R$ ${(Number(valor) || 0).toFixed(2)}`;
-}
-
-
-async function obterJSON(resposta) {
-    const texto = await resposta.text();
-
-    if (!texto) {
-        return null;
-    }
-
-    try {
-        return JSON.parse(texto);
-    } catch {
-        return texto;
-    }
-}
-
-
-function escaparHTML(valor) {
-    if (valor === null || valor === undefined) {
-        return "";
-    }
-
-    return String(valor)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
-}
-
-
-async function apiGet(endpoint) {
-    const resposta = await fetch(
-        `${API_URL}${endpoint}`,
-        {
-            method: "GET",
-            credentials: "include",
-            headers: {
-                "Accept": "application/json"
-            }
-        }
-    );
-
-    const dados = await obterJSON(resposta);
-
-    return {
-        resposta,
-        dados
-    };
-}
-
-
-async function apiDelete(endpoint) {
-    const resposta = await fetch(
-        `${API_URL}${endpoint}`,
-        {
-            method: "DELETE",
-            credentials: "include",
-            headers: {
-                "Accept": "application/json"
-            }
-        }
-    );
-
-    const dados = await obterJSON(resposta);
-
-    return {
-        resposta,
-        dados
-    };
-}
 
 
 // ============================================================
@@ -145,7 +65,6 @@ if (menuBtn && sidebar && app) {
         app.classList.toggle("sidebar-closed");
     });
 }
-
 
 document
     .querySelectorAll(".sidebar-link")
@@ -169,7 +88,7 @@ document
                 app.classList.add("sidebar-closed");
             }
         });
-    });
+});
 
 
 // ============================================================
@@ -248,17 +167,14 @@ async function verificarLogin() {
     }
 }
 
-
 // ============================================================
 // DASHBOARD PRINCIPAL
 // ============================================================
 
-async function carregarDashboard() {
+async function carregarDash() {
+    // Carregando DashBoard
     try {
-        const { resposta, dados } =
-            await apiGet(
-                `/dashboard?mes=${mesSelecionado + 1}&ano=${anoSelecionado}`
-            );
+        const dados = await carregarDashboard(mesSelecionado, anoSelecionado);
 
         if (!resposta.ok) {
             console.error(
@@ -288,7 +204,6 @@ async function carregarDashboard() {
         return null;
     }
 }
-
 
 // ============================================================
 // RESUMO
@@ -332,7 +247,6 @@ function renderizarResumo(dados) {
             formatarMoeda(gastos);
     }
 }
-
 
 // ============================================================
 // ECONOMIA
@@ -417,7 +331,6 @@ function renderizarEconomia(dados) {
             `${taxa}%`;
     }
 }
-
 
 // ============================================================
 // ÚLTIMAS TRANSAÇÕES
@@ -510,7 +423,6 @@ function renderizarUltimasTransacoes(dados) {
             `;
         });
 }
-
 
 // ============================================================
 // GRÁFICO DE CATEGORIAS
@@ -623,7 +535,6 @@ function carregarGraficoCategorias(dados) {
             }
         );
 }
-
 
 // ============================================================
 // GRÁFICO DE EVOLUÇÃO
@@ -801,7 +712,6 @@ function carregarGraficoEvolucao(dados) {
             }
         );
 }
-
 
 // ============================================================
 // CONTAS E CARTÕES
@@ -1779,6 +1689,17 @@ const nomesMeses = [
     "Dezembro"
 ];
 
+const nomesDias = [
+
+    "DOM",
+    "SEG",
+    "TER",
+    "QUA",
+    "QUI",
+    "SEX",
+    "SÁB"
+
+];
 
 function atualizarMesNaTela() {
 
@@ -2223,6 +2144,10 @@ salvarUrlAtual();
 // ============================================================
 
 async function iniciarPagina() {
+    // =======================================
+    // Iniciando YOFI
+    // =======================================
+
     console.log("🚀 Iniciando YOFI...");
 
     const autenticado = await verificarLogin();
@@ -2237,7 +2162,7 @@ async function iniciarPagina() {
 
     atualizarMesNaTela();
 
-    const dados = await carregarDashboard();
+    const dados = await carregarDash();
 
     if (!dados) {
         if (MYAGIF) {
@@ -2256,9 +2181,13 @@ async function iniciarPagina() {
     }
 
     console.log("✅ Dashboard carregado.");
+
+    // =====================================
+    // Iniciando Calendário
+    // =====================================
+
+    iniciarCalendario();
 }
-
-
 
 iniciarPagina();
 
