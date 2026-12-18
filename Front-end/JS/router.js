@@ -23,6 +23,7 @@ const rotas = new Map();
 let routerIniciado = false;
 let rotaAtiva = null;
 let carregamentoAtual = 0;
+let filaTransicoes = Promise.resolve();
 
 let seletorLinks = "a[data-route]";
 let containerPadrao = ".main-content";
@@ -179,14 +180,16 @@ async function limparModuloRecemMontado(modulo, container, path, limpeza) {
     }
 }
 
-async function carregarRota(caminho) {
+async function executarCarregamentoRota(caminho, identificadorCarregamento) {
+    if (identificadorCarregamento !== carregamentoAtual) {
+        return false;
+    }
+
     const rota = rotas.get(normalizarRota(caminho));
 
     if (!rota) {
         return false;
     }
-
-    const identificadorCarregamento = ++carregamentoAtual;
 
     try {
         // Importação sob demanda: o módulo só é baixado quando a rota abre.
@@ -266,6 +269,23 @@ async function carregarRota(caminho) {
         console.error(`Erro ao carregar a rota "${rota.path}":`, erro);
         return false;
     }
+}
+
+
+// Serializa as transições para que uma página assíncrona não termine
+// de montar depois de uma rota mais recente e sobrescreva seu conteúdo.
+function carregarRota(caminho) {
+    const identificadorCarregamento = ++carregamentoAtual;
+
+    const transicao = filaTransicoes.then(() =>
+        executarCarregamentoRota(caminho, identificadorCarregamento)
+    );
+
+    filaTransicoes = transicao.catch(erro => {
+        console.error("Erro inesperado durante a transição de rota:", erro);
+    });
+
+    return transicao;
 }
 
 // ============================================================
