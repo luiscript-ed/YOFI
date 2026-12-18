@@ -78,10 +78,10 @@ async function carregarDadosDashboard({ forceRefresh = false } = {}) {
     }
 
     try {
-        const cache = estado.dados.dashboard;
+        const cache = estado.dados.dashboard?.[chave];
         const cacheValido =
             !forceRefresh &&
-            cache?.chave === chave &&
+            cache &&
             Date.now() - cache.atualizadoEm < TTL_DASHBOARD;
 
         let dados;
@@ -106,8 +106,8 @@ async function carregarDadosDashboard({ forceRefresh = false } = {}) {
             return;
         }
 
-        estado.dados.dashboard = {
-            chave,
+        estado.dados.dashboard ??= {};
+        estado.dados.dashboard[chave] = {
             mes,
             ano,
             dados,
