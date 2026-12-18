@@ -417,6 +417,9 @@ export async function stopRouter() {
     document.removeEventListener("click", tratarCliqueNavegacao);
     window.removeEventListener("hashchange", tratarMudancaHash);
 
+    // Aguarda qualquer montagem obsoleta terminar e executar sua limpeza.
+    await filaTransicoes;
+
     await desmontarRotaAtiva();
 
     document.querySelectorAll("link[data-router-style]").forEach(link => {
