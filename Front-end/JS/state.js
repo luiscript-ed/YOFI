@@ -30,7 +30,8 @@ function criarEstadoInicial() {
 
         // Dados em memória durante a sessão da página.
         dados: {
-            dashboard: null,
+            // Cache por período: chave no formato AAAA-MM.
+            dashboard: {},
             transacoes: null,
             transacoesReservadas: null,
             custosRecorrentes: null
