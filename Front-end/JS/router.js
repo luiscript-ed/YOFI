@@ -159,6 +159,23 @@ async function desmontarRotaAtiva() {
         }
     } catch (erro) {
         console.error(`Erro ao desmontar a rota "${atual.path}":`, erro);
+    } finally {
+        // O container é compartilhado por todas as rotas.
+        atual.container.replaceChildren();
+    }
+}
+
+async function limparModuloRecemMontado(modulo, container, path, limpeza) {
+    try {
+        if (typeof limpeza === "function") {
+            await limpeza();
+        } else if (typeof modulo.unmount === "function") {
+            await modulo.unmount({ container, path });
+        }
+    } catch (erro) {
+        console.error(`Erro ao limpar montagem obsoleta da rota "${path}":`, erro);
+    } finally {
+        container.replaceChildren();
     }
 }
 
@@ -172,11 +189,9 @@ async function carregarRota(caminho) {
     const identificadorCarregamento = ++carregamentoAtual;
 
     try {
-        // O import só acontece quando a rota é acessada.
+        // Importação sob demanda: o módulo só é baixado quando a rota abre.
         const modulo = await rota.loader();
 
-        // Impede que uma rota antiga termine de carregar depois
-        // de uma navegação mais recente.
         if (identificadorCarregamento !== carregamentoAtual) {
             return false;
         }
@@ -190,26 +205,42 @@ async function carregarRota(caminho) {
             );
         }
 
+        // Desmonta e limpa a página anterior antes de trocar o CSS.
+        await desmontarRotaAtiva();
+
+        if (identificadorCarregamento !== carregamentoAtual) {
+            return false;
+        }
+
         await carregarEstilosDaRota(rota);
 
         if (identificadorCarregamento !== carregamentoAtual) {
             return false;
         }
 
-        await desmontarRotaAtiva();
+        container.replaceChildren();
 
-        // O router não apaga o HTML automaticamente.
-        // O próprio módulo controla a renderização do seu conteúdo.
-        const limpeza = await montar({
-            container,
-            path: rota.path,
-            query: new URLSearchParams(window.location.search)
-        });
+        let limpeza = null;
 
+        try {
+            limpeza = await montar({
+                container,
+                path: rota.path,
+                query: new URLSearchParams(window.location.search)
+            });
+        } catch (erroMontagem) {
+            container.replaceChildren();
+            throw erroMontagem;
+        }
+
+        // Uma navegação mais recente pode ter começado enquanto mount() aguardava.
         if (identificadorCarregamento !== carregamentoAtual) {
-            if (typeof limpeza === "function") {
-                await limpeza();
-            }
+            await limparModuloRecemMontado(
+                modulo,
+                container,
+                rota.path,
+                typeof limpeza === "function" ? limpeza : null
+            );
 
             return false;
         }
