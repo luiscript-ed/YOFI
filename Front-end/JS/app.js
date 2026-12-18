@@ -45,7 +45,9 @@ function registrarRotas() {
             // O container definitivo será definido na correção
             // do page.html, na próxima etapa.
             container: "#page-content",
-            styles: ["../CSS/especific/dashboard.css"]
+            // O caminho do CSS será definido após confirmar a
+            // organização final dos estilos na etapa do page.html.
+            styles: []
         }
     );
 }
