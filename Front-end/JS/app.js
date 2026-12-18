@@ -354,6 +354,21 @@ function inicializarShell() {
 
     alterarModo?.addEventListener("click", alternarModo, { signal });
 
+    // Mutations financeiras invalidam também os dados mantidos em state.js.
+    window.addEventListener("yofi:api-mutacao", evento => {
+        const endpoint = String(evento.detail?.endpoint || "");
+
+        // Atualizações de notificações não alteram os dados financeiros do Dashboard.
+        if (endpoint.startsWith("/notificacoes")) {
+            return;
+        }
+
+        estado.dados.dashboard = {};
+        estado.dados.transacoes = null;
+        estado.dados.transacoesReservadas = null;
+        estado.dados.custosRecorrentes = null;
+    }, { signal });
+
     // Permite que o áudio seja desbloqueado no primeiro gesto do usuário.
     document.addEventListener("click", ativarAudio, {
         once: true,
