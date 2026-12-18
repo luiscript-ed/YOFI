@@ -149,6 +149,19 @@ export async function apiRequest(endpoint, opcoes = {}) {
         // Qualquer mutação bem-sucedida invalida os GETs armazenados.
         if (metodo !== "GET" && respostaHTTP.ok) {
             limparCacheAPI();
+
+            // A aplicação também mantém dados compartilhados em state.js.
+            // Notifica o shell para invalidar esse estado após alterações.
+            if (typeof window !== "undefined") {
+                window.dispatchEvent(
+                    new CustomEvent("yofi:api-mutacao", {
+                        detail: {
+                            method: metodo,
+                            endpoint
+                        }
+                    })
+                );
+            }
         }
 
         return { resposta, dados, fromCache: false };
