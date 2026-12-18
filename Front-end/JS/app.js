@@ -333,11 +333,23 @@ function inicializarShell() {
     aplicarModoSalvo();
 
     menuBtn?.addEventListener("click", () => {
-        sidebar?.classList.toggle("closed");
-        app?.classList.toggle("sidebar-closed");
+        if (!sidebar) {
+            return;
+        }
 
-        const aberto = !sidebar?.classList.contains("closed");
-        menuBtn.setAttribute("aria-expanded", String(aberto));
+        if (window.innerWidth <= 800) {
+            // No mobile, o CSS mostra a sidebar com a classe .open.
+            const aberto = sidebar.classList.toggle("open");
+            sidebar.classList.toggle("closed", !aberto);
+            app?.classList.toggle("sidebar-closed", !aberto);
+            menuBtn.setAttribute("aria-expanded", String(aberto));
+            return;
+        }
+
+        // Em telas maiores, .closed recolhe a sidebar lateral.
+        const fechado = sidebar.classList.toggle("closed");
+        app?.classList.toggle("sidebar-closed", fechado);
+        menuBtn.setAttribute("aria-expanded", String(!fechado));
     }, { signal });
 
     alterarModo?.addEventListener("click", alternarModo, { signal });
@@ -355,6 +367,7 @@ function inicializarShell() {
             return;
         }
 
+        sidebar.classList.remove("open");
         sidebar.classList.add("closed");
         app?.classList.add("sidebar-closed");
         menuBtn?.setAttribute("aria-expanded", "false");
