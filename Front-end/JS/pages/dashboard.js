@@ -1249,14 +1249,9 @@ function renderizarCartoes(cartoes) {
 }
 
 function renderizarDashboard(dados) {
-    if (!dados) {
+    if (!dados || !estaMontado) {
         return;
     }
-
-  if (MYAGIF) {
-    MYAGIF.classList.add("active");
-    }
-
 
     renderizarResumo(dados);
     renderizarEconomia(dados);
@@ -1265,10 +1260,7 @@ function renderizarDashboard(dados) {
 
     carregarGraficoCategorias(dados);
     carregarGraficoEvolucao(dados);
-
-    if (MYAGIF) {
-    MYAGIF.classList.remove("active");
-}}
+}
 
 // ============================================================
 // CICLO DE VIDA DA PÁGINA
@@ -1293,10 +1285,7 @@ export function mount({ container }) {
 
     raiz.innerHTML = DASHBOARD_HTML;
 
-    MYAGIF = buscarElemento("MYAload");
-
-    // A classe MYAload é um elemento global do Dashboard.
-    // O seletor correto é por classe, não por nome de tag.
+    // O indicador de carregamento pertence ao próprio Dashboard.
     MYAGIF = raiz.querySelector(".MYAload");
 
     atualizarMesNaTela();
