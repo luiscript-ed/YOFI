@@ -848,7 +848,8 @@ function renderizarContas(contas) {
                 formatarMoeda(saldo);
         }
 
-    });
+})};
+
 
 function renderizarCartoes(cartoes) {
 
