@@ -120,10 +120,12 @@ document
 
 // RESUMO PAGE
 if (buttonResumo) {
-    buttonResumo.addEventListener("click", () => {
+    buttonResumo.addEventListener("click", async () => {
         if (pageAtual !== "resumo") {
             pageAtual = "resumo";
-            
+
+            await carregarCSS("CSS/especific/dashboard.css");
+
             mainContent.innerHTML = ` <!-- ================================================= -->
                     <!-- RESUMO DO MÊS -->
                     <!-- ================================================= -->
@@ -558,18 +560,19 @@ if (buttonResumo) {
                         </div>
 
                     </section> `
+            
             carregar();
-            carregarCSSaindanaofeito();
         }
     })
 };
 
 // CONTAS PAGE
 if (buttonContas) {
-    buttonContas.addEventListener("click", () => {
+    buttonContas.addEventListener("click", async () => {
         if (pageAtual !== "contas") {
             pageAtual = "contas";
-            
+            await carregarCSS("CSS/especific/contas.css");
+
             mainContent.innerHTML = ` 
                     <section class="page-header">
 
@@ -819,189 +822,276 @@ if (buttonContas) {
 
                     </section>`
             carregar();
-            carregarCSSaindanaofeito();
         }
     })
 };
 
 // CARTÕES PAGE
 if (buttonCartoes) {
-    buttonCartoes.addEventListener("click", () => {
+    buttonCartoes.addEventListener("click", async () => {
         if (pageAtual !== "cartoes") {
             pageAtual = "cartoes";
-            
+            await carregarCSS("CSS/especific/cartoes.css");
+
             mainContent.innerHTML = ``
 
             carregar();
-            carregarCSSaindanaofeito();
         }
     })
 };
 
 // TRANSAÇÕES PAGE
 if (buttonTransacoes) {
-    buttonTransacoes.addEventListener("click", () => {
+    buttonTransacoes.addEventListener("click", async () => {
         if (pageAtual !== "transacoes") {
             pageAtual = "transacoes";
-            
+            await carregarCSS("CSS/especific/transacoes.css");
+
             mainContent.innerHTML = ``
 
             carregar();
-            carregarCSSaindanaofeito();
         }
     })
 };
 
 // PREVISÃO PAGE
 if (buttonPrevisao) {
-    buttonPrevisao.addEventListener("click", () => {
+    buttonPrevisao.addEventListener("click", async () => {
         if (pageAtual !== "previsao") {
             pageAtual = "previsao";
-            
+            await carregarCSS("CSS/especific/previsao.css");
+
             mainContent.innerHTML = ``
 
             carregar();
-            carregarCSSaindanaofeito();
         }
     })
 };
 
 // OBJETIVOS PAGE
 if (buttonObjetivos) {
-    buttonObjetivos.addEventListener("click", () => {
+    buttonObjetivos.addEventListener("click", async () => {
         if (pageAtual !== "objetivos") {
             pageAtual = "objetivos";
-            
+            await carregarCSS("CSS/especific/objetivos.css");
+
             mainContent.innerHTML = ``
 
             carregar();
-            carregarCSSaindanaofeito();
         }
     })
 };
 
 // ORÇAMENTO PAGE
 if (buttonOrcamentos) {
-    buttonOrcamento.addEventListener("click", () => {
+    buttonOrcamento.addEventListener("click", async () => {
         if (pageAtual !== "orcamento") {
             pageAtual = "orcamento";
-            
+            await carregarCSS("CSS/especific/orcamentos.css");
+
             mainContent.innerHTML = ``
 
             carregar();
-            carregarCSSaindanaofeito();
         }
     })
 };
 
 // COFRINHO PAGE
 if (buttonCofrinho) {
-    buttonCofrinho.addEventListener("click", () => {
+    buttonCofrinho.addEventListener("click", async () => {
         if (pageAtual !== "cofrinho") {
             pageAtual = "cofrinho";
-            
+            await carregarCSS("CSS/especific/porquinho.css");
+
             mainContent.innerHTML = ``
 
             carregar();
-            carregarCSSaindanaofeito();
         }
     })
 };
 
 // MYA PAGE
 if (buttonMYA) {
-    buttonMYA.addEventListener("click", () => {
+    buttonMYA.addEventListener("click", async () => {
         if (pageAtual !== "MYA") {
             pageAtual = "MYA";
-            
+            await carregarCSS("CSS/especific/mya.css");
+
             mainContent.innerHTML = ``
 
             carregar();
-            carregarCSSaindanaofeito();
         }
     })
 };
 
 // GRAFICOS PAGE
 if (buttonGraficos) {
-    buttonGraficos.addEventListener("click", () => {
+    buttonGraficos.addEventListener("click", async () => {
         if (pageAtual !== "graficos") {
             pageAtual = "graficos";
-            
+            await carregarCSS("CSS/especific/grafico.css");
+
             mainContent.innerHTML = ``
 
             carregar();
-            carregarCSSaindanaofeito();
         }
     })
 };
 
 // CATEGORIAS PAGE
 if (buttonCategorias) {
-    buttonCategorias.addEventListener("click", () => {
+    buttonCategorias.addEventListener("click", async () => {
         if (pageAtual !== "categorias") {
             pageAtual = "categorias";
-            
+            await carregarCSS("CSS/especific/categorias.css");
+
             mainContent.innerHTML = ``
 
             carregar();
-            carregarCSSaindanaofeito();
         }
     })
 };
 
 // CALENDÁRIO PAGE
 if (buttonCalendario) {
-    buttonCalendario.addEventListener("click", () => {
+    buttonCalendario.addEventListener("click", async () => {
         if (pageAtual !== "calendario") {
             pageAtual = "calendario";
-            
-            mainContent.innerHTML = ``
+            await carregarCSS("CSS/especific/agenda.css");
 
-            carregar();
-            carregarCSSaindanaofeito();
+            mainContent.innerHTML = ` <!-- ===================================================== -->
+                    <!-- AQUI É ONDE FICA O CALENDÁRIO -->
+                    <!-- ===================================================== -->
+
+                    <section class="calendar-section">
+                    <!-- CABEÇALHO DO CALENDÁRIO -->
+                    <div class="calendar-header">
+                        <button id="calMesAnterior" class="calendar-nav-btn">‹</button>
+
+                        <div class="calendar-month-info">
+                        <h2 id="calMesAtual">Agosto</h2>
+                        <span id="calAnoAtual">2026</span>
+                        </div>
+
+                        <button id="calProximoMes" class="calendar-nav-btn">›</button>
+                    </div>
+
+                    <!-- AGENDA -->
+                    <div class="calendar">
+                        <!-- DIAS DA SEMANA -->
+                        <div class="calendar-weekdays">
+                        <div>DOM</div>
+                        <div>SEG</div>
+                        <div>TER</div>
+                        <div>QUA</div>
+                        <div>QUI</div>
+                        <div>SEX</div>
+                        <div>SÁB</div>
+                        </div>
+
+                        <!-- DIAS DO MÊS -->
+                        <div id="calendarDays" class="calendar-days">
+                        <!-- O JS vai criar os dias aqui -->
+                        </div>
+                    </div>
+                    </section>
+
+                    <!-- POPUP DE DETALHES -->
+                    <div id="transactionModal" class="transaction-modal hidden">
+                    <div class="transaction-modal-content">
+                        <button
+                        id="closeTransactionModal"
+                        class="transaction-modal-close"
+                        aria-label="Fechar"
+                        >
+                        ×
+                        </button>
+
+                        <div class="transaction-modal-header">
+                        <div id="transactionModalIcon" class="transaction-modal-icon">
+                            $
+                        </div>
+
+                        <div>
+                            <h3 id="transactionModalTitle">Transação</h3>
+
+                            <span id="transactionModalDate"> 00/00/0000 </span>
+                        </div>
+                        </div>
+
+                        <div class="transaction-modal-body">
+                        <div class="transaction-detail">
+                            <span>Tipo</span>
+                            <strong id="transactionModalType"> - </strong>
+                        </div>
+
+                        <div class="transaction-detail">
+                            <span>Categoria</span>
+                            <strong id="transactionModalCategory"> - </strong>
+                        </div>
+
+                        <div class="transaction-detail">
+                            <span>Valor</span>
+                            <strong id="transactionModalValue"> R$ 0,00 </strong>
+                        </div>
+
+                        <div class="transaction-detail">
+                            <span>Descrição</span>
+                            <strong id="transactionModalDescription"> - </strong>
+                        </div>
+
+                        <div class="transaction-detail">
+                            <span>Conta / Cartão</span>
+                            <strong id="transactionModalSource"> - </strong>
+                        </div>
+                        </div>
+                    </div>
+                    </div>`
+
+            iniciarCalendario();
+            
         }
     })
 };
 
 // CONQUISTAS PAGE
 if (buttonConquistas) {
-    buttonConquistas.addEventListener("click", () => {
+    buttonConquistas.addEventListener("click", async() => {
         if (pageAtual !== "conquistas") {
             pageAtual = "conquistas";
-            
+            await carregarCSS("CSS/especific/conquistas.css");
+
             mainContent.innerHTML = ``
 
             carregar();
-            carregarCSSaindanaofeito();
         }
     })
 };
 
 // EXPORTAR PAGE
 if (buttonExportar) {
-    buttonExportar.addEventListener("click", () => {
+    buttonExportar.addEventListener("click", async () => {
         if (pageAtual !== "exportar") {
             pageAtual = "exportar";
-            
+            await carregarCSS("CSS/especific/exportar.css");
+
             mainContent.innerHTML = ``
 
             carregar();
-            carregarCSSaindanaofeito();
         }
     })
 };
 
 // CONFIGURAÇÕES PAGE
 if (buttonConfiguracoes) {
-    buttonConfiguracoes.addEventListener("click", () => {
+    buttonConfiguracoes.addEventListener("click", async () => {
         if (pageAtual !== "configuracoes") {
             pageAtual = "configuracoes";
-            
+            await carregarCSS("CSS/especific/configuracoes.css");
+
             mainContent.innerHTML = ``
 
             carregar();
-            carregarCSSaindanaofeito();
         }
     })
 };
@@ -3103,6 +3193,40 @@ async function iniciarPagina() {
 }
 
 iniciarPagina();
+
+async function carregarCSS(caminho) {
+  return new Promise((resolve, reject) => {
+    // 1. Procura se já existe um CSS dinâmico de página carregado
+    const cssAnterior = document.querySelector('link[data-css-pagina]');
+
+    // Se o usuário clicou na mesma página que já está carregada, não faz nada
+    if (cssAnterior && cssAnterior.getAttribute('href') === caminho) {
+      resolve();
+      return;
+    }
+
+    // 2. Cria o novo <link> e marca ele como CSS de página
+    const novoLink = document.createElement('link');
+    novoLink.rel = 'stylesheet';
+    novoLink.type = 'text/css';
+    novoLink.href = caminho;
+    novoLink.setAttribute('data-css-pagina', 'true');
+
+    // 3. Só remove o CSS antigo DEPOIS que o novo terminar de carregar
+    novoLink.onload = () => {
+      if (cssAnterior) {
+        cssAnterior.remove();
+      }
+      resolve();
+    };
+
+    novoLink.onerror = () => {
+      reject(new Error(`Falha ao carregar o CSS: ${caminho}`));
+    };
+
+    document.head.appendChild(novoLink);
+  });
+}
 
 
 // ============================================================
