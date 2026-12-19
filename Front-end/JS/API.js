@@ -176,6 +176,9 @@ async function carregarTransacoes() {
     }
 }
 
+export const transacoesAPI = await carregarTransacoes();
+
+
 async function carregarTransacoesReservadas() {
 
     try {
@@ -238,6 +241,9 @@ async function carregarTransacoesReservadas() {
     }
 }
 
+export const transacoesReservadasAPI = await carregarTransacoesReservadas();
+
+
 async function carregarCustosRecorrentes() {
 
     try {
@@ -299,6 +305,8 @@ async function carregarCustosRecorrentes() {
         return [];
     }
 }
+
+export const custosRecorrentesAPI = await carregarCustosRecorrentes();
 
 
 

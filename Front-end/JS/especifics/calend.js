@@ -1,24 +1,9 @@
 // ============================================================
-// CONFIGURAÇÃO
-// ============================================================
-
-const API_URL = "https://yofi-api.onrender.com";
-
-const AUTH_URL =
-    "https://luiscript-ed.github.io/YOFI/Front-end/autentification/autentification";
-
-let usuario = null;
-let usuarioId = null;
-
-let ultimaNotificacaoId = null;
-let audioPermitido = false;
-
-// ============================================================
 // IMPORT
 // ============================================================
 
-import { carregarTransacoes, carregarTransacoesReservados, carregarCustosRecorrentes } from "API.js";
-
+import { transacoesAPI, transacoesReservadasAPI, custosRecorrentesAPI } from "API.js";
+import { atualizarMesNaTela } from "../dashboard.js";
 // ============================================================
 // ELEMENTOS
 // ============================================================
@@ -43,60 +28,6 @@ const transactionModalValue = document.getElementById("transactionModalValue");
 const transactionModalDescription = document.getElementById("transactionModalDescription");
 
 const transactionModalSource = document.getElementById("transactionModalSource");
-
-// ============================================================
-// MESES
-// ============================================================
-
-const nomesMeses = [
-
-    "Janeiro",
-    "Fevereiro",
-    "Março",
-    "Abril",
-    "Maio",
-    "Junho",
-    "Julho",
-    "Agosto",
-    "Setembro",
-    "Outubro",
-    "Novembro",
-    "Dezembro"
-
-];
-
-
-const nomesDias = [
-
-    "DOM",
-    "SEG",
-    "TER",
-    "QUA",
-    "QUI",
-    "SEX",
-    "SÁB"
-
-];
-
-
-function atualizarMesNaTela() {
-
-    if (calMesAtual) {
-
-        calMesAtual.textContent =
-            nomesMeses[
-                mesSelecionado
-            ];
-    }
-
-
-    if (calAnoAtual) {
-
-        calAnoAtual.textContent =
-            anoSelecionado;
-    }
-}
-
 
 // ============================================================
 // DATA
@@ -1090,7 +1021,7 @@ function fecharModal() {
 
 if (
     closeTransactionModal
-) {
+ ) {
 
     closeTransactionModal.addEventListener(
         "click",
@@ -1101,7 +1032,7 @@ if (
 
 if (
     transactionModal
-) {
+ ) {
 
     transactionModal.addEventListener(
         "click",
@@ -1144,26 +1075,11 @@ async function carregarCalendario() {
         atualizarMesNaTela();
 
 
-        const [
-            transacoes,
-            reservadas,
-            custos
-        ] = await Promise.all([
-
-            carregarTransacoes(),
-
-            carregarTransacoesReservadas(),
-
-            carregarCustosRecorrentes()
-
-        ]);
-
-
         const mapaEventos =
             prepararEventos(
-                transacoes,
-                reservadas,
-                custos
+                transacoesAPI,
+                transacoesReservadasAPI,
+                custosRecorrentesAPI
             );
 
 
@@ -1180,67 +1096,6 @@ async function carregarCalendario() {
     }
 }
 
-
-// ============================================================
-// NAVEGAÇÃO DOS MESES
-// ============================================================
-
-async function atualizarMes(
-    direcao
-) {
-
-    mesSelecionado +=
-        direcao;
-
-
-    if (
-        mesSelecionado < 0
-    ) {
-
-        mesSelecionado =
-            11;
-
-        anoSelecionado--;
-    }
-
-
-    if (
-        mesSelecionado > 11
-    ) {
-
-        mesSelecionado =
-            0;
-
-        anoSelecionado++;
-    }
-
-
-    await carregarCalendario();
-}
-
-
-if (calMesAnterior) {
-
-    calMesAnterior.addEventListener(
-        "click",
-        () => {
-            atualizarMes(-1);
-        }
-    );
-}
-
-
-if (calProximoMes) {
-
-    calProximoMes.addEventListener(
-        "click",
-        () => {
-            atualizarMes(1);
-        }
-    );
-}
-
-
 // ============================================================
 // INICIALIZAÇÃO
 // ============================================================
@@ -1255,9 +1110,6 @@ async function iniciarCalendario() {
 
 
     await carregarCalendario();
-
-
-    await carregarContadorNotificacoes();
 
 
     console.log(

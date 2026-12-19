@@ -33,11 +33,13 @@ linear-gradient(
 --purple-dark: #6d28d9;
 --green: #34d399;
 --red: #f87171;
+--danger: #ef4444;
+--success: #4ade80;
 --yellow: #fbbf24;
 --blue: #60a5fa;
---sidebar-width: 275px;
+--sidebar-width: 265px;
 --topbar-height: 72px;
---radius: 18px;
+--radius: 17px;
 }
 
 /* =========================================================

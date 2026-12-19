@@ -14,13 +14,16 @@ let graficoEvolucao = null;
 
 let ultimaNotificacaoId = null;
 let audioPermitido = false;
-
+let pageAtual = "resumo";
 // ============================================================
 // LISTA DE IMPORTS
 // ============================================================
 
 import { carregarDashboard } from "API.js";
-import { apiGet, apiDelete, EscaparHTML } from "API.js";
+import { apiGet, apiDelete } from "API.js";
+
+// ESPECFICOS
+
 import { iniciarCalendario } from "especifics/calend.js";
 
 // ============================================================
@@ -38,6 +41,8 @@ const usuarioImagem = document.getElementById("usuarioImagem");
 const mesAtual = document.getElementById("mesAtual");
 const anoAtual = document.getElementById("anoAtual");
 
+const mainContent = document.querySelector(".main-content");
+
 const resultadoMYA = document.getElementById("myaResultado");
 const MYAGIF = document.querySelector("MYAload");
 
@@ -46,14 +51,32 @@ if (MYAGIF) {
 }
 
 const notificationBtn = document.getElementById("notificationBtn");
-
 const notificationPanel = document.getElementById("notificationPanel");
 
 const notificationList = document.getElementById("notificationList");
-
 const notificationCount = document.getElementById("notificationCount");
 
+// Buttons
 
+const buttonResumo = document.getElementById("id-resumo");
+const buttonContas = document.getElementById("id-contas");
+const buttonCartoes = document.getElementById("id-cartoes");
+
+const buttonTransacoes = document.getElementById("id-transacoes");
+const buttonPrevisao = document.getElementById("id-previsao");
+const buttonObjetivos = document.getElementById("id-objetivos");
+
+const buttonOrcamentos = document.getElementById("id-orcamentos");
+const buttonCofrinho = document.getElementById("id-cofrinho");
+const buttonMYA = document.getElementById("id-mya");
+
+const buttonGraficos = document.getElementById("id-graficos");
+const buttonCategorias = document.getElementById("id-categorias");
+const buttonCalendario = document.getElementById("id-calendario");
+
+const buttonConquistas = document.getElementById("id-conquistas");
+const buttonExportar = document.getElementById("id-importar-exportar");
+const buttonConfiguracoes = document.getElementById("id-configuracoes");
 
 // ============================================================
 // SIDEBAR
@@ -90,6 +113,898 @@ document
         });
 });
 
+
+// ============================================================
+// PAGINAÇÃO
+// ============================================================
+
+// RESUMO PAGE
+if (buttonResumo) {
+    buttonResumo.addEventListener("click", () => {
+        if (pageAtual !== "resumo") {
+            pageAtual = "resumo";
+            
+            mainContent.innerHTML = ` <!-- ================================================= -->
+                    <!-- RESUMO DO MÊS -->
+                    <!-- ================================================= -->
+
+                    <section class="month-summary">
+
+
+                        <div class="summary-card">
+
+                            <span>
+                                Saldo Atual
+                            </span>
+
+                            <strong id="saldo">
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-card">
+
+                            <span>
+                                Receitas
+                            </span>
+
+                            <strong id="ganhos">
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-card">
+
+                            <span>
+                                Despesas
+                            </span>
+
+                            <strong id="gastos">
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+
+                    </section>
+
+
+
+                    <!-- ================================================= -->
+                    <!-- CONTAS -->
+                    <!-- ================================================= -->
+
+                    <section
+                        id="contas"
+                        class="dashboard-section accounts-section"
+                        >
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <h2>
+                                    Contas
+                                </h2>
+
+                                <p>
+                                    Acompanhe seus principais recursos financeiros.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="accounts-grid">
+
+
+                            <!-- INVESTIMENTOS -->
+                            <div class="account-card">
+
+                                <div class="account-icon">
+
+                                    <img
+                                        src="../Imagens-Audios/homepage/investi.png"
+                                        alt="Investimentos"
+                                    >
+
+                                </div>
+
+                                <div class="account-info">
+
+                                    <span>
+                                        Investimentos
+                                    </span>
+
+                                    <strong id="investimentos">
+                                        R$ 0,00
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- CARTEIRA -->
+                            <div class="account-card">
+
+                                <div class="account-icon">
+
+                                    <img
+                                        src="../Imagens-Audios/homepage/carteira.png"
+                                        alt="Carteira"
+                                    >
+
+                                </div>
+
+                                <div class="account-info">
+
+                                    <span>
+                                        Minha carteira
+                                    </span>
+
+                                    <strong id="carteira">
+                                        R$ 0,00
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- CONTA CORRENTE -->
+                            <div class="account-card">
+
+                                <div class="account-icon">
+
+                                    <img
+                                        src="../Imagens-Audios/homepage/corrente.png"
+                                        alt="Conta Corrente"
+                                    >
+
+                                </div>
+
+                                <div class="account-info">
+
+                                    <span>
+                                        Minha conta corrente
+                                    </span>
+
+                                    <strong id="contaCorrente">
+                                        R$ 0,00
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </section>
+
+                    <!-- ================================================= -->
+                    <!-- CARTÕES -->
+                    <!-- ================================================= -->
+
+                    <section
+                        id="cartoes"
+                        class="dashboard-section accounts-section"
+                        >
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <h2>
+                                Cartões
+                                </h2>
+
+                                <p>
+                                    Acompanhe seus cartões de crédito.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="accounts-grid"
+                            id="lista-cartoes"
+                        >
+
+                        </div>
+
+                    </section>
+
+                    <!-- ================================================= -->
+                    <!-- ECONOMIA MENSAL -->
+                    <!-- ================================================= -->
+
+                    <section
+                        class="dashboard-section economia-section"
+                        >
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <h2>
+                                    Economia Mensal
+                                </h2>
+
+                                <p>
+                                    Veja quanto da sua renda está sendo preservada.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="economia-card">
+
+
+                            <!-- RECEITAS CONSIDERADAS -->
+                            <div class="economia-info">
+
+                                <span>
+                                    Receitas consideradas
+                                </span>
+
+                                <strong id="economiaReceitas">
+                                    R$ 0,00
+                                </strong>
+
+                            </div>
+
+
+                            <!-- DESPESAS CONSIDERADAS -->
+                            <div class="economia-info">
+
+                                <span>
+                                    Despesas consideradas
+                                </span>
+
+                                <strong id="economiaDespesas">
+                                    R$ 0,00
+                                </strong>
+
+                            </div>
+
+
+                            <!-- PROGRESSO -->
+                            <div class="economia-progress-area">
+
+                                <div class="economia-progress-header">
+
+                                    <span>
+                                        Taxa de economia
+                                    </span>
+
+                                    <strong id="taxaEconomia">
+                                        0%
+                                    </strong>
+
+                                </div>
+
+
+                                <div
+                                    class="economia-progress"
+                                    aria-label="Taxa de economia"
+                                >
+
+                                    <div
+                                        id="economiaProgressBar"
+                                        class="economia-progress-fill"
+                                    >
+                                    </div>
+
+                                </div>
+
+
+                                <div class="economia-saved">
+
+                                    <span>
+                                        Valor economizado
+                                    </span>
+
+                                    <strong id="valorEconomizado">
+                                        R$ 0,00
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+
+                    <!-- ================================================= -->
+                    <!-- GRÁFICO DE DESPESAS POR CATEGORIA -->
+                    <!-- ================================================= -->
+
+                    <section
+                        id="categorias"
+                        class="dashboard-section"
+                        >
+
+                        <div class="chart-card">
+
+                            <div class="section-header">
+
+                                <div>
+
+                                    <h2>
+                                        Gastos por Categoria
+                                    </h2>
+
+                                    <p>
+                                        Veja onde seu dinheiro está sendo gasto.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="chart-container">
+
+                                <canvas
+                                    id="graficoCategorias"
+                                ></canvas>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+
+                    <!-- ================================================= -->
+                    <!-- EVOLUÇÃO DAS DESPESAS -->
+                    <!-- ================================================= -->
+
+                    <section
+                        id="graficos"
+                        class="dashboard-section"
+                    >
+
+                        <div class="chart-card">
+
+                            <div class="section-header">
+
+                                <div>
+
+                                    <h2>
+                                        Evolução das Despesas
+                                    </h2>
+
+                                    <p>
+                                        Acompanhe seus gastos ao longo das semanas do mês.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="chart-container">
+
+                                <canvas
+                                    id="graficoEvolucaoDespesas"
+                                ></canvas>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+
+                    <!-- ================================================= -->
+                    <!-- ÚLTIMAS TRANSAÇÕES -->
+                    <!-- ================================================= -->
+
+                    <section class="dashboard-section">
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <h2>
+                                    Últimas Transações
+                                </h2>
+
+                                <p>
+                                    Suas movimentações mais recentes.
+                                </p>
+
+                            </div>
+
+
+                            <a
+                                href="https://luiscript-ed.github.io/YOFI/Front-end/forms/form"
+                                class="section-action"
+                            >
+                                Ver todas
+                            </a>
+
+                        </div>
+
+
+                        <div
+                            id="lista-transacoes"
+                            class="transactions-list"
+                        >
+
+                            <div class="sem-transacoes">
+
+                                Nenhuma transação encontrada.
+
+                            </div>
+
+                        </div>
+
+                    </section> `
+            carregar();
+            carregarCSSaindanaofeito();
+        }
+    })
+};
+
+// CONTAS PAGE
+if (buttonContas) {
+    buttonContas.addEventListener("click", () => {
+        if (pageAtual !== "contas") {
+            pageAtual = "contas";
+            
+            mainContent.innerHTML = ` 
+                    <section class="page-header">
+
+                        <div>
+
+                            <span class="page-eyebrow">
+                                FINANÇAS
+                            </span>
+
+                            <h1>
+                                Minhas contas
+                            </h1>
+
+                            <p>
+                                Organize suas contas, acompanhe seus saldos e mantenha tudo sob controle.
+                            </p>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ================================================= -->
+                    <!-- FORMULÁRIO -->
+                    <!-- ================================================= -->
+
+                    <section class="account-form-section">
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <h2 id="formTitulo">
+                                    Criar conta
+                                </h2>
+
+                                <p>
+                                    Cadastre uma conta bancária, carteira ou outro tipo de recurso.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <form id="contaForm" class="account-form">
+
+                            <input type="hidden" id="contaId">
+
+
+                            <div class="form-group form-group-wide">
+
+                                <label for="nomeConta">
+                                    Nome da conta
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="nomeConta"
+                                    placeholder="Ex.: Minha conta Nubank"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="tipoConta">
+                                    Tipo
+                                </label>
+
+                                <select
+                                    id="tipoConta"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Selecione
+                                    </option>
+
+                                    <option value="corrente">
+                                        Conta corrente
+                                    </option>
+
+                                    <option value="poupanca">
+                                        Poupança
+                                    </option>
+
+                                    <option value="carteira">
+                                        Carteira
+                                    </option>
+
+                                    <option value="investimento">
+                                        Investimento
+                                    </option>
+
+                                    <option value="outro">
+                                        Outro
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="saldoInicial">
+                                    Saldo inicial
+                                </label>
+
+                                <div class="money-input">
+
+                                    <span>
+                                        R$
+                                    </span>
+
+                                    <input
+                                        type="number"
+                                        id="saldoInicial"
+                                        min="0"
+                                        step="0.01"
+                                        value="0"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-actions">
+
+                                <button
+                                    type="submit"
+                                    id="salvarConta"
+                                    class="primary-btn"
+                                >
+                                    Criar conta
+                                </button>
+
+                                <button
+                                    type="button"
+                                    id="cancelarEdicao"
+                                    class="secondary-btn hidden"
+                                >
+                                    Cancelar edição
+                                </button>
+
+                            </div>
+
+                        </form>
+
+
+                        <p
+                            id="mensagem"
+                            class="form-message"
+                        ></p>
+
+                    </section>
+
+
+                    <!-- ================================================= -->
+                    <!-- RESUMO -->
+                    <!-- ================================================= -->
+
+                    <section class="account-summary">
+
+                        <div class="summary-card">
+
+                            <span>
+                                Contas cadastradas
+                            </span>
+
+                            <strong id="totalContas">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-card">
+
+                            <span>
+                                Saldo total
+                            </span>
+
+                            <strong id="saldoTotal">
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-card">
+
+                            <span>
+                                Contas ativas
+                            </span>
+
+                            <strong id="contasAtivas">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ================================================= -->
+                    <!-- LISTA -->
+                    <!-- ================================================= -->
+
+                    <section class="accounts-section">
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <h2>
+                                    Minhas contas
+                                </h2>
+
+                                <p>
+                                    Veja seus saldos atuais e gerencie suas contas.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="contasList"
+                            class="accounts-grid"
+                        >
+
+                            <div
+                                id="loadingContas"
+                                class="empty-state"
+                            >
+                                Carregando contas...
+                            </div>
+
+                        </div>
+
+                    </section>`
+            carregar();
+            carregarCSSaindanaofeito();
+        }
+    })
+};
+
+// CARTÕES PAGE
+if (buttonCartoes) {
+    buttonCartoes.addEventListener("click", () => {
+        if (pageAtual !== "cartoes") {
+            pageAtual = "cartoes";
+            
+            mainContent.innerHTML = ``
+
+            carregar();
+            carregarCSSaindanaofeito();
+        }
+    })
+};
+
+// TRANSAÇÕES PAGE
+if (buttonTransacoes) {
+    buttonTransacoes.addEventListener("click", () => {
+        if (pageAtual !== "transacoes") {
+            pageAtual = "transacoes";
+            
+            mainContent.innerHTML = ``
+
+            carregar();
+            carregarCSSaindanaofeito();
+        }
+    })
+};
+
+// PREVISÃO PAGE
+if (buttonPrevisao) {
+    buttonPrevisao.addEventListener("click", () => {
+        if (pageAtual !== "previsao") {
+            pageAtual = "previsao";
+            
+            mainContent.innerHTML = ``
+
+            carregar();
+            carregarCSSaindanaofeito();
+        }
+    })
+};
+
+// OBJETIVOS PAGE
+if (buttonObjetivos) {
+    buttonObjetivos.addEventListener("click", () => {
+        if (pageAtual !== "objetivos") {
+            pageAtual = "objetivos";
+            
+            mainContent.innerHTML = ``
+
+            carregar();
+            carregarCSSaindanaofeito();
+        }
+    })
+};
+
+// ORÇAMENTO PAGE
+if (buttonOrcamentos) {
+    buttonOrcamento.addEventListener("click", () => {
+        if (pageAtual !== "orcamento") {
+            pageAtual = "orcamento";
+            
+            mainContent.innerHTML = ``
+
+            carregar();
+            carregarCSSaindanaofeito();
+        }
+    })
+};
+
+// COFRINHO PAGE
+if (buttonCofrinho) {
+    buttonCofrinho.addEventListener("click", () => {
+        if (pageAtual !== "cofrinho") {
+            pageAtual = "cofrinho";
+            
+            mainContent.innerHTML = ``
+
+            carregar();
+            carregarCSSaindanaofeito();
+        }
+    })
+};
+
+// MYA PAGE
+if (buttonMYA) {
+    buttonMYA.addEventListener("click", () => {
+        if (pageAtual !== "MYA") {
+            pageAtual = "MYA";
+            
+            mainContent.innerHTML = ``
+
+            carregar();
+            carregarCSSaindanaofeito();
+        }
+    })
+};
+
+// GRAFICOS PAGE
+if (buttonGraficos) {
+    buttonGraficos.addEventListener("click", () => {
+        if (pageAtual !== "graficos") {
+            pageAtual = "graficos";
+            
+            mainContent.innerHTML = ``
+
+            carregar();
+            carregarCSSaindanaofeito();
+        }
+    })
+};
+
+// CATEGORIAS PAGE
+if (buttonCategorias) {
+    buttonCategorias.addEventListener("click", () => {
+        if (pageAtual !== "categorias") {
+            pageAtual = "categorias";
+            
+            mainContent.innerHTML = ``
+
+            carregar();
+            carregarCSSaindanaofeito();
+        }
+    })
+};
+
+// CALENDÁRIO PAGE
+if (buttonCalendario) {
+    buttonCalendario.addEventListener("click", () => {
+        if (pageAtual !== "calendario") {
+            pageAtual = "calendario";
+            
+            mainContent.innerHTML = ``
+
+            carregar();
+            carregarCSSaindanaofeito();
+        }
+    })
+};
+
+// CONQUISTAS PAGE
+if (buttonConquistas) {
+    buttonConquistas.addEventListener("click", () => {
+        if (pageAtual !== "conquistas") {
+            pageAtual = "conquistas";
+            
+            mainContent.innerHTML = ``
+
+            carregar();
+            carregarCSSaindanaofeito();
+        }
+    })
+};
+
+// EXPORTAR PAGE
+if (buttonExportar) {
+    buttonExportar.addEventListener("click", () => {
+        if (pageAtual !== "exportar") {
+            pageAtual = "exportar";
+            
+            mainContent.innerHTML = ``
+
+            carregar();
+            carregarCSSaindanaofeito();
+        }
+    })
+};
+
+// CONFIGURAÇÕES PAGE
+if (buttonConfiguracoes) {
+    buttonConfiguracoes.addEventListener("click", () => {
+        if (pageAtual !== "configuracoes") {
+            pageAtual = "configuracoes";
+            
+            mainContent.innerHTML = ``
+
+            carregar();
+            carregarCSSaindanaofeito();
+        }
+    })
+};
 
 // ============================================================
 // AUTENTICAÇÃO
@@ -2142,24 +3057,7 @@ salvarUrlAtual();
 // ============================================================
 // INICIALIZAÇÃO
 // ============================================================
-
-async function iniciarPagina() {
-    // =======================================
-    // Iniciando YOFI
-    // =======================================
-
-    console.log("🚀 Iniciando YOFI...");
-
-    const autenticado = await verificarLogin();
-
-    if (!autenticado) {
-        return;
-    }
-
-    if (MYAGIF) {
-        MYAGIF.classList.add("active");
-    }
-
+async function carregar() {
     atualizarMesNaTela();
 
     const dados = await carregarDash();
@@ -2179,14 +3077,29 @@ async function iniciarPagina() {
     if (MYAGIF) {
         MYAGIF.classList.remove("active");
     }
+}
+
+
+async function iniciarPagina() {
+    // =======================================
+    // Iniciando YOFI
+    // =======================================
+
+    console.log("🚀 Iniciando YOFI...");
+
+    const autenticado = await verificarLogin();
+
+    if (!autenticado) {
+        return;
+    }
+
+    if (MYAGIF) {
+        MYAGIF.classList.add("active");
+    }
+
+    carregar();
 
     console.log("✅ Dashboard carregado.");
-
-    // =====================================
-    // Iniciando Calendário
-    // =====================================
-
-    iniciarCalendario();
 }
 
 iniciarPagina();
