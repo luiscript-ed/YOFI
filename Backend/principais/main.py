@@ -60,7 +60,8 @@ async def add_security_headers_and_force_https(request: Request, call_next):
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "https://luiscript-ed.github.io"
+        "https://luiscript-ed.github.io",
+        "http://127.0.0.1:6767"
     ],
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
