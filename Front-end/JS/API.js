@@ -9,12 +9,12 @@ const AUTH_URL = "https://luiscript-ed.github.io/YOFI/Front-end/autentification/
 // AUXILIARES 
 // ============================================================
 
-function formatarMoeda(valor) {
+export function formatarMoeda(valor) {
     return `R$ ${(Number(valor) || 0).toFixed(2)}`;
 }
 
 
-async function obterJSON(resposta) {
+export async function obterJSON(resposta) {
     const texto = await resposta.text();
 
     if (!texto) {
@@ -29,7 +29,7 @@ async function obterJSON(resposta) {
 }
 
 
-function escaparHTML(valor) {
+export function escaparHTML(valor) {
     if (valor === null || valor === undefined) {
         return "";
     }
@@ -584,6 +584,8 @@ export async function buscarContas() {
     }
 }
 
+export const contasAPI = await buscarContas
+
 export async function cadastrarConta(id, dadosConta) {
         try {
 
@@ -714,4 +716,162 @@ export async function deletarConta(id) {
 
         return false;
 
-    } }
+    } 
+}
+
+// ============================================================
+//  TRANSAÇÕES
+// ============================================================
+
+export async function hojeISO() {
+    const agora = new Date();
+
+    const ano = agora.getFullYear();
+    const mes = String(agora.getMonth() + 1).padStart(2, "0");
+    const dia = String(agora.getDate()).padStart(2, "0");
+
+    return `${ano}-${mes}-${dia}`;
+}
+
+export async function cadastrarTransacao(dados) {
+    try {
+        const resposta =
+            await fetch(
+                `${API_URL}/transacoes`,
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    credentials:
+                        "include",
+
+                    body:
+                        JSON.stringify(
+                            dados
+                        )
+                }
+            );
+
+
+        let resultado = {};
+
+        
+
+            resultado =
+                await resposta.json();
+
+        } catch {
+
+            resultado = {};
+        }
+
+
+        if (!resposta.ok) {
+
+            throw new Error(
+                resultado.detail ||
+                "Erro ao cadastrar a transação."
+            );
+        }
+
+
+        return resultado;
+}
+
+export async function cadastrarCustosRecorrentes(dados) {
+    
+    const resposta = await fetch(
+        `${API_URL}/custos-recorrentes`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: 
+                "include",
+            body: 
+            JSON.stringify(dados)
+  });
+
+  let resultado = {};
+
+  try {
+    resultado = await resposta.json();
+  } catch {
+    resultado = {};
+  }
+
+  if (!resposta.ok) {
+    throw new Error(
+      resultado.detail || "Erro ao cadastrar o custo recorrente."
+    );
+  }
+
+  return resultado;
+}
+
+export async function cadastrarTransacaoReservada(dados) {
+    
+    const resposta = await fetch(
+        `${API_URL}/transacoes-reservadas`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: 
+                "include",
+            body: 
+            JSON.stringify(dados)
+  });
+
+  let resultado = {};
+
+  try {
+    resultado = await resposta.json();
+  } catch {
+    resultado = {};
+  }
+
+  if (!resposta.ok) {
+    throw new Error(
+      resultado.detail || "Erro ao reservar a transação"
+    );
+  }
+
+  return resultado;
+}
+
+export async function movimentarDinheiro(dados) {
+    
+    const resposta = await fetch(
+        `${API_URL}/movimentacoes`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: 
+                "include",
+            body: 
+            JSON.stringify(dados)
+  });
+
+  let resultado = {};
+
+  try {
+    resultado = await resposta.json();
+  } catch {
+    resultado = {};
+  }
+
+  if (!resposta.ok) {
+    throw new Error(
+      resultado.detail || "Erro ao movimentar dinheiro"
+    );
+  }
+
+  return resultado;
+}

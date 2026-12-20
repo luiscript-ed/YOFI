@@ -23,47 +23,13 @@ let dadosFinanceiros = {
 // ELEMENTOS FORMATADOS PARA GANHAR MAIS LINHA
 // ============================================================
 
-const fileInput = 
-    document.getElementById("fileInput");
+const fileInput = document.getElementById("fileInput");
 
-const importBtn = 
-    document.getElementById("importBtn");
+const importBtn = document.getElementById("importBtn");
 
-const exportBtn = 
-    document.getElementById("exportBtn");
+const exportBtn = document.getElementById("exportBtn");
 
-const exportFormat = 
-    document.getElementById("exportFormat");
-
-const notificationBtn =
-    document.getElementById("notificationBtn");
-
-const notificationPanel =
-    document.getElementById("notificationPanel");
-
-const notificationCount =
-    document.getElementById("notificationCount");
-
-const notificationList =
-    document.getElementById("notificationList");
-
-const usuarioNome =
-    document.getElementById("usuarioNome");
-
-const usuarioEmail =
-    document.getElementById("usuarioEmail");
-
-const usuarioImagem =   
-    document.getElementById("usuarioImagem");
-
-const sidebar =
-    document.getElementById("sidebar");
-
-const app =
-    document.getElementById("app");
-
-const menuBtn =
-    document.getElementById("menuBtn");
+const exportFormat = document.getElementById("exportFormat");
 
 // ============================================================
 // UTILIDADES
@@ -82,7 +48,6 @@ function escaparHTML(valor) {
         .replaceAll("'", "&#039;");
 }
 
-
 async function obterJSON(resposta) {
     const texto = await resposta.text();
 
@@ -96,7 +61,6 @@ async function obterJSON(resposta) {
         return texto;
     }
 }
-
 
 async function apiRequest(endpoint, opcoes = {}) {
     const resposta = await fetch(
@@ -122,180 +86,6 @@ async function apiRequest(endpoint, opcoes = {}) {
         resposta,
         dados
     };
-}
-
-// ============================================================
-// EVENTOS DE SIDEBAR
-// ============================================================
-
-function atualizarEstadoMenu() {
-
-    if (!sidebar || !menuBtn) {
-        return;
-    }
-
-    const aberta =
-        window.innerWidth <= 800
-            ? sidebar.classList.contains("open")
-            : !sidebar.classList.contains("closed");
-
-    menuBtn.setAttribute(
-        "aria-expanded",
-        String(aberta)
-    );
-
-}
-
-
-function alternarSidebar() {
-
-    if (!sidebar || !app) {
-        return;
-    }
-
-    if (window.innerWidth <= 800) {
-
-        sidebar.classList.toggle("open");
-
-    } else {
-
-        sidebar.classList.toggle("closed");
-
-        app.classList.toggle(
-            "sidebar-closed"
-        );
-
-    }
-
-    atualizarEstadoMenu();
-
-}
-
-
-if (menuBtn) {
-
-    menuBtn.addEventListener(
-        "click",
-        alternarSidebar
-    );
-
-}
-
-
-document
-    .querySelectorAll(".sidebar-link")
-    .forEach(link => {
-
-        link.addEventListener(
-            "click",
-            () => {
-
-                if (
-                    window.innerWidth <= 800
-                ) {
-
-                    sidebar.classList.remove(
-                        "open"
-                    );
-
-                    atualizarEstadoMenu();
-
-                }
-
-            }
-        );
-
-    });
-
-
-    window.addEventListener(
-        "resize",
-        () => {
-
-            if (
-                window.innerWidth > 800
-            ) {
-
-                sidebar.classList.remove(
-                    "open"
-                );
-
-            }
-
-            atualizarEstadoMenu();
-
-        }
-);
-
-// ============================================================
-// AUTENTICAÇÃO
-// ============================================================
-
-async function verificarLogin() {
-    try {
-        const { resposta, dados } = await apiRequest("/me");
-
-        if (!resposta.ok) {
-            console.warn(
-                "Usuário não autenticado:",
-                resposta.status,
-                dados
-            );
-
-            return false;
-        }
-
-        usuario = dados;
-        usuarioId = usuario?.usuario_id;
-
-        if (!usuarioId) {
-            console.error(
-                "O endpoint /me não retornou usuario_id."
-            );
-
-            return false;
-        }
-
-        console.log(
-            "Usuário autenticado:",
-            usuario
-        );
-
-        console.log(
-            "ID do usuário:",
-            usuarioId
-        );
-
-        if (usuarioNome) {
-            usuarioNome.textContent =
-                usuario.nome || "Usuário";
-        }
-
-        if (usuarioEmail) {
-            usuarioEmail.textContent =
-                usuario.email || "";
-        }
-
-        if (usuarioImagem) {
-            if (usuario.imagem) {
-                usuarioImagem.src = usuario.imagem;
-                usuarioImagem.alt = usuario.nome || "Foto do usuário";
-            } else {
-                usuarioImagem.src = "../Imagens-Audios/404/usuarioGenerico.png";
-                usuarioImagem.alt = "Usuário";
-            }
-        }
-
-        return true;
-
-    } catch (erro) {
-        console.error(
-            "Erro ao verificar autenticação:",
-            erro
-        );
-
-        return false;
-    }
 }
 
 // ============================================================

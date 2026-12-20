@@ -1901,7 +1901,9 @@ if (buttonPrevisao) {
             pageAtual = "previsao";
             await carregarCSS("CSS/especific/previsao.css");
 
-            mainContent.innerHTML = ``
+            mainContent.innerHTML = `    <!-- ===================================================== -->
+                <!-- AQUI É ONDE FICARÁ AS PREVISÕES FINANCEIRAS -->
+                <!-- ===================================================== -->`
 
             carregar();
         }
@@ -1915,7 +1917,310 @@ if (buttonObjetivos) {
             pageAtual = "objetivos";
             await carregarCSS("CSS/especific/objetivos.css");
 
-            mainContent.innerHTML = ``
+            mainContent.innerHTML = `<section class="page-header">
+
+                            <div>
+
+                                <span class="page-eyebrow">
+                                    PLANEJAR
+                                </span>
+
+                                <h1>
+                                    Meus objetivos
+                                </h1>
+
+                                <p>
+                                    Transforme seus planos em metas e acompanhe seu progresso.
+                                </p>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- ================================================= -->
+                        <!-- FORMULÁRIO -->
+                        <!-- ================================================= -->
+
+                        <section class="goal-form-section">
+
+                            <div class="section-header">
+
+                                <div>
+
+                                    <h2 id="formTitulo">
+                                        Criar objetivo
+                                    </h2>
+
+                                    <p>
+                                        Defina uma meta, um valor e um prazo para alcançá-la.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <form
+                                id="objetivoForm"
+                                class="goal-form"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    id="objetivoId"
+                                >
+
+
+                                <div class="form-group form-group-wide">
+
+                                    <label for="nomeObjetivo">
+                                        Nome do objetivo
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="nomeObjetivo"
+                                        placeholder="Ex.: Viajar para a Europa"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="tipoObjetivo">
+                                        Tipo
+                                    </label>
+
+                                    <select
+                                        id="tipoObjetivo"
+                                        required
+                                    >
+
+                                        <option value="">
+                                            Selecione
+                                        </option>
+
+                                        <option value="viagem">
+                                            Viagem
+                                        </option>
+
+                                        <option value="compra">
+                                            Compra
+                                        </option>
+
+                                        <option value="reserva">
+                                            Reserva de emergência
+                                        </option>
+
+                                        <option value="investimento">
+                                            Investimento
+                                        </option>
+
+                                        <option value="outro">
+                                            Outro
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="valorMeta">
+                                        Valor da meta
+                                    </label>
+
+                                    <div class="money-input">
+
+                                        <span>
+                                            R$
+                                        </span>
+
+                                        <input
+                                            type="number"
+                                            id="valorMeta"
+                                            min="0.01"
+                                            step="0.01"
+                                            placeholder="0,00"
+                                            required
+                                        >
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="valorAtual">
+                                        Valor atual
+                                    </label>
+
+                                    <div class="money-input">
+
+                                        <span>
+                                            R$
+                                        </span>
+
+                                        <input
+                                            type="number"
+                                            id="valorAtual"
+                                            min="0"
+                                            step="0.01"
+                                            value="0"
+                                            required
+                                        >
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="prazo">
+                                        Prazo
+                                    </label>
+
+                                    <input
+                                        type="date"
+                                        id="prazo"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-actions">
+
+                                    <button
+                                        type="submit"
+                                        id="salvarObjetivo"
+                                        class="primary-btn"
+                                    >
+                                        Criar objetivo
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        id="cancelarEdicao"
+                                        class="secondary-btn hidden"
+                                    >
+                                        Cancelar edição
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+
+                            <p
+                                id="mensagem"
+                                class="form-message"
+                            ></p>
+
+                        </section>
+
+
+                        <!-- ================================================= -->
+                        <!-- RESUMO -->
+                        <!-- ================================================= -->
+
+                        <section class="goal-summary">
+
+                            <div class="summary-card">
+
+                                <span>
+                                    Objetivos cadastrados
+                                </span>
+
+                                <strong id="totalObjetivos">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="summary-card">
+
+                                <span>
+                                    Meta total
+                                </span>
+
+                                <strong id="metaTotal">
+                                    R$ 0,00
+                                </strong>
+
+                            </div>
+
+
+                            <div class="summary-card">
+
+                                <span>
+                                    Valor acumulado
+                                </span>
+
+                                <strong id="valorAtualTotal">
+                                    R$ 0,00
+                                </strong>
+
+                            </div>
+
+
+                            <div class="summary-card">
+
+                                <span>
+                                    Progresso geral
+                                </span>
+
+                                <strong id="progressoGeral">
+                                    0%
+                                </strong>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- ================================================= -->
+                        <!-- OBJETIVOS -->
+                        <!-- ================================================= -->
+
+                        <section class="goals-section">
+
+                            <div class="section-header">
+
+                                <div>
+
+                                    <h2>
+                                        Meus objetivos
+                                    </h2>
+
+                                    <p>
+                                        Acompanhe o progresso das suas metas financeiras.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div
+                                id="objetivosList"
+                                class="goals-grid"
+                            >
+
+                                <div class="empty-state">
+                                    Carregando objetivos...
+                                </div>
+
+                            </div>
+
+                        </section>`
 
             carregar();
         }
@@ -1929,7 +2234,311 @@ if (buttonOrcamentos) {
             pageAtual = "orcamento";
             await carregarCSS("CSS/especific/orcamentos.css");
 
-            mainContent.innerHTML = ``
+            mainContent.innerHTML = `<!-- CABEÇALHO -->
+
+                        <section class="page-header">
+
+                            <div>
+
+                                <span class="page-eyebrow">
+                                    PLANEJAR
+                                </span>
+
+                                <h1>
+                                    Orçamentos
+                                </h1>
+
+                                <p>
+                                    Defina limites para seus gastos e acompanhe seu desempenho.
+                                </p>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- ================================================= -->
+                        <!-- FORMULÁRIO -->
+                        <!-- ================================================= -->
+
+                        <section class="budget-form-section">
+
+                            <div class="section-header">
+
+                                <div>
+
+                                    <h2 id="formTitulo">
+                                        Criar orçamento
+                                    </h2>
+
+                                    <p>
+                                        Defina quanto você pretende gastar em uma categoria.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <form
+                                id="orcamentoForm"
+                                class="budget-form"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    id="orcamentoId"
+                                >
+
+
+                                <div class="form-group">
+
+                                    <label for="categoria">
+                                        Categoria
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="categoria"
+                                        placeholder="Ex.: Alimentação"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="limite">
+                                        Limite
+                                    </label>
+
+                                    <div class="money-input">
+
+                                        <span>
+                                            R$
+                                        </span>
+
+                                        <input
+                                            type="number"
+                                            id="limite"
+                                            min="0.01"
+                                            step="0.01"
+                                            placeholder="0,00"
+                                            required
+                                        >
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="mes">
+                                        Mês
+                                    </label>
+
+                                    <select id="mes" required>
+
+                                        <option value="1">
+                                            Janeiro
+                                        </option>
+
+                                        <option value="2">
+                                            Fevereiro
+                                        </option>
+
+                                        <option value="3">
+                                            Março
+                                        </option>
+
+                                        <option value="4">
+                                            Abril
+                                        </option>
+
+                                        <option value="5">
+                                            Maio
+                                        </option>
+
+                                        <option value="6">
+                                            Junho
+                                        </option>
+
+                                        <option value="7">
+                                            Julho
+                                        </option>
+
+                                        <option value="8">
+                                            Agosto
+                                        </option>
+
+                                        <option value="9">
+                                            Setembro
+                                        </option>
+
+                                        <option value="10">
+                                            Outubro
+                                        </option>
+
+                                        <option value="11">
+                                            Novembro
+                                        </option>
+
+                                        <option value="12">
+                                            Dezembro
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="ano">
+                                        Ano
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        id="ano"
+                                        min="2000"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-actions">
+
+                                    <button
+                                        type="submit"
+                                        id="salvarOrcamento"
+                                        class="primary-btn"
+                                    >
+                                        Criar orçamento
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        id="cancelarEdicao"
+                                        class="secondary-btn hidden"
+                                    >
+                                        Cancelar edição
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+
+                            <p
+                                id="mensagem"
+                                class="form-message"
+                            ></p>
+
+                        </section>
+
+
+                        <!-- ================================================= -->
+                        <!-- RESUMO -->
+                        <!-- ================================================= -->
+
+                        <section class="budget-summary">
+
+                            <div class="summary-card">
+
+                                <span>
+                                    Orçamentos cadastrados
+                                </span>
+
+                                <strong id="totalOrcamentos">
+                                    0
+                                </strong>
+
+                            </div>
+
+
+                            <div class="summary-card">
+
+                                <span>
+                                    Limite total
+                                </span>
+
+                                <strong id="limiteTotal">
+                                    R$ 0,00
+                                </strong>
+
+                            </div>
+
+
+                            <div class="summary-card">
+
+                                <span>
+                                    Gasto total
+                                </span>
+
+                                <strong id="gastoTotal">
+                                    R$ 0,00
+                                </strong>
+
+                            </div>
+
+
+                            <div class="summary-card">
+
+                                <span>
+                                    Disponível
+                                </span>
+
+                                <strong id="disponivelTotal">
+                                    R$ 0,00
+                                </strong>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- ================================================= -->
+                        <!-- LISTA DE ORÇAMENTOS -->
+                        <!-- ================================================= -->
+
+                        <section class="budgets-section">
+
+                            <div class="section-header">
+
+                                <div>
+
+                                    <h2>
+                                        Meus orçamentos
+                                    </h2>
+
+                                    <p>
+                                        Acompanhe o quanto já foi utilizado em cada categoria.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div
+                                id="orcamentosList"
+                                class="budgets-grid"
+                            >
+
+                                <div
+                                    id="loadingOrcamentos"
+                                    class="empty-state"
+                                >
+                                    Carregando orçamentos...
+                                </div>
+
+                            </div>
+
+                        </section>`
 
             carregar();
         }
@@ -1957,7 +2566,227 @@ if (buttonMYA) {
             pageAtual = "MYA";
             await carregarCSS("CSS/especific/mya.css");
 
-            mainContent.innerHTML = ``
+            mainContent.innerHTML = `      <div class="containerMya" id="myaPage">
+
+                    <h1 class="title">MYA</h1>
+
+                    <p class="mya-subtitle">
+                        Sua assistente financeira. Pergunte, planeje e entenda melhor seu dinheiro.
+                    </p>
+
+                    <!-- =====================================================
+                        ÁREA INICIAL DA MYA
+                        ===================================================== -->
+                    <div class="mya-suggestions" id="myaSuggestions">
+
+                        <!-- PROMPTS PRONTOS -->
+                        <div class="prompt-list">
+
+                            <button type="button" class="prompt-card"
+                                data-prompt="Analise meus gastos e me diga onde estou gastando mais.">
+                                <span>📊</span>
+                                <span>Analisar meus gastos</span>
+                            </button>
+
+                            <button type="button" class="prompt-card"
+                                data-prompt="Me ajude a criar um orçamento mensal com base nas minhas finanças.">
+                                <span>💰</span>
+                                <span>Criar um orçamento</span>
+                            </button>
+
+                            <button type="button" class="prompt-card"
+                                data-prompt="Como posso organizar melhor minhas finanças este mês?">
+                                <span>📅</span>
+                                <span>Organizar meu mês</span>
+                            </button>
+
+                            <button type="button" class="prompt-card"
+                                data-prompt="Me ajude a planejar uma meta financeira.">
+                                <span>🎯</span>
+                                <span>Planejar uma meta</span>
+                            </button>
+
+                            <button type="button" class="prompt-card"
+                                data-prompt="Quero economizar dinheiro. Me dê algumas estratégias com base nas minhas finanças.">
+                                <span>💡</span>
+                                <span>Como economizar?</span>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                        <!-- =====================================================
+                            CHAT
+                            ===================================================== -->
+                    <div class="chat-container" id="chatContainer"></div>
+
+                        <!-- PREVIEW DA IMAGEM -->
+                        <div id="imagePreview" class="image-preview hidden">
+                            <div class="image-preview-content">
+
+                                <img
+                                    id="imagePreviewImg"
+                                    src=""
+                                    alt="Imagem selecionada"
+                                >
+
+                                <div class="image-preview-info">
+                                    <span id="imagePreviewName">
+                                        Imagem selecionada
+                                    </span>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    id="removeImageBtn"
+                                    class="remove-image-btn"
+                                    aria-label="Remover imagem"
+                                >
+                                    ×
+                                </button>
+
+                            </div> 
+                        </div>
+
+                        <!-- =====================================================
+                            INPUT DA MYA
+                            ===================================================== -->
+                        <div class="wrapper-gemini">
+
+                            <form class="chat-form" id="chatForm">
+
+                                <button
+                                    type="button"
+                                    class="buttonUpload"
+                                    aria-label="Enviar imagem"
+                                >
+                                    <img
+                                        src="../Imagens-Audios/homepage/uploadFile.png"
+                                        alt="Upload"
+                                    >
+                                </button>
+
+                                <input
+                                    type="text"
+                                    id="userInput"
+                                    class="input-text"
+                                    placeholder="Digite sua mensagem:"
+                                    required
+                                    autocomplete="on"
+                                >
+
+                                <input
+                                    type="file"
+                                    id="imageInput"
+                                    accept="image/png,image/jpeg,image/webp,image/gif"
+                                    hidden
+                                >
+                                
+                                <button
+                                    type="button"
+                                    id="buttonAudo"
+                                    class="buttonAudio"
+                                    aria-label="Enviar imagem"
+                                >
+                                    <img
+                                        id="imageAudio"
+                                        src="../Imagens-Audios/homepage/microfone.png"
+                                        alt="Upload"
+                                        class="imgAudio"
+                                    >
+                                </button>
+
+                                <button
+                                    type="submit"
+                                    class="buttonMya"
+                                >
+                                    <p>⮝</p>
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                        <!-- =====================================================
+                            CARDS FINANCEIROS
+                            ===================================================== -->
+                        <div class="finance-cards" id="financeCards">
+
+                            <article class="finance-card">
+
+                                <div class="finance-card-icon">
+                                    📊
+                                </div>
+
+                                <h3>Controle financeiro</h3>
+
+                                <p>
+                                    Entenda seus gastos, receitas e descubra
+                                    como está sua vida financeira.
+                                </p>
+
+                                <button
+                                    type="button"
+                                    class="finance-card-prompt"
+                                    data-prompt="Analise minha situação financeira e me diga os principais pontos que devo observar."
+                                >
+                                    Perguntar à MYA →
+                                </button>
+
+                            </article>
+
+
+                            <article class="finance-card">
+
+                                <div class="finance-card-icon">
+                                    💳
+                                </div>
+
+                                <h3>Gastos e orçamento</h3>
+
+                                <p>
+                                    Descubra onde seu dinheiro está indo
+                                    e encontre maneiras de organizar seu orçamento.
+                                </p>
+
+                                <button
+                                    type="button"
+                                    class="finance-card-prompt"
+                                    data-prompt="Analise meus gastos e sugira como posso organizar melhor meu orçamento."
+                                >
+                                    Perguntar à MYA →
+                                </button>
+
+                            </article>
+
+
+                            <article class="finance-card">
+
+                                <div class="finance-card-icon">
+                                    🎯
+                                </div>
+
+                                <h3>Metas financeiras</h3>
+
+                                <p>
+                                    Planeje objetivos, organize suas economias
+                                    e acompanhe sua evolução financeira.
+                                </p>
+
+                                <button
+                                    type="button"
+                                    class="finance-card-prompt"
+                                    data-prompt="Me ajude a criar um plano para alcançar uma meta financeira."
+                                >
+                                    Perguntar à MYA →
+                                </button>
+
+                            </article>
+
+                        </div>
+
+                    </div>`
 
             carregar();
         }
@@ -2115,7 +2944,109 @@ if (buttonExportar) {
             pageAtual = "exportar";
             await carregarCSS("CSS/especific/exportar.css");
 
-            mainContent.innerHTML = ``
+            mainContent.innerHTML = `   <!-- Título principal do trecho -->
+                            <header class="page-header">
+                                <h1>Importação e exportação</h1>
+                                <p>Gerencie seus dados financeiros</p>
+                            </header>
+
+                            <div class="sections">
+                                
+                                <!-- CARD IMPORTAR -->
+                                <section class="card-section">
+                                <div class="card-header">
+                                    <h2>IMPORTAR DADOS</h2>
+                                    <p>Importe seus dados para o YOFI de forma rápida.</p>
+                                </div>
+
+                                <div class="card-body">
+                                    <div class="file-upload-box">
+                                    <label for="fileInput" class="file-label">
+                                        <span class="icon">📄</span>
+                                        <span>Escolher arquivo</span>
+                                    </label>
+                                    <input type="file" id="fileInput" accept=".csv, .ofx" hidden />
+                                    </div>
+
+                                    <small class="format-info">Formato: CSV / OFX</small>
+
+                                    <button id="importBtn" class="btn btn-purple">
+                                    Importar dados
+                                    </button>
+                                </div>
+                                </section>
+
+                                <!-- CARD EXPORTAR -->
+                                <section class="card-section">
+                                <div class="card-header">
+                                    <h2>EXPORTAR DADOS</h2>
+                                    <p>Baixe uma cópia dos seus dados financeiros.</p>
+                                </div>
+
+                                <div class="card-body">
+                                    <label class="group-title">O que deseja exportar?</label>
+                                    
+                                    <div class="checkbox-group">
+                                    <label class="custom-checkbox">
+                                        <input type="checkbox" checked /> <span>Transações</span>
+                                    </label>
+                                    <label class="custom-checkbox">
+                                        <input type="checkbox" checked /> <span>Contas</span>
+                                    </label>
+                                    <label class="custom-checkbox">
+                                        <input type="checkbox" checked /> <span>Cartões</span>
+                                    </label>
+                                    <label class="custom-checkbox">
+                                        <input type="checkbox" checked /> <span>Objetivos</span>
+                                    </label>
+                                    <label class="custom-checkbox">
+                                        <input type="checkbox" checked /> <span>Orçamentos</span>
+                                    </label>
+                                    </div>
+
+                                    <div class="select-group">
+                                    <label for="exportFormat">Formato:</label>
+                                    <select id="exportFormat" class="custom-select">
+                                        <option value="csv">CSV</option>
+                                        <option value="json">JSON</option>
+                                        <option value="ofx">OFX</option>
+                                    </select>
+                                    </div>
+
+                                    <button id="exportBtn" class="btn btn-purple">
+                                    Exportar dados
+                                    </button>
+                                </div>
+                                </section>
+
+                            </div>
+
+                            <!-- BANNER DE ATENÇÃO -->
+                            <div class="alert-box">
+                                <div class="alert-header">
+                                <span class="alert-icon">⚠️</span>
+                                <strong>Atenção</strong>
+                                </div>
+                                <p>Seus dados financeiros são importantes. Mantenha uma cópia dos arquivos exportados em local seguro.</p>
+                            </div>
+
+                            <!-- HISTÓRICO -->
+                            <section class="history-section">
+                                <h3>Histórico de importações/exportações</h3>
+                                
+                                <div class="history-card">
+                                <div class="history-item">
+                                    <span class="date">09/09/2026</span>
+                                    <span class="type">Exportação CSV</span>
+                                    <span class="badge success">✓ Concluída</span>
+                                </div>
+                                <div class="history-item">
+                                    <span class="date">02/09/2026</span>
+                                    <span class="type">Importação CSV</span>
+                                    <span class="badge success">✓ Concluída</span>
+                                </div>
+                                </div>
+                            </section>`
 
             carregar();
         }

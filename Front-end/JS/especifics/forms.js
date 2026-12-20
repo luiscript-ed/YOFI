@@ -6,58 +6,16 @@ const formMovimentacao = document.getElementById("movimentacaoForm");
 const formCustos = document.getElementById("custosForm");
 const formReservados = document.getElementById("reservadosForm");
 
-const menuBtn = document.getElementById("menuBtn");
-const sidebar = document.getElementById("sidebar");
-const app = document.querySelector(".app");
-
-const notificationBtn = document.getElementById("notificationBtn");
-const notificationPanel = document.getElementById("notificationPanel");
-const notificationList = document.getElementById("notificationList");
-const notificationCount = document.getElementById("notificationCount");
-const usuarioImagem = document.getElementById("usuarioImagem");
-
 let usuario = null;
 let contas = [];
 let cartoes = [];
 let enviando = false;
 
-
+import { cadastrarCustosRecorrentes, cadastrarTransacao, cadastrarTransacaoReservada, movimentarDinheiro } from "../API.js";
+import { hojeISO, escaparHTML, formatarMoeda, cartoesAPI, contasAPI, cadastrarTransacao, cadastrarCustosRecorrentes, cadastrarTransacaoReservada, movimentarDinheiro} from "./API.js";   
 // ============================================================
 // UTILIDADES
 // ============================================================
-
-function salvarUrlAtual() {
-    localStorage.setItem(
-        "urlSalva",
-        window.location.href
-    );
-}
-
-function escaparHTML(texto) {
-    const div = document.createElement("div");
-    div.textContent = texto ?? "";
-    return div.innerHTML;
-}
-
-function hojeISO() {
-    const agora = new Date();
-
-    const ano = agora.getFullYear();
-    const mes = String(agora.getMonth() + 1).padStart(2, "0");
-    const dia = String(agora.getDate()).padStart(2, "0");
-
-    return `${ano}-${mes}-${dia}`;
-}
-
-function formatarMoeda(valor) {
-    return Number(valor || 0).toLocaleString(
-        "pt-BR",
-        {
-            style: "currency",
-            currency: "BRL"
-        }
-    );
-}
 
 function mostrarErro(mensagem) {
     console.error(mensagem);
@@ -90,133 +48,19 @@ function definirLoading(form, carregando) {
     }
 }
 
-
-// ============================================================
-// AUTENTICAÇÃO
-// ============================================================
-
-async function verificarLogin() {
-
-    try {
-
-        const resposta = await fetch(
-            `${API_URL}/me`,
-            {
-                method: "GET",
-                credentials: "include"
-            }
-        );
-
-        if (!resposta.ok) {
-
-            console.error(
-                "Usuário não autenticado:",
-                resposta.status
-            );
-
-            return false;
-        }
-
-        usuario = await resposta.json();
-
-        console.log(
-            "Usuário autenticado:",
-            usuario
-        );
-
-        return true;
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao verificar autenticação:",
-            erro
-        );
-
-        return false;
-    }
-}
-
-
-// ============================================================
-// USUÁRIO
-// ============================================================
-
-function preencherUsuario() {
-
-    const nome =
-        document.getElementById("usuarioNome");
-
-    const email =
-        document.getElementById("usuarioEmail");
-
-    if (nome) {
-        nome.textContent =
-            usuario?.nome || "Usuário";
-    }
-
-    if (email) {
-        email.textContent =
-            usuario?.email || "";
-    }
-
-    if (usuarioImagem) {
-    if (usuario.imagem) {
-        usuarioImagem.src = usuario.imagem;
-        usuarioImagem.alt = usuario.nome || "Foto do usuário";
-    } else {
-        usuarioImagem.src = "../Imagens-Audios/404/usuarioGenerico.png";
-        usuarioImagem.alt = "Usuário";
-    }
-}
-}
-
-
 // ============================================================
 // CONTAS E CARTÕES
 // ============================================================
 
 async function carregarContas() {
 
-    const resposta = await fetch(
-        `${API_URL}/contas`,
-        {
-            method: "GET",
-            credentials: "include"
-        }
-    );
-
-    if (!resposta.ok) {
-        throw new Error(
-            "Não foi possível carregar suas contas."
-        );
-    }
-
-    contas = await resposta.json();
-
-    return contas;
+    return contasAPI;
 }
 
 
 async function carregarCartoes() {
 
-    const resposta = await fetch(
-        `${API_URL}/cartoes`,
-        {
-            method: "GET",
-            credentials: "include"
-        }
-    );
-
-    if (!resposta.ok) {
-        throw new Error(
-            "Não foi possível carregar seus cartões."
-        );
-    }
-
-    cartoes = await resposta.json();
-
-    return cartoes;
+    return cartoesAPI;
 }
 
 
@@ -463,274 +307,6 @@ function preencherDatas() {
         });
 }
 
-
-// ============================================================
-// NOTIFICAÇÕES
-// ============================================================
-
-async function atualizarContadorNotificacoes() {
-
-    try {
-
-        const resposta = await fetch(
-            `${API_URL}/notificacoes/contador`,
-            {
-                method: "GET",
-                credentials: "include"
-            }
-        );
-
-        if (!resposta.ok) {
-            return;
-        }
-
-        const dados =
-            await resposta.json();
-
-        if (notificationCount) {
-
-            notificationCount.textContent =
-                dados.quantidade || 0;
-        }
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao atualizar notificações:",
-            erro
-        );
-    }
-}
-
-
-async function carregarNotificacoes() {
-
-    if (!notificationList) {
-        return;
-    }
-
-    notificationList.innerHTML =
-        `<div class="notification-empty">
-            Carregando...
-        </div>`;
-
-
-    try {
-
-        const resposta = await fetch(
-            `${API_URL}/notificacoes`,
-            {
-                method: "GET",
-                credentials: "include"
-            }
-        );
-
-        if (!resposta.ok) {
-
-            notificationList.innerHTML =
-                `<div class="notification-empty">
-                    Não foi possível carregar as notificações.
-                </div>`;
-
-            return;
-        }
-
-        const notificacoes =
-            await resposta.json();
-
-
-        if (!notificacoes.length) {
-
-            notificationList.innerHTML =
-                `<div class="notification-empty">
-                    Nenhuma notificação.
-                </div>`;
-
-            return;
-        }
-
-
-        notificationList.innerHTML =
-            notificacoes.map(
-                notificacao => {
-
-                    return `
-                        <div class="notification-item">
-
-                            <strong>
-                                ${escaparHTML(
-                                    notificacao.titulo
-                                )}
-                            </strong>
-
-                            <p>
-                                ${escaparHTML(
-                                    notificacao.mensagem
-                                )}
-                            </p>
-
-                            <button
-                                type="button"
-                                onclick="deletarNotificacao(${notificacao.id})"
-                            >
-                                Marcar como lida
-                            </button>
-
-                        </div>
-                    `;
-                }
-            ).join("");
-
-
-    } catch (erro) {
-
-        console.error(
-            "Erro nas notificações:",
-            erro
-        );
-    }
-}
-
-
-async function deletarNotificacao(id) {
-
-    try {
-
-        const resposta = await fetch(
-            `${API_URL}/notificacoes/${id}`,
-            {
-                method: "DELETE",
-                credentials: "include"
-            }
-        );
-
-        if (!resposta.ok) {
-            return;
-        }
-
-        await carregarNotificacoes();
-        await atualizarContadorNotificacoes();
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao excluir notificação:",
-            erro
-        );
-    }
-}
-
-
-window.deletarNotificacao =
-    deletarNotificacao;
-
-
-if (notificationBtn) {
-
-    notificationBtn.addEventListener(
-        "click",
-        async evento => {
-
-            evento.stopPropagation();
-
-            notificationPanel.classList.toggle(
-                "hidden"
-            );
-
-            if (
-                !notificationPanel.classList.contains(
-                    "hidden"
-                )
-            ) {
-
-                await carregarNotificacoes();
-            }
-        }
-    );
-}
-
-
-document.addEventListener(
-    "click",
-    evento => {
-
-        if (
-            notificationPanel &&
-            notificationBtn &&
-            !notificationPanel.contains(
-                evento.target
-            ) &&
-            !notificationBtn.contains(
-                evento.target
-            )
-        ) {
-
-            notificationPanel.classList.add(
-                "hidden"
-            );
-        }
-    }
-);
-
-
-// ============================================================
-// SIDEBAR
-// ============================================================
-
-if (menuBtn && sidebar) {
-
-    menuBtn.addEventListener(
-        "click",
-        () => {
-
-            if (
-                window.innerWidth <= 800
-            ) {
-
-                sidebar.classList.toggle(
-                    "open"
-                );
-                app.classList.toggle(
-                    ""
-                );
-
-            } else {
-
-                sidebar.classList.toggle(
-                    "closed"
-                );
-
-                app.classList.toggle(
-                    "sidebar-closed"
-                );
-            }
-        }
-    );
-}
-
-
-document
-    .querySelectorAll(".sidebar-link")
-    .forEach(link => {
-
-        link.addEventListener(
-            "click",
-            () => {
-
-                if (
-                    window.innerWidth <= 800
-                ) {
-
-                    sidebar?.classList.remove(
-                        "open"
-                    );
-                }
-            }
-        );
-
-    });
-
-
 // ============================================================
 // TRANSAÇÕES
 // ============================================================
@@ -743,7 +319,7 @@ async function criarTransacao({
     descricao,
     data,
     origem
-}) {
+    }) {
 
     if (!origem) {
 
@@ -828,52 +404,8 @@ async function criarTransacao({
     }
 
 
-    const resposta =
-        await fetch(
-            `${API_URL}/transacoes`,
-            {
-
-                method: "POST",
-
-                headers: {
-                    "Content-Type":
-                        "application/json"
-                },
-
-                credentials:
-                    "include",
-
-                body:
-                    JSON.stringify(
-                        dados
-                    )
-            }
-        );
-
-
-    let resultado = {};
-
-    try {
-
-        resultado =
-            await resposta.json();
-
-    } catch {
-
-        resultado = {};
-    }
-
-
-    if (!resposta.ok) {
-
-        throw new Error(
-            resultado.detail ||
-            "Erro ao cadastrar a transação."
-        );
-    }
-
-
-    return resultado;
+        resultado = await cadastrarTransacao(dados);
+        return resultado
 }
 
 
@@ -1165,7 +697,7 @@ async function criarCustoRecorrente({
   dataAnual,
   dataInicio,
   dataFim
-}) {
+    }) {
   if (!origem) {
     throw new Error("Selecione uma conta ou cartão.");
   }
@@ -1225,29 +757,8 @@ async function criarCustoRecorrente({
     dados.conta_id = null;
   }
 
-  const resposta = await fetch(`${API_URL}/custos-recorrentes`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    credentials: "include",
-    body: JSON.stringify(dados)
-  });
-
-  let resultado = {};
-
-  try {
-    resultado = await resposta.json();
-  } catch {
-    resultado = {};
-  }
-
-  if (!resposta.ok) {
-    throw new Error(
-      resultado.detail || "Erro ao cadastrar o custo recorrente."
-    );
-  }
-
+ 
+  resultado = await cadastrarCustosRecorrentes(dados)
   return resultado;
 }
 
@@ -1339,7 +850,7 @@ async function criarTransacaoReservada({
   origem,
   descricao,
   data
-}) {
+    }) {
   if (!origem) {
     throw new Error("Selecione uma conta ou cartão.");
   }
@@ -1380,29 +891,7 @@ async function criarTransacaoReservada({
     dados.conta_id = null;
   }
 
-  const resposta = await fetch(`${API_URL}/transacoes-reservadas`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    credentials: "include",
-    body: JSON.stringify(dados)
-  });
-
-  let resultado = {};
-
-  try {
-    resultado = await resposta.json();
-  } catch {
-    resultado = {};
-  }
-
-  if (!resposta.ok) {
-    throw new Error(
-      resultado.detail || "Erro ao reservar a transação."
-    );
-  }
-
+  resultado = await cadastrarTransacaoReservada(dados)
   return resultado;
 }
 
@@ -1488,7 +977,7 @@ async function criarMovimentacao({
     valor,
     descricao,
     data
-}) {
+    }) {
 
     if (!origem || !destino) {
         throw new Error(
@@ -1536,38 +1025,7 @@ async function criarMovimentacao({
         data: `${data}T12:00:00`
     };
 
-    const resposta = await fetch(
-        `${API_URL}/movimentacoes`,
-        {
-            method: "POST",
-
-            headers: {
-                "Content-Type":
-                    "application/json"
-            },
-
-            credentials: "include",
-
-            body: JSON.stringify(dados)
-        }
-    );
-
-    let resultado = {};
-
-    try {
-        resultado =
-            await resposta.json();
-    } catch {
-        resultado = {};
-    }
-
-    if (!resposta.ok) {
-        throw new Error(
-            resultado.detail ||
-            "Erro ao registrar a movimentação."
-        );
-    }
-
+    resultado = await movimentarDinheiro(dados);
     return resultado;
 }
 
@@ -1855,55 +1313,10 @@ frequenciaCusto.value;
 }
 
 // ============================================================
-// ALTERAR VISUALIZAÇÃO
-// ============================================================
-
-const alterarModo = document.getElementById("alterarModo");
-
-function aplicarModoSalvo() {
-
-    const modo = localStorage.getItem("modoYofi");
-
-    if (modo === "claro") {
-        document.body.classList.add("modo-claro");
-    }
-
-}
-
-aplicarModoSalvo();
-
-
-alterarModo?.addEventListener("click", () => {
-
-    document.body.classList.toggle("modo-claro");
-
-    const modoClaro =
-        document.body.classList.contains("modo-claro");
-
-    localStorage.setItem(
-        "modoYofi",
-        modoClaro ? "claro" : "escuro"
-    );
-
-});
-// ============================================================
 // INICIALIZAÇÃO
 // ============================================================
 
-async function iniciar() {
-
-    salvarUrlAtual();
-
-
-    const autenticado =
-        await verificarLogin();
-
-
-    if (!autenticado) {
-
-        return;
-    }
-
+async function iniciarTransacoes() {
 
     preencherUsuario();
 
@@ -1918,8 +1331,6 @@ async function iniciar() {
         ]);
 
         montarSelects();
-
-        await atualizarContadorNotificacoes();
 
     } catch (erro) {
 
