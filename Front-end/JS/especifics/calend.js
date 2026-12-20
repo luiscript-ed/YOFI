@@ -2,7 +2,7 @@
 // IMPORT
 // ============================================================
 
-import { transacoesAPI, transacoesReservadasAPI, custosRecorrentesAPI } from "API.js";
+import { transacoesAPI, transacoesReservadasAPI, custosRecorrentesAPI } from "../API.js";
 import { atualizarMesNaTela } from "../dashboard.js";
 // ============================================================
 // ELEMENTOS

@@ -19,15 +19,15 @@ let pageAtual = "resumo";
 // LISTA DE IMPORTS
 // ============================================================
 
-import { carregarDashboard } from "API.js";
-import { apiGet, apiDelete } from "API.js";
+import { carregarDashboard } from "./API.js";
+import { apiGet, apiDelete } from "./API.js";
 
 // ESPECFICOS
 
-import { iniciarCalendario } from "especifics/calend.js";
-import { iniciarCartoes } from "especifics/cartoes.js";
-import { iniciarContas } from "especifics/contas.js";   
-import { iniciarTransacoes } from "especifics/forms.js";   
+import { iniciarCalendario } from "./especifics/calend.js";
+import { iniciarCartoes } from "./especifics/cartoes.js";
+import { iniciarContas } from "./especifics/contas.js";   
+import { iniciarTransacoes } from "./especifics/forms.js";   
 
 // ============================================================
 // ELEMENTOS
