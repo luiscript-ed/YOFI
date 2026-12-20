@@ -46,7 +46,7 @@ function escaparHTML(valor) {
 // API
 // ============================================================
 
-async function apiGet(endpoint) {
+export async function apiGet(endpoint) {
     const resposta = await fetch(
         `${API_URL}${endpoint}`,
         {
@@ -66,7 +66,7 @@ async function apiGet(endpoint) {
     };
 }
 
-async function apiDelete(endpoint) {
+export async function apiDelete(endpoint) {
     const resposta = await fetch(
         `${API_URL}${endpoint}`,
         {
@@ -90,7 +90,7 @@ async function apiDelete(endpoint) {
 // DASHBOARD
 // ============================================================
 
-async function carregarDashboard(mesSelecionado, anoSelecionado) {
+export async function carregarDashboard(mesSelecionado, anoSelecionado) {
     try {
         const { resposta, dados } =
             await apiGet(
@@ -308,5 +308,410 @@ async function carregarCustosRecorrentes() {
 
 export const custosRecorrentesAPI = await carregarCustosRecorrentes();
 
+// ============================================================
+//  CARTÕES
+// ============================================================
+
+async function carregarCartoes() {
+
+    try {
+
+        const resposta =
+            await fetch(
+                `${API_URL}/cartoes`,
+                {
+                    method: "GET",
+                    credentials:
+                        "include"
+                }
+            );
+
+        if (!resposta.ok) {
+
+            if (
+                resposta.status === 401
+            ) {
+
+                window.location.href =
+                    "https://luiscript-ed.github.io/YOFI/Front-end/autentification/autentification";
+
+                return;
+
+            }
+
+            throw new Error(
+                "Não foi possível carregar os cartões."
+            );
+
+        }
+
+        cartoes =
+            await resposta.json();
+
+            return cartoes;
+
+    } catch (erro) {
+
+        console.error(
+            "Erro ao carregar cartões:",
+            erro
+        );
+
+            return false;
+
+    }
+
+}
+
+export const cartoesAPI = await carregarCartoes();
+
+export async function cadastrarCartoes(id, dadosCartao) {
+     try {
+
+            const resposta =
+                await fetch(
+
+                    id
+                        ? `${API_URL}/cartoes/${id}`
+                        : `${API_URL}/cartoes`,
+
+                    {
+
+                        method:
+                            id
+                                ? "PUT"
+                                : "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        credentials:
+                            "include",
+
+                        body:
+                            JSON.stringify(
+                                dadosCartao
+                            )
+
+                    }
+
+                );
 
 
+            const resultado =
+                await resposta.json();
+
+
+            if (!resposta.ok) {
+                
+                throw new Error(
+                    resultado.detail ||
+                    "Não foi possível salvar o cartão."
+                );
+
+            }
+
+            return true;
+
+        } catch (erro) {
+
+            return false;
+
+        }
+}
+
+export async function alternarAtivo(id, dadosCartao) {
+        try {
+
+        const resposta =
+            await fetch(
+                `${API_URL}/cartoes/${id}`,
+                {
+
+                    method: "PUT",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    credentials:
+                        "include",
+
+                    body:
+                        JSON.stringify({
+                            dadosCartao
+                        })
+
+                }
+            );
+
+
+        const resultado =
+            await resposta.json();
+
+
+        if (!resposta.ok) {
+
+            throw new Error(
+                resultado.detail ||
+                "Não foi possível alterar o cartão."
+            );
+
+        }
+        return true;
+
+    } catch (erro) {
+
+        return false;
+
+    }
+}
+
+export async function deletarCartao(id) {
+        try {
+
+        const resposta =
+            await fetch(
+                `${API_URL}/cartoes/${id}`,
+                {
+                    method: "DELETE",
+                    credentials:
+                        "include"
+                }
+            );
+
+
+        const resultado =
+            await resposta.json();
+
+
+        if (!resposta.ok) {
+
+            throw new Error(
+                resultado.detail ||
+                "Não foi possível excluir o cartão."
+            );
+
+        }
+
+        return true;
+
+    } catch (erro) {
+        return false;
+
+    }
+}
+
+export async function verFatura(id, mes, ano) {
+    try {
+
+            const resposta =
+                await fetch(
+                    `${API_URL}/cartoes/${id}/fatura?mes=${mes}&ano=${ano}`,
+                    {
+                        method: "GET",
+                        credentials:
+                            "include"
+                    }
+                );
+
+
+            const resultado =
+                await resposta.json();
+
+                
+
+            if (!resposta.ok) {
+
+                throw new Error(
+                    resultado.detail ||
+                    "Não foi possível carregar a fatura."
+                );
+
+            }
+
+            return resultado;
+
+    } catch (erro) {
+
+        return false;
+    }
+}
+
+// ============================================================
+//  CONTAS
+// ============================================================
+
+export async function buscarContas() {
+    try {
+
+        const resposta =
+            await fetch(
+                `${API_URL}/contas`,
+                {
+                    method: "GET",
+                    credentials: "include"
+                }
+            );
+
+        if (!resposta.ok) {
+
+            if (resposta.status === 401) {
+
+                window.location.href =
+                    "https://luiscript-ed.github.io/YOFI/Front-end/autentification/autentification";
+
+                return;
+
+            }
+
+            throw new Error(
+                "Não foi possível carregar as contas."
+            );
+
+        }
+
+        contas = await resposta.json();
+
+            return contas;
+
+        } catch (erro) {
+
+        return false;
+    }
+}
+
+export async function cadastrarConta(id, dadosConta) {
+        try {
+
+            const resposta =
+                await fetch(
+
+                    id
+                        ? `${API_URL}/contas/${id}`
+                        : `${API_URL}/contas`,
+
+                    {
+
+                        method:
+                            id
+                                ? "PUT"
+                                : "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        credentials:
+                            "include",
+
+                        body:
+                            JSON.stringify(
+                                dadosConta
+                            )
+
+                    }
+
+                );
+
+
+            const resultado =
+                await resposta.json();
+
+
+            if (!resposta.ok) {
+
+                throw new Error(
+                    resultado.detail ||
+                    "Não foi possível salvar a conta."
+                );
+
+            }
+
+            return true;
+
+        } catch (erro) {
+
+            return false
+        }
+}
+
+export async function alternarAtivoConta(id, dadosConta){
+     try {
+
+        const resposta =
+            await fetch(
+                `${API_URL}/contas/${id}`,
+                {
+
+                    method: "PUT",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    credentials: "include",
+
+                    body: JSON.stringify({
+                        dadosConta     
+                    })
+                }
+            );
+
+
+        const resultado =
+            await resposta.json();
+
+
+        if (!resposta.ok) {
+
+            throw new Error(
+                resultado.detail ||
+                "Não foi possível alterar o status da conta."
+            );
+
+        }
+
+        return true;
+
+    } catch (erro) {
+        return false;
+
+    }
+}
+
+export async function deletarConta(id) {
+    try {
+
+        const resposta =
+            await fetch(
+                `${API_URL}/contas/${id}`,
+                {
+                    method: "DELETE",
+                    credentials: "include"
+                }
+            );
+
+        const resultado =
+            await resposta.json();
+
+        if (!resposta.ok) {
+
+            throw new Error(
+                resultado.detail ||
+                "Não foi possível excluir a conta."
+            );
+        }
+
+        return true;
+
+    } catch (erro) {
+
+        return false;
+
+    } }

@@ -1,13 +1,6 @@
-const API_URL = "https://yofi-api.onrender.com";
-
-
 // ============================================================
 // ELEMENTOS
 // ============================================================
-
-const sidebar = document.getElementById("sidebar");
-const app = document.getElementById("app");
-const menuBtn = document.getElementById("menuBtn");
 
 
 const contaForm = document.getElementById("contaForm");
@@ -29,46 +22,16 @@ const saldoTotal = document.getElementById("saldoTotal");
 
 const contasAtivas = document.getElementById("contasAtivas");
 
-const usuarioNome = document.getElementById("usuarioNome");
-const usuarioEmail = document.getElementById("usuarioEmail");
-const usuarioImagem = document.getElementById("usuarioImagem");
-
 // ============================================================
-// ESTADO
+// ESTADO / IMPORTS
 // ============================================================
 
 let contas = [];
-
+import { formatarMoeda, escaparHTML} from "../API.js";
 
 // ============================================================
 // FORMATAÇÃO
 // ============================================================
-
-function formatarMoeda(valor) {
-
-    return Number(valor || 0).toLocaleString(
-        "pt-BR",
-        {
-            style: "currency",
-            currency: "BRL"
-        }
-    );
-
-}
-
-
-function escaparHTML(texto) {
-
-    const div =
-        document.createElement("div");
-
-    div.textContent =
-        texto ?? "";
-
-    return div.innerHTML;
-
-}
-
 
 function nomeTipoConta(tipo) {
 
@@ -90,363 +53,6 @@ function nomeTipoConta(tipo) {
 
 }
 
-
-// ============================================================
-// SIDEBAR
-// ============================================================
-
-function atualizarMenu() {
-
-    const aberto =
-        !sidebar.classList.contains("closed");
-
-    menuBtn.setAttribute(
-        "aria-expanded",
-        String(aberto)
-    );
-
-}
-
-
-menuBtn.addEventListener(
-    "click",
-    () => {
-
-        if (window.innerWidth <= 800) {
-
-            sidebar.classList.toggle("open");
-
-        } else {
-
-            sidebar.classList.toggle("closed");
-
-            app.classList.toggle(
-                "sidebar-closed"
-            );
-
-        }
-
-        atualizarMenu();
-
-    }
-);
-
-
-// ============================================================
-// FECHAR SIDEBAR NO MOBILE
-// ============================================================
-
-document
-    .querySelectorAll(".sidebar-link")
-    .forEach(link => {
-
-        link.addEventListener(
-            "click",
-            () => {
-
-                if (window.innerWidth <= 800) {
-
-                    sidebar.classList.remove(
-                        "open"
-                    );
-
-                }
-
-            }
-        );
-
-    });
-
-
-// ============================================================
-// USUÁRIO
-// ============================================================
-
-async function carregarUsuario() {
-
-    try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/me`,
-                {
-                    method: "GET",
-                    credentials: "include"
-                }
-            );
-
-        if (!resposta.ok) {
-
-            if (resposta.status === 401) {
-
-                window.location.href =
-                    "https://luiscript-ed.github.io/YOFI/Front-end/autentification/autentification";
-
-            }
-
-            return;
-
-        }
-
-        const dados =
-            await resposta.json();
-
-    if (usuarioImagem) {
-        if (dados.imagem) {
-            usuarioImagem.src = dados.imagem;
-            usuarioImagem.alt = dados.nome || "Foto do usuário";
-        } else {
-            usuarioImagem.src = "../Imagens-Audios/404/usuarioGenerico.png";
-            usuarioImagem.alt = "Usuário";
-            }
-        }
-
-        usuarioNome.textContent =
-            dados.nome || "Usuário";
-
-        usuarioEmail.textContent =
-            dados.email || "";
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao carregar usuário:",
-            erro
-        );
-
-    }
-
-}
-
-
-// ============================================================
-// NOTIFICAÇÕES
-// ============================================================
-
-const notificationBtn =
-    document.getElementById(
-        "notificationBtn"
-    );
-
-const notificationPanel =
-    document.getElementById(
-        "notificationPanel"
-    );
-
-const notificationCount =
-    document.getElementById(
-        "notificationCount"
-    );
-
-const notificationList =
-    document.getElementById(
-        "notificationList"
-    );
-
-
-notificationBtn.addEventListener(
-    "click",
-    async () => {
-
-        notificationPanel.classList.toggle(
-            "hidden"
-        );
-
-        if (
-            !notificationPanel.classList.contains(
-                "hidden"
-            )
-        ) {
-
-            await carregarNotificacoes();
-
-        }
-
-    }
-);
-
-
-async function carregarContadorNotificacoes() {
-
-    try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/notificacoes/contador`,
-                {
-                    credentials: "include"
-                }
-            );
-
-        if (!resposta.ok) {
-            return;
-        }
-
-        const dados =
-            await resposta.json();
-
-        notificationCount.textContent =
-            dados.quantidade || 0;
-
-    } catch (erro) {
-
-        console.error(
-            "Erro no contador:",
-            erro
-        );
-
-    }
-
-}
-
-
-async function carregarNotificacoes() {
-
-    notificationList.innerHTML =
-        `<div class="notification-empty">
-            Carregando...
-        </div>`;
-
-    try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/notificacoes`,
-                {
-                    credentials: "include"
-                }
-            );
-
-        if (!resposta.ok) {
-
-            notificationList.innerHTML =
-                `<div class="notification-empty">
-                    Não foi possível carregar.
-                </div>`;
-
-            return;
-
-        }
-
-        const notificacoes =
-            await resposta.json();
-
-        if (!notificacoes.length) {
-
-            notificationList.innerHTML =
-                `<div class="notification-empty">
-                    Nenhuma notificação.
-                </div>`;
-
-            notificationCount.textContent =
-                "0";
-
-            return;
-
-        }
-
-        notificationList.innerHTML =
-            notificacoes.map(
-                notificacao => `
-
-                    <div class="notification-item">
-
-                        <strong>
-                            ${escaparHTML(
-                                notificacao.titulo
-                            )}
-                        </strong>
-
-                        <p>
-                            ${escaparHTML(
-                                notificacao.mensagem
-                            )}
-                        </p>
-
-                        <button
-                            type="button"
-                            onclick="deletarNotificacao(${notificacao.id})"
-                        >
-                            Marcar como lida
-                        </button>
-
-                    </div>
-
-                `
-            ).join("");
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao carregar notificações:",
-            erro
-        );
-
-    }
-
-}
-
-
-async function deletarNotificacao(id) {
-
-    try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/notificacoes/${id}`,
-                {
-                    method: "DELETE",
-                    credentials: "include"
-                }
-            );
-
-        if (!resposta.ok) {
-            return;
-        }
-
-        await carregarNotificacoes();
-
-        await carregarContadorNotificacoes();
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao remover notificação:",
-            erro
-        );
-
-    }
-
-}
-
-
-window.deletarNotificacao =
-    deletarNotificacao;
-
-
-document.addEventListener(
-    "click",
-    evento => {
-
-        if (
-            !notificationPanel.contains(
-                evento.target
-            ) &&
-            !notificationBtn.contains(
-                evento.target
-            )
-        ) {
-
-            notificationPanel.classList.add(
-                "hidden"
-            );
-
-        }
-
-    }
-);
-
-
 // ============================================================
 // CONTAS
 // ============================================================
@@ -458,41 +64,9 @@ async function carregarContas() {
             Carregando contas...
         </div>`;
 
-    try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/contas`,
-                {
-                    method: "GET",
-                    credentials: "include"
-                }
-            );
-
-        if (!resposta.ok) {
-
-            if (resposta.status === 401) {
-
-                window.location.href =
-                    "https://luiscript-ed.github.io/YOFI/Front-end/autentification/autentification";
-
-                return;
-
-            }
-
-            throw new Error(
-                "Não foi possível carregar as contas."
-            );
-
-        }
-
-        contas =
-            await resposta.json();
-
-        renderizarContas();
-
-    } catch (erro) {
-
+        contas = await buscarContas();
+        
+        if (contas === false) {
         console.error(
             "Erro ao carregar contas:",
             erro
@@ -503,10 +77,11 @@ async function carregarContas() {
                 Erro ao carregar as contas.
             </div>`;
 
-    }
-
+            return;
+        } else {
+            renderizarContas();
+        }
 }
-
 
 // ============================================================
 // RENDERIZAR CONTAS
@@ -515,7 +90,6 @@ async function carregarContas() {
 function renderizarContas() {
 
     atualizarResumo();
-
 
     if (!contas.length) {
 
@@ -527,7 +101,6 @@ function renderizarContas() {
         return;
 
     }
-
 
     contasList.innerHTML =
         contas.map(
@@ -765,69 +338,9 @@ contaForm.addEventListener(
         limparMensagem();
 
 
-        try {
+        const resultado = await cadastrarConta(id, dados);
 
-            const resposta =
-                await fetch(
-
-                    id
-                        ? `${API_URL}/contas/${id}`
-                        : `${API_URL}/contas`,
-
-                    {
-
-                        method:
-                            id
-                                ? "PUT"
-                                : "POST",
-
-                        headers: {
-                            "Content-Type":
-                                "application/json"
-                        },
-
-                        credentials:
-                            "include",
-
-                        body:
-                            JSON.stringify(
-                                dados
-                            )
-
-                    }
-
-                );
-
-
-            const resultado =
-                await resposta.json();
-
-
-            if (!resposta.ok) {
-
-                throw new Error(
-                    resultado.detail ||
-                    "Não foi possível salvar a conta."
-                );
-
-            }
-
-
-            mostrarMensagem(
-                resultado.mensagem ||
-                "Conta salva com sucesso!",
-                "success"
-            );
-
-
-            limparFormulario();
-
-            await carregarContas();
-
-            await carregarContadorNotificacoes();
-
-        } catch (erro) {
-
+        if (!resultado) {
             console.error(
                 "Erro ao salvar conta:",
                 erro
@@ -839,14 +352,13 @@ contaForm.addEventListener(
                 "error"
             );
 
-        } finally {
+        } else {
 
-            salvarConta.disabled =
-                false;
+            limparFormulario();
 
-            salvarConta.textContent =
-                "Criar conta";
+            await carregarContas();
 
+            await carregarContadorNotificacoes();
         }
 
     }
@@ -938,68 +450,23 @@ async function alternarConta(id) {
         return;
     }
 
+    const dadosConta = {
+        nome:
+            conta.nome,
 
-    try {
+        tipo:
+            conta.tipo,
 
-        const resposta =
-            await fetch(
-                `${API_URL}/contas/${id}`,
-                {
+        saldo_inicial:
+            conta.saldo_inicial,
 
-                    method: "PUT",
+        ativo:
+            !conta.ativo
+    }
 
-                    headers: {
-                        "Content-Type":
-                            "application/json"
-                    },
+    const resultado = await alternarAtivoConta(id, dadosConta);
 
-                    credentials: "include",
-
-                    body: JSON.stringify({
-
-                        nome:
-                            conta.nome,
-
-                        tipo:
-                            conta.tipo,
-
-                        saldo_inicial:
-                            conta.saldo_inicial,
-
-                        ativo:
-                            !conta.ativo
-
-                    })
-
-                }
-            );
-
-
-        const resultado =
-            await resposta.json();
-
-
-        if (!resposta.ok) {
-
-            throw new Error(
-                resultado.detail ||
-                "Não foi possível alterar o status da conta."
-            );
-
-        }
-
-
-        mostrarMensagem(
-            resultado.mensagem ||
-            "Status da conta alterado.",
-            "success"
-        );
-
-
-        await carregarContas();
-
-    } catch (erro) {
-
+    if (!resultado) {
         console.error(
             "Erro ao alterar conta:",
             erro
@@ -1010,10 +477,16 @@ async function alternarConta(id) {
             "Erro ao alterar a conta.",
             "error"
         );
+    } else {
+        mostrarMensagem(
+            resultado.mensagem ||
+            "Status da conta alterado.",
+            "success"
+        );
 
-    }
 
-}
+        await carregarContas();
+} }
 
 
 window.alternarConta =
@@ -1035,58 +508,21 @@ async function deletarConta(id) {
         return;
     }
 
+    const resultado = await excluirConta(id);
 
-    try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/contas/${id}`,
-                {
-                    method: "DELETE",
-                    credentials: "include"
-                }
-            );
-
-
-        const resultado =
-            await resposta.json();
-
-
-        if (!resposta.ok) {
-
-            throw new Error(
-                resultado.detail ||
-                "Não foi possível excluir a conta."
-            );
-
-        }
-
-
+    if (!resultado) {
+        console.error(
+            "Erro ao excluir conta:",
+            erro
+        );} else {
         mostrarMensagem(
             resultado.mensagem ||
             "Conta excluída com sucesso!",
             "success"
         );
 
-
         await carregarContas();
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao excluir conta:",
-            erro
-        );
-
-        mostrarMensagem(
-            erro.message ||
-            "Erro ao excluir a conta.",
-            "error"
-        );
-
-    }
-
-}
+        } }
 
 
 window.deletarConta =
@@ -1148,43 +584,10 @@ function limparMensagem() {
 }
 
 // ============================================================
-// ALTERAR VISUALIZAÇÃO
-// ============================================================
-
-const alterarModo = document.getElementById("alterarModo");
-
-function aplicarModoSalvo() {
-
-    const modo = localStorage.getItem("modoYofi");
-
-    if (modo === "claro") {
-        document.body.classList.add("modo-claro");
-    }
-
-}
-
-aplicarModoSalvo();
-
-
-alterarModo?.addEventListener("click", () => {
-
-    document.body.classList.toggle("modo-claro");
-
-    const modoClaro =
-        document.body.classList.contains("modo-claro");
-
-    localStorage.setItem(
-        "modoYofi",
-        modoClaro ? "claro" : "escuro"
-    );
-
-});
-
-// ============================================================
 // INICIALIZAÇÃO
 // ============================================================
 
-async function iniciarPagina() {
+export async function iniciarContas() {
 
     await carregarUsuario();
 
@@ -1193,5 +596,3 @@ async function iniciarPagina() {
     await carregarContadorNotificacoes();
 
 }
-
-iniciarPagina();

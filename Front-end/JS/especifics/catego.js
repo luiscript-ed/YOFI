@@ -1,6 +1,6 @@
-const notificacaoBtn = querySelector('.notificacao-btn');
+/* const notificacaoBtn = querySelector('.notificacao-btn');
 
-const botoesCategoria = querySelectorAll('.categoria-btn');
+const botoesCategoria = querySelectorAll('.categoria-btn'); 
 botoesCategoria.forEach((botao) => {
     botao.addEventListener("click", () => {
         const categoria = botao.dataset.categoria;
@@ -45,7 +45,7 @@ const compras = valores[7];
 const assinaturas = valores[8];
 const outrasDespesas = valores[9];
 
-const totalReceitas = valores[10];
+const totalReceitas = valores[10]
 const salario = valores[11];
 const freelance = valores[12];
 const investimentos = valores[13];
@@ -748,4 +748,4 @@ async function iniciarPagina() {
 }
 
 
-iniciarPagina();
+iniciarPagina(); */

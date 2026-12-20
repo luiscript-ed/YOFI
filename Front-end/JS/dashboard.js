@@ -25,6 +25,9 @@ import { apiGet, apiDelete } from "API.js";
 // ESPECFICOS
 
 import { iniciarCalendario } from "especifics/calend.js";
+import { iniciarCartoes } from "especifics/cartoes.js";
+import { iniciarContas } from "especifics/contas.js";   
+import { iniciarTransacoes } from "especifics/forms.js";   
 
 // ============================================================
 // ELEMENTOS
@@ -561,7 +564,7 @@ if (buttonResumo) {
 
                     </section> `
             
-            carregar();
+            await carregar();
         }
     })
 };
@@ -821,7 +824,7 @@ if (buttonContas) {
                         </div>
 
                     </section>`
-            carregar();
+            await iniciarContas();
         }
     })
 };
@@ -833,9 +836,283 @@ if (buttonCartoes) {
             pageAtual = "cartoes";
             await carregarCSS("CSS/especific/cartoes.css");
 
-            mainContent.innerHTML = ``
+            mainContent.innerHTML = `<section class="page-header">
 
-            carregar();
+                        <div>
+
+                            <span class="page-eyebrow">
+                                FINANÇAS
+                            </span>
+
+                            <h1>
+                                Meus cartões
+                            </h1>
+
+                            <p>
+                                Controle seus limites, acompanhe seus gastos e consulte suas faturas.
+                            </p>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ================================================= -->
+                    <!-- FORMULÁRIO -->
+                    <!-- ================================================= -->
+
+                    <section class="card-form-section">
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <h2 id="formTitulo">
+                                    Adicionar cartão
+                                </h2>
+
+                                <p>
+                                    Cadastre seus cartões de crédito para acompanhar seus gastos.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <form
+                            id="cartaoForm"
+                            class="card-form"
+                        >
+
+                            <input
+                                type="hidden"
+                                id="cartaoId"
+                            >
+
+
+                            <div class="form-group form-group-wide">
+
+                                <label for="nomeCartao">
+                                    Nome do cartão
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="nomeCartao"
+                                    placeholder="Ex.: Nubank Platinum"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="bancoCartao">
+                                    Banco / instituição
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="bancoCartao"
+                                    placeholder="Ex.: Nubank"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="limiteCartao">
+                                    Limite
+                                </label>
+
+                                <div class="money-input">
+
+                                    <span>
+                                        R$
+                                    </span>
+
+                                    <input
+                                        type="number"
+                                        id="limiteCartao"
+                                        min="0"
+                                        step="0.01"
+                                        value="0"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="diaFechamento">
+                                    Dia de fechamento
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="diaFechamento"
+                                    min="1"
+                                    max="31"
+                                    placeholder="Ex.: 10"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="diaVencimento">
+                                    Dia de vencimento
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="diaVencimento"
+                                    min="1"
+                                    max="31"
+                                    placeholder="Ex.: 17"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-actions">
+
+                                <button
+                                    type="submit"
+                                    id="salvarCartao"
+                                    class="primary-btn"
+                                >
+                                    Adicionar cartão
+                                </button>
+
+                                <button
+                                    type="button"
+                                    id="cancelarEdicao"
+                                    class="secondary-btn hidden"
+                                >
+                                    Cancelar edição
+                                </button>
+
+                            </div>
+
+                        </form>
+
+
+                        <p
+                            id="mensagem"
+                            class="form-message"
+                        ></p>
+
+                    </section>
+
+
+                    <!-- ================================================= -->
+                    <!-- RESUMO -->
+                    <!-- ================================================= -->
+
+                    <section class="card-summary">
+
+                        <div class="summary-card">
+
+                            <span>
+                                Cartões cadastrados
+                            </span>
+
+                            <strong id="totalCartoes">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-card">
+
+                            <span>
+                                Limite total
+                            </span>
+
+                            <strong id="limiteTotal">
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-card">
+
+                            <span>
+                                Total utilizado
+                            </span>
+
+                            <strong id="utilizadoTotal">
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-card">
+
+                            <span>
+                                Limite disponível
+                            </span>
+
+                            <strong id="disponivelTotal">
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ================================================= -->
+                    <!-- CARTÕES -->
+                    <!-- ================================================= -->
+
+                    <section class="cards-section">
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <h2>
+                                    Meus cartões
+                                </h2>
+
+                                <p>
+                                    Acompanhe o limite e os gastos de cada cartão.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="cartoesList"
+                            class="cards-grid"
+                        >
+
+                            <div class="empty-state">
+                                Carregando cartões...
+                            </div>
+
+                        </div>
+
+                    </section>`
+
+            await iniciarCartoes();
         }
     })
 };
@@ -847,9 +1124,772 @@ if (buttonTransacoes) {
             pageAtual = "transacoes";
             await carregarCSS("CSS/especific/transacoes.css");
 
-            mainContent.innerHTML = ``
+            mainContent.innerHTML = ` <main class="movimentacao-container">
 
-            carregar();
+                            <header class="movimentacao-header">
+                                <h1 id="tituloFormulario">Nova movimentação</h1>
+                                <p id="subtituloFormulario">Registre sua movimentação financeira.</p>
+                            </header>
+
+
+                            <!-- DESPESAS -->
+
+                            <div id="gastos" class="display-on">
+
+                                <form id="gastosForm" class="movimentacao-form">
+
+                                    <div class="campo valor-campo">
+                                        <label for="valorGasto">VALOR</label>
+                                        <div class="valor-input">
+                                            <span>R$</span>
+                                            <input type="number" id="valorGasto" name="valor" placeholder="0,00" min="0" step="0.01" inputmode="decimal" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="campo">
+                                        <label for="categoriaGasto">CATEGORIA</label>
+                                        <select id="categoriaGasto" name="categoria" required>
+                                            <option value="">Escolha uma Categoria</option>
+                                            <option value="alimentacao">ALIMENTAÇÃO</option>
+                                            <option value="transporte">TRANSPORTE</option>
+                                            <option value="moradia">MORADIA</option>
+                                            <option value="lazer">LAZER</option>
+                                            <option value="saude">SAÚDE</option>
+                                            <option value="educacao">EDUCAÇÃO</option>
+                                            <option value="compras">COMPRAS</option>
+                                            <option value="assinaturas">ASSINATURAS</option>
+                                            <option value="outros">OUTROS</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="campo">
+                                        <label for="contaCartaoGasto">Conta ou Cartão</label>
+                                        <select id="contaCartaoGasto" name="conta_cartao" required>
+                                            <option value="">Selecione uma conta ou cartão</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="campo">
+                                        <label for="descricaoGasto">Descrição <span class="opcional">opcional</span></label>
+                                        <input type="text" id="descricaoGasto" name="descricao" placeholder="Ex: almoço, mercado, aluguel...">
+                                    </div>
+
+                                    <div class="campo">
+                                        <label for="dataGasto">Data</label>
+                                        <input type="date" id="dataGasto" name="data" required>
+                                    </div>
+
+                                    <button type="submit" id="btnGasto" name="acao" value="enviar" class="botao-salvar">Confirmar</button>
+
+                                </form>
+
+                            </div>
+
+                            <!-- =========================================================
+                                CUSTOS RECORRENTES
+                                ========================================================= -->
+
+                            <div id="custos" class="display">
+
+                                <form id="custosForm" class="movimentacao-form">
+
+                                    <div class="campo valor-campo">
+
+                                        <label for="valorCusto">
+                                            VALOR
+                                        </label>
+
+                                        <div class="valor-input">
+                                            <span>R$</span>
+
+                                            <input
+                                                type="number"
+                                                id="valorCusto"
+                                                name="valor"
+                                                placeholder="0,00"
+                                                min="0"
+                                                step="0.01"
+                                                inputmode="decimal"
+                                                required
+                                            >
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="campo">
+
+                                        <label for="categoriaCusto">
+                                            CATEGORIA
+                                        </label>
+
+                                        <select
+                                            id="categoriaCusto"
+                                            name="categoria"
+                                            required
+                                        >
+                                            <option value="">
+                                                Escolha uma Categoria
+                                            </option>
+
+                                            <option value="alimentacao">
+                                                ALIMENTAÇÃO
+                                            </option>
+
+                                            <option value="transporte">
+                                                TRANSPORTE
+                                            </option>
+
+                                            <option value="moradia">
+                                                MORADIA
+                                            </option>
+
+                                            <option value="lazer">
+                                                LAZER
+                                            </option>
+
+                                            <option value="saude">
+                                                SAÚDE
+                                            </option>
+
+                                            <option value="educacao">
+                                                EDUCAÇÃO
+                                            </option>
+
+                                            <option value="compras">
+                                                COMPRAS
+                                            </option>
+
+                                            <option value="assinaturas">
+                                                ASSINATURAS
+                                            </option>
+
+                                            <option value="outros">
+                                                OUTROS
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+
+                                    <div class="campo">
+
+                                        <label for="contaCartaoCusto">
+                                            Conta ou Cartão
+                                        </label>
+
+                                        <select
+                                            id="contaCartaoCusto"
+                                            name="conta_cartao"
+                                            required
+                                        >
+                                            <option value="">
+                                                Selecione uma conta ou cartão
+                                            </option>
+                                        </select>
+
+                                    </div>
+
+
+                                    <div class="campo">
+
+                                        <label for="descricaoCusto">
+                                            Descrição
+                                            <span class="opcional">
+                                                opcional
+                                            </span>
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="descricaoCusto"
+                                            name="descricao"
+                                            placeholder="Ex: aluguel, Netflix, academia..."
+                                        >
+
+                                    </div>
+
+
+                                    <!-- FREQUÊNCIA -->
+
+                                    <div class="campo">
+
+                                        <label for="frequenciaCusto">
+                                            FREQUÊNCIA
+                                        </label>
+
+                                        <select
+                                            id="frequenciaCusto"
+                                            name="frequencia"
+                                            required
+                                        >
+
+                                            <option value="">
+                                                Escolha a frequência
+                                            </option>
+
+                                            <option value="mensal">
+                                                Todo mês
+                                            </option>
+
+                                            <option value="anual">
+                                                Uma vez por ano
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+
+                                    <!-- DATAS MENSAIS -->
+
+                                    <div
+                                        id="datasMensaisCusto"
+                                        class="recorrencia-box"
+                                    >
+
+                                        <div class="recorrencia-header">
+
+                                            <strong>
+                                                Dias de cobrança
+                                            </strong>
+
+                                            <span>
+                                                Até 5 ocorrências por mês
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="datas-recorrencia">
+
+                                            <div class="campo">
+
+                                                <label for="diaCusto1">
+                                                    1º dia
+                                                </label>
+
+                                                <input
+                                                    type="number"
+                                                    id="diaCusto1"
+                                                    name="dias[]"
+                                                    min="1"
+                                                    max="31"
+                                                    placeholder="Ex: 5"
+                                                >
+
+                                            </div>
+
+
+                                            <div class="campo">
+
+                                                <label for="diaCusto2">
+                                                    2º dia
+                                                </label>
+
+                                                <input
+                                                    type="number"
+                                                    id="diaCusto2"
+                                                    name="dias[]"
+                                                    min="1"
+                                                    max="31"
+                                                    placeholder="Opcional"
+                                                >
+
+                                            </div>
+
+
+                                            <div class="campo">
+
+                                                <label for="diaCusto3">
+                                                    3º dia
+                                                </label>
+
+                                                <input
+                                                    type="number"
+                                                    id="diaCusto3"
+                                                    name="dias[]"
+                                                    min="1"
+                                                    max="31"
+                                                    placeholder="Opcional"
+                                                >
+
+                                            </div>
+
+
+                                            <div class="campo">
+
+                                                <label for="diaCusto4">
+                                                    4º dia
+                                                </label>
+
+                                                <input
+                                                    type="number"
+                                                    id="diaCusto4"
+                                                    name="dias[]"
+                                                    min="1"
+                                                    max="31"
+                                                    placeholder="Opcional"
+                                                >
+
+                                            </div>
+
+
+                                            <div class="campo">
+
+                                                <label for="diaCusto5">
+                                                    5º dia
+                                                </label>
+
+                                                <input
+                                                    type="number"
+                                                    id="diaCusto5"
+                                                    name="dias[]"
+                                                    min="1"
+                                                    max="31"
+                                                    placeholder="Opcional"
+                                                >
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- DATA ANUAL -->
+
+                                    <div
+                                        id="dataAnualCusto"
+                                        class="recorrencia-box"
+                                        style="display: none;"
+                                    >
+
+                                        <div class="campo">
+
+                                            <label for="dataAnual">
+                                                DATA DA COBRANÇA
+                                            </label>
+
+                                            <input
+                                                type="date"
+                                                id="dataAnual"
+                                                name="data_anual"
+                                            >
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- INÍCIO -->
+
+                                    <div class="campo">
+
+                                        <label for="inicioCusto">
+                                            COMEÇA EM
+                                        </label>
+
+                                        <input
+                                            type="date"
+                                            id="inicioCusto"
+                                            name="data_inicio"
+                                            required
+                                        >
+
+                                    </div>
+
+
+                                    <!-- FIM -->
+
+                                    <div class="campo">
+
+                                        <label for="fimCusto">
+                                            TERMINA EM
+                                            <span class="opcional">
+                                                opcional
+                                            </span>
+                                        </label>
+
+                                        <input
+                                            type="date"
+                                            id="fimCusto"
+                                            name="data_fim"
+                                        >
+
+                                    </div>
+
+
+                                    <button
+                                        type="submit"
+                                        id="btnCusto"
+                                        name="acao"
+                                        value="enviar"
+                                        class="botao-salvar"
+                                    >
+                                        Confirmar custo
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+
+                            <!-- =========================================================
+                                TRANSAÇÕES RESERVADAS
+                                ========================================================= -->
+
+                            <div id="reservados" class="display">
+
+                                <form
+                                    id="reservadosForm"
+                                    class="movimentacao-form"
+                                >
+
+                                    <div class="campo">
+
+                                        <label for="tipoReservado">
+                                            TIPO
+                                        </label>
+
+                                        <select
+                                            id="tipoReservado"
+                                            name="tipo"
+                                            required
+                                        >
+
+                                            <option value="">
+                                                Escolha o tipo
+                                            </option>
+
+                                            <option value="gasto">
+                                                DESPESA
+                                            </option>
+
+                                            <option value="ganho">
+                                                ENTRADA
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+
+                                    <div class="campo valor-campo">
+
+                                        <label for="valorReservado">
+                                            VALOR
+                                        </label>
+
+                                        <div class="valor-input">
+
+                                            <span>R$</span>
+
+                                            <input
+                                                type="number"
+                                                id="valorReservado"
+                                                name="valor"
+                                                placeholder="0,00"
+                                                min="0"
+                                                step="0.01"
+                                                inputmode="decimal"
+                                                required
+                                            >
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="campo">
+
+                                        <label for="categoriaReservado">
+                                            CATEGORIA
+                                        </label>
+
+                                        <select
+                                            id="categoriaReservado"
+                                            name="categoria"
+                                            required
+                                        >
+
+                                            <option value="">
+                                                Escolha uma Categoria
+                                            </option>
+
+                                            <option value="alimentacao">
+                                                ALIMENTAÇÃO
+                                            </option>
+
+                                            <option value="transporte">
+                                                TRANSPORTE
+                                            </option>
+
+                                            <option value="moradia">
+                                                MORADIA
+                                            </option>
+
+                                            <option value="lazer">
+                                                LAZER
+                                            </option>
+
+                                            <option value="saude">
+                                                SAÚDE
+                                            </option>
+
+                                            <option value="educacao">
+                                                EDUCAÇÃO
+                                            </option>
+
+                                            <option value="compras">
+                                                COMPRAS
+                                            </option>
+
+                                            <option value="assinaturas">
+                                                ASSINATURAS
+                                            </option>
+
+                                            <option value="salario">
+                                                SALÁRIO
+                                            </option>
+
+                                            <option value="freelance">
+                                                FREELANCE
+                                            </option>
+
+                                            <option value="investimentos">
+                                                INVESTIMENTOS
+                                            </option>
+
+                                            <option value="presente">
+                                                PRESENTE
+                                            </option>
+
+                                            <option value="reembolso">
+                                                REEMBOLSO
+                                            </option>
+
+                                            <option value="outros">
+                                                OUTROS
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+
+                                    <div class="campo">
+
+                                        <label for="contaCartaoReservado">
+                                            Conta ou Cartão
+                                        </label>
+
+                                        <select
+                                            id="contaCartaoReservado"
+                                            name="conta_cartao"
+                                            required
+                                        >
+
+                                            <option value="">
+                                                Selecione uma conta ou cartão
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+
+                                    <div class="campo">
+
+                                        <label for="descricaoReservado">
+                                            Descrição
+                                            <span class="opcional">
+                                                opcional
+                                            </span>
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="descricaoReservado"
+                                            name="descricao"
+                                            placeholder="Ex: compra do notebook..."
+                                        >
+
+                                    </div>
+
+
+                                    <div class="campo">
+
+                                        <label for="dataReservado">
+                                            DATA DA TRANSAÇÃO
+                                        </label>
+
+                                        <input
+                                            type="date"
+                                            id="dataReservado"
+                                            name="data"
+                                            required
+                                        >
+
+                                    </div>
+
+
+                                    <button
+                                        type="submit"
+                                        id="btnReservado"
+                                        name="acao"
+                                        value="enviar"
+                                        class="botao-salvar"
+                                    >
+                                        Reservar transação
+                                    </button>
+
+                                </form>
+
+                            </div>
+                            
+                            <!-- ENTRADAS -->
+
+                            <div id="ganhos" class="display">
+
+                                <form id="ganhosForm" class="movimentacao-form">
+
+                                    <div class="campo valor-campo">
+                                        <label for="valorGanho">VALOR</label>
+                                        <div class="valor-input">
+                                            <span>R$</span>
+                                            <input type="number" id="valorGanho" name="valor" placeholder="0,00" min="0" step="0.01" inputmode="decimal" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="campo">
+                                        <label for="categoriaGanho">CATEGORIA</label>
+                                        <select id="categoriaGanho" name="categoria" required>
+                                            <option value="">Escolha uma Categoria</option>
+                                            <option value="salario">SALÁRIO</option>
+                                            <option value="freelance">FREELANCE</option>
+                                            <option value="investimentos">INVESTIMENTOS</option>
+                                            <option value="presente">PRESENTE</option>
+                                            <option value="reembolso">REEMBOLSO</option>
+                                            <option value="beneficios">BENEFÍCIOS</option>
+                                            <option value="vendas">VENDAS</option>
+                                            <option value="servicos">SERVIÇOS</option>
+                                            <option value="outros">OUTROS</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="campo">
+                                        <label for="contaCartaoGanho">Conta</label>
+                                        <select id="contaCartaoGanho" name="conta_cartao" required>
+                                            <option value="">Selecione uma conta</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="campo">
+                                        <label for="descricaoGanho">Descrição <span class="opcional">opcional</span></label>
+                                        <input type="text" id="descricaoGanho" name="descricao" placeholder="Ex: salário, freelance, reembolso...">
+                                    </div>
+
+                                    <div class="campo">
+                                        <label for="dataGanho">Data</label>
+                                        <input type="date" id="dataGanho" name="data" required>
+                                    </div>
+
+                                    <button type="submit" id="btnGanho" name="acao" value="enviar" class="botao-salvar">Confirmar</button>
+
+                                </form>
+
+                            </div>
+
+
+                            <!-- MOVIMENTAÇÕES -->
+
+                            <div id="movimentacao" class="display">
+
+                                <form id="movimentacaoForm" class="movimentacao-form">
+
+                                    <div class="campo valor-campo">
+                                        <label for="valorMovimentacao">VALOR</label>
+                                        <div class="valor-input">
+                                            <span>R$</span>
+                                            <input type="number" id="valorMovimentacao" name="valor" placeholder="0,00" min="0" step="0.01" inputmode="decimal" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="movimentacao-origem-destino">
+
+                                        <div class="campo">
+                                            <label for="origem">Origem</label>
+                                            <select id="origem" name="origem" required>
+                                                <option value="">De onde sai?</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="campo">
+                                            <label for="destino">Destino</label>
+                                            <select id="destino" name="destino" required>
+                                                <option value="">Para onde vai?</option>
+                                            </select>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="campo">
+                                        <label for="descricaoMovimentacao">Descrição <span class="opcional">opcional</span></label>
+                                        <input type="text" id="descricaoMovimentacao" name="descricao" placeholder="Ex: transferência entre contas...">
+                                    </div>
+
+                                    <div class="campo">
+                                        <label for="dataMovimentacao">Data</label>
+                                        <input type="date" id="dataMovimentacao" name="data" required>
+                                    </div>
+
+                                    <button type="submit" id="btnMovimentacao" name="acao" value="enviar" class="botao-salvar">Confirmar</button>
+
+                                </form>
+
+                            </div>
+
+                            
+                        </main>
+
+
+                    <!-- NAVEGAÇÃO INFERIOR -->
+                    <footer class="categoria-footer">
+
+                        <div class="categoria-container">
+
+                            <button type="button" data-id="gastos" name="categoriaGastos" value="gasto" class="categoria-btn ativo">
+                                <span class="categoria-titulo">Despesas</span>
+                                <span class="categoria-descricao">Seus Gastos</span>
+                            </button>
+
+                            <button type="button" data-id="custos" name="categoriaCustos" value="custo" class="categoria-btn">
+                                <span class="categoria-titulo">Custos</span>
+                                <span class="categoria-descricao">Seus Custos</span>
+                            </button>
+
+                            <button type="button" data-id="reservados" name="categoriaReservados" value="reservado" class="categoria-btn">
+                                <span class="categoria-titulo">Reservados</span>
+                                <span class="categoria-descricao">Seu dinheiro Reservado</span>
+                            </button>
+
+                            <button type="button" data-id="ganhos" name="categoriaEntrada" value="entrada" class="categoria-btn">
+                                <span class="categoria-titulo">Entradas</span>
+                                <span class="categoria-descricao">Seus Ganhos</span>
+                            </button>
+
+                            <button type="button" data-id="movimentacao" name="categoriaTransacao" value="transacao" class="categoria-btn">
+                                <span class="categoria-titulo">Movimentações</span>
+                                <span class="categoria-descricao">Transações Entre Bancos</span>
+                            </button>
+
+                        </div>
+
+                    </footer>`
+
+            await iniciarTransacoes();
         }
     })
 };
@@ -1048,7 +2088,7 @@ if (buttonCalendario) {
                     </div>
                     </div>`
 
-            iniciarCalendario();
+            await iniciarCalendario();
             
         }
     })
@@ -3196,23 +4236,21 @@ iniciarPagina();
 
 async function carregarCSS(caminho) {
   return new Promise((resolve, reject) => {
-    // 1. Procura se já existe um CSS dinâmico de página carregado
+    // Procura se já existe um CSS carregado
     const cssAnterior = document.querySelector('link[data-css-pagina]');
 
-    // Se o usuário clicou na mesma página que já está carregada, não faz nada
     if (cssAnterior && cssAnterior.getAttribute('href') === caminho) {
       resolve();
       return;
     }
 
-    // 2. Cria o novo <link> e marca ele como CSS de página
     const novoLink = document.createElement('link');
     novoLink.rel = 'stylesheet';
     novoLink.type = 'text/css';
     novoLink.href = caminho;
     novoLink.setAttribute('data-css-pagina', 'true');
 
-    // 3. Só remove o CSS antigo DEPOIS que o novo terminar de carregar
+    // Espera a remoção
     novoLink.onload = () => {
       if (cssAnterior) {
         cssAnterior.remove();

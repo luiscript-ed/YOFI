@@ -1,15 +1,6 @@
-const API_URL =
-    "https://yofi-api.onrender.com";
-
-
 // ============================================================
 // ELEMENTOS
 // ============================================================
-
-const sidebar = document.getElementById("sidebar");
-const app = document.getElementById("app");
-const menuBtn =  document.getElementById("menuBtn");
-
 
 const cartaoForm = document.getElementById("cartaoForm");
 const cartaoId = document.getElementById("cartaoId");
@@ -33,507 +24,39 @@ const utilizadoTotal = document.getElementById("utilizadoTotal");
 
 const disponivelTotal = document.getElementById("disponivelTotal");
 
-const usuarioNome = document.getElementById("usuarioNome");
-const usuarioEmail = document.getElementById("usuarioEmail");
-const usuarioImagem = document.getElementById("usuarioImagem");
 
 // ============================================================
-// ESTADO
+// IMPORTS
 // ============================================================
+
+import { formatarMoeda, escaparHTML } from "../API.js";
+import { cartoesAPI, cadastrarCartoes, alternarAtivo, deletarCartao, verFatura} from "../API.js";
 
 let cartoes = [];
-
-
-// ============================================================
-// FORMATAÇÃO
-// ============================================================
-
-function formatarMoeda(valor) {
-
-    return Number(
-        valor || 0
-    ).toLocaleString(
-        "pt-BR",
-        {
-            style: "currency",
-            currency: "BRL"
-        }
-    );
-
-}
-
-
-function escaparHTML(texto) {
-
-    const div =
-        document.createElement("div");
-
-    div.textContent =
-        texto ?? "";
-
-    return div.innerHTML;
-
-}
-
-
-// ============================================================
-// SIDEBAR
-// ============================================================
-
-function atualizarMenu() {
-
-    let aberto =
-        !sidebar.classList.contains("closed");
-
-    menuBtn.setAttribute(
-        "aria-expanded",
-        String(aberto)
-    );
-
-}
-
-
-menuBtn.addEventListener(
-    "click",
-    () => {
-
-        if (window.innerWidth <= 800) {
-
-            sidebar.classList.toggle(
-                "open"
-            );
-
-        } else {
-
-            sidebar.classList.toggle(
-                "closed"
-            );
-
-            app.classList.toggle(
-                "sidebar-closed"
-            );
-
-        }
-
-        atualizarMenu();
-
-    }
-);
-
-
-document
-    .querySelectorAll(".sidebar-link")
-    .forEach(link => {
-
-        link.addEventListener(
-            "click",
-            () => {
-
-                if (
-                    window.innerWidth <= 800
-                ) {
-
-                    sidebar.classList.remove(
-                        "open"
-                    );
-
-                }
-
-            }
-        );
-
-}   );
-
-// ============================================================
-// ALTERAR VISUALIZAÇÃO
-// ============================================================
-
-const alterarModo = document.getElementById("alterarModo");
-
-function aplicarModoSalvo() {
-
-    const modo = localStorage.getItem("modoYofi");
-
-    if (modo === "claro") {
-        document.body.classList.add("modo-claro");
-    }
-
-}
-
-aplicarModoSalvo();
-
-
-alterarModo?.addEventListener("click", () => {
-
-    document.body.classList.toggle("modo-claro");
-
-    const modoClaro =
-        document.body.classList.contains("modo-claro");
-
-    localStorage.setItem(
-        "modoYofi",
-        modoClaro ? "claro" : "escuro"
-    );
-
-});
-
-// ============================================================
-// USUÁRIO
-// ============================================================
-
-async function carregarUsuario() {
-
-    try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/me`,
-                {
-                    method: "GET",
-                    credentials: "include"
-                }
-            );
-
-        if (!resposta.ok) {
-
-            if (
-                resposta.status === 401
-            ) {
-
-                window.location.href =
-                    "https://luiscript-ed.github.io/YOFI/Front-end/autentification/autentification";
-
-            }
-
-            return;
-
-        }
-
-        const dados =
-            await resposta.json();
-
-if (usuarioImagem) {
-    if (dados.imagem) {
-        usuarioImagem.src = dados.imagem;
-        usuarioImagem.alt = dados.nome || "Foto do usuário";
-    } else {
-        usuarioImagem.src = "../Imagens-Audios/404/usuarioGenerico.png";
-        usuarioImagem.alt = "Usuário";
-    }
-}
-        
-        usuarioNome.textContent =
-            dados.nome ||
-            "Usuário";
-
-        usuarioEmail.textContent =
-            dados.email ||
-            "";
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao carregar usuário:",
-            erro
-        );
-
-    }
-
-}
-
-
-// ============================================================
-// NOTIFICAÇÕES
-// ============================================================
-
-const notificationBtn =
-    document.getElementById(
-        "notificationBtn"
-    );
-
-const notificationPanel =
-    document.getElementById(
-        "notificationPanel"
-    );
-
-const notificationCount =
-    document.getElementById(
-        "notificationCount"
-    );
-
-const notificationList =
-    document.getElementById(
-        "notificationList"
-    );
-
-
-notificationBtn.addEventListener(
-    "click",
-    async () => {
-
-        notificationPanel.classList.toggle(
-            "hidden"
-        );
-
-        if (
-            !notificationPanel.classList.contains(
-                "hidden"
-            )
-        ) {
-
-            await carregarNotificacoes();
-
-        }
-
-    }
-);
-
-
-async function carregarContadorNotificacoes() {
-
-    try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/notificacoes/contador`,
-                {
-                    credentials:
-                        "include"
-                }
-            );
-
-        if (!resposta.ok) {
-            return;
-        }
-
-        const dados =
-            await resposta.json();
-
-        notificationCount.textContent =
-            dados.quantidade || 0;
-
-    } catch (erro) {
-
-        console.error(
-            "Erro no contador:",
-            erro
-        );
-
-    }
-
-}
-
-
-async function carregarNotificacoes() {
-
-    notificationList.innerHTML =
-        `<div class="notification-empty">
-            Carregando...
-        </div>`;
-
-    try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/notificacoes`,
-                {
-                    credentials:
-                        "include"
-                }
-            );
-
-        if (!resposta.ok) {
-
-            notificationList.innerHTML =
-                `<div class="notification-empty">
-                    Não foi possível carregar.
-                </div>`;
-
-            return;
-
-        }
-
-        const notificacoes =
-            await resposta.json();
-
-        if (!notificacoes.length) {
-
-            notificationList.innerHTML =
-                `<div class="notification-empty">
-                    Nenhuma notificação.
-                </div>`;
-
-            notificationCount.textContent =
-                "0";
-
-            return;
-
-        }
-
-        notificationList.innerHTML =
-            notificacoes.map(
-                notificacao => `
-
-                    <div class="notification-item">
-
-                        <strong>
-                            ${escaparHTML(
-                                notificacao.titulo
-                            )}
-                        </strong>
-
-                        <p>
-                            ${escaparHTML(
-                                notificacao.mensagem
-                            )}
-                        </p>
-
-                        <button
-                            type="button"
-                            onclick="deletarNotificacao(${notificacao.id})"
-                        >
-                            Marcar como lida
-                        </button>
-
-                    </div>
-
-                `
-            ).join("");
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao carregar notificações:",
-            erro
-        );
-
-    }
-
-}
-
-
-async function deletarNotificacao(id) {
-
-    try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/notificacoes/${id}`,
-                {
-                    method: "DELETE",
-                    credentials:
-                        "include"
-                }
-            );
-
-        if (!resposta.ok) {
-            return;
-        }
-
-        await carregarNotificacoes();
-
-        await carregarContadorNotificacoes();
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao remover notificação:",
-            erro
-        );
-
-    }
-
-}
-
-
-window.deletarNotificacao =
-    deletarNotificacao;
-
-
-document.addEventListener(
-    "click",
-    evento => {
-
-        if (
-            !notificationPanel.contains(
-                evento.target
-            ) &&
-            !notificationBtn.contains(
-                evento.target
-            )
-        ) {
-
-            notificationPanel.classList.add(
-                "hidden"
-            );
-
-        }
-
-    }
-);
 
 
 // ============================================================
 // CARTÕES
 // ============================================================
 
-async function carregarCartoes() {
+async function carregar() {
 
     cartoesList.innerHTML =
         `<div class="empty-state">
             Carregando cartões...
         </div>`;
 
-    try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/cartoes`,
-                {
-                    method: "GET",
-                    credentials:
-                        "include"
-                }
-            );
-
-        if (!resposta.ok) {
-
-            if (
-                resposta.status === 401
-            ) {
-
-                window.location.href =
-                    "https://luiscript-ed.github.io/YOFI/Front-end/autentification/autentification";
-
-                return;
-
-            }
-
-            throw new Error(
-                "Não foi possível carregar os cartões."
-            );
-
-        }
-
-        cartoes =
-            await resposta.json();
-
-        renderizarCartoes();
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao carregar cartões:",
-            erro
-        );
+    if (!cartoesAPI) {
 
         cartoesList.innerHTML =
             `<div class="empty-state">
-                Erro ao carregar os cartões.
+                Não foi possível carregar os cartões.
             </div>`;
-
+        return;
     }
 
+    cartoes = cartoesAPI;
+    renderizarCartoes();
 }
 
 function trocarPosicaoCartao(element, event) {
@@ -693,7 +216,7 @@ function renderizarCartoes() {
                         : "Inativo";
 
 
-return `
+    return `
     <div class="card-stack" onclick="trocarPosicaoCartao(this, event)">
         
         <div class="card-layer-back">
@@ -745,7 +268,7 @@ return `
             </div>
         </article>
     </div>
-`;
+    `;
             }
         ).join("");
 
@@ -885,53 +408,12 @@ cartaoForm.addEventListener(
         limparMensagem();
 
 
-        try {
+            const resposta = await cadastrarCartoes(
+                id,
+                dados
+            );
 
-            const resposta =
-                await fetch(
-
-                    id
-                        ? `${API_URL}/cartoes/${id}`
-                        : `${API_URL}/cartoes`,
-
-                    {
-
-                        method:
-                            id
-                                ? "PUT"
-                                : "POST",
-
-                        headers: {
-                            "Content-Type":
-                                "application/json"
-                        },
-
-                        credentials:
-                            "include",
-
-                        body:
-                            JSON.stringify(
-                                dados
-                            )
-
-                    }
-
-                );
-
-
-            const resultado =
-                await resposta.json();
-
-
-            if (!resposta.ok) {
-
-                throw new Error(
-                    resultado.detail ||
-                    "Não foi possível salvar o cartão."
-                );
-
-            }
-
+            if (resposta === true) {
 
             mostrarMensagem(
                 resultado.mensagem ||
@@ -939,14 +421,11 @@ cartaoForm.addEventListener(
                 "success"
             );
 
-
             limparFormulario();
 
             await carregarCartoes();
 
-            await carregarContadorNotificacoes();
-
-        } catch (erro) {
+            await carregarContadorNotificacoes(); } else {
 
             console.error(
                 "Erro ao salvar cartão:",
@@ -957,19 +436,14 @@ cartaoForm.addEventListener(
                 erro.message ||
                 "Erro ao salvar cartão.",
                 "error"
-            );
-
-        } finally {
+            ); }
 
             salvarCartao.disabled =
                 false;
 
             salvarCartao.textContent =
                 "Adicionar cartão";
-
         }
-
-    }
 );
 
 
@@ -1050,65 +524,29 @@ async function alternarCartao(id) {
         return;
     }
 
+   const dadosCartao = {
+    nome:
+        cartao.nome,
 
-    try {
+    banco:
+        cartao.banco,
 
-        const resposta =
-            await fetch(
-                `${API_URL}/cartoes/${id}`,
-                {
+    limite:
+        cartao.limite,
 
-                    method: "PUT",
+    dia_vencimento:
+        cartao.dia_vencimento,
 
-                    headers: {
-                        "Content-Type":
-                            "application/json"
-                    },
+    dia_fechamento:
+        cartao.dia_fechamento,
 
-                    credentials:
-                        "include",
-
-                    body:
-                        JSON.stringify({
-
-                            nome:
-                                cartao.nome,
-
-                            banco:
-                                cartao.banco,
-
-                            limite:
-                                cartao.limite,
-
-                            dia_vencimento:
-                                cartao.dia_vencimento,
-
-                            dia_fechamento:
-                                cartao.dia_fechamento,
-
-                            ativo:
-                                !cartao.ativo
-
-                        })
-
-                }
-            );
-
-
-        const resultado =
-            await resposta.json();
-
-
-        if (!resposta.ok) {
-
-            throw new Error(
-                resultado.detail ||
-                "Não foi possível alterar o cartão."
-            );
+    ativo:
+        !cartao.ativo
 
         }
+    const respostaAtivo = await alternarAtivo(id, dadosCartao);    
 
-
+        if (respostaAtivo === true){
         mostrarMensagem(
             resultado.mensagem ||
             "Status alterado com sucesso.",
@@ -1116,11 +554,8 @@ async function alternarCartao(id) {
         );
 
 
-        await carregarCartoes();
-
-    } catch (erro) {
-
-        console.error(
+        await carregarCartoes();} else {
+                    console.error(
             "Erro ao alterar cartão:",
             erro
         );
@@ -1130,9 +565,7 @@ async function alternarCartao(id) {
             "Erro ao alterar o cartão.",
             "error"
         );
-
     }
-
 }
 
 
@@ -1156,44 +589,17 @@ async function deletarCartao(id) {
     }
 
 
-    try {
+    const resultado = await deletarCartao(id);
 
-        const resposta =
-            await fetch(
-                `${API_URL}/cartoes/${id}`,
-                {
-                    method: "DELETE",
-                    credentials:
-                        "include"
-                }
-            );
-
-
-        const resultado =
-            await resposta.json();
-
-
-        if (!resposta.ok) {
-
-            throw new Error(
-                resultado.detail ||
-                "Não foi possível excluir o cartão."
-            );
-
-        }
-
-
+    if (resultado === true) {
         mostrarMensagem(
             resultado.mensagem ||
             "Cartão excluído com sucesso!",
             "success"
-        );
-
-
-        await carregarCartoes();
-
-    } catch (erro) {
-
+        ) 
+        await carregarCartoes();} 
+        
+        else {
         console.error(
             "Erro ao excluir cartão:",
             erro
@@ -1204,8 +610,8 @@ async function deletarCartao(id) {
             "Erro ao excluir o cartão.",
             "error"
         );
+        }
 
-    }
 
 }
 
@@ -1230,59 +636,9 @@ async function abrirFatura(id) {
         agora.getFullYear();
 
 
-    try {
+    const resultadoFatura = await verFatura(id, mes, ano);
 
-        const resposta =
-            await fetch(
-                `${API_URL}/cartoes/${id}/fatura?mes=${mes}&ano=${ano}`,
-                {
-                    method: "GET",
-                    credentials:
-                        "include"
-                }
-            );
-
-
-        const resultado =
-            await resposta.json();
-
-
-        if (!resposta.ok) {
-
-            throw new Error(
-                resultado.detail ||
-                "Não foi possível carregar a fatura."
-            );
-
-        }
-
-
-        const total =
-            formatarMoeda(
-                resultado.total
-            );
-
-
-        const cartao =
-            resultado.cartao;
-
-
-        let detalhes =
-            `Fatura de ${cartao.nome}
-
-Total: ${total}
-
-Fechamento: dia ${cartao.dia_fechamento}
-
-Vencimento: dia ${cartao.dia_vencimento}
-
-Transações: ${resultado.transacoes.length}`;
-
-
-        alert(detalhes);
-
-    } catch (erro) {
-
+    if (resultadoFatura === false) {
         console.error(
             "Erro ao carregar fatura:",
             erro
@@ -1293,8 +649,35 @@ Transações: ${resultado.transacoes.length}`;
             "Erro ao carregar a fatura.",
             "error"
         );
+        return;
 
-    }
+    } else {
+
+        const total =
+            formatarMoeda(
+                resultadoFatura.total
+            );
+
+
+        const cartao =
+            resultadoFatura.cartao;
+
+
+        let detalhes =
+            `Fatura de ${cartao.nome}
+
+            Total: ${total}
+
+            Fechamento: dia ${cartao.dia_fechamento}
+
+            Vencimento: dia ${cartao.dia_vencimento}
+
+            Transações: ${resultadoFatura.transacoes.length}`;
+
+
+            alert(detalhes);
+
+            }
 
 }
 
@@ -1355,7 +738,7 @@ function limparFormulario() {
 function mostrarMensagem(
     texto,
     tipo
-) {
+    ) {
 
     mensagem.textContent =
         texto;
@@ -1381,15 +764,12 @@ function limparMensagem() {
 // INICIALIZAÇÃO
 // ============================================================
 
-async function iniciarPagina() {
+export async function iniciarCartoes() {
 
     await carregarUsuario();
 
-    await carregarCartoes();
+    await carregar();
 
     await carregarContadorNotificacoes();
 
 }
-
-
-iniciarPagina();

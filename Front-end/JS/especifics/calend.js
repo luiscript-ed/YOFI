@@ -1100,7 +1100,7 @@ async function carregarCalendario() {
 // INICIALIZAÇÃO
 // ============================================================
 
-async function iniciarCalendario() {
+export async function iniciarCalendario() {
 
     console.log(
         "🚀 Iniciando calendário YOFI..."
