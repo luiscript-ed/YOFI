@@ -2,33 +2,31 @@
 // IMPORT
 // ============================================================
 
-import { transacoesAPI, transacoesReservadasAPI, custosRecorrentesAPI } from "../API.js";
-import { atualizarMesNaTela } from "../dashboard.js";
+import { transacoesAPI, transacoesReservadasAPI, custosRecorrentesAPI, escaparHTML, formatarMoeda } from "../API.js";
+import { atualizarMesNaTela, mesSelecionado, anoSelecionado } from "../dashboard.js";
 // ============================================================
 // ELEMENTOS
 // ============================================================
 
 
 const transactionModal = document.getElementById("transactionModal");
-
 const closeTransactionModal = document.getElementById("closeTransactionModal");
-
 const transactionModalIcon = document.getElementById("transactionModalIcon");
 
 const transactionModalTitle = document.getElementById("transactionModalTitle");
-
 const transactionModalDate = document.getElementById("transactionModalDate");
-
 const transactionModalType = document.getElementById("transactionModalType");
 
 const transactionModalCategory = document.getElementById("transactionModalCategory");
-
 const transactionModalValue = document.getElementById("transactionModalValue");
+const calendarDays = document.getElementById("calendarDays")
 
 const transactionModalDescription = document.getElementById("transactionModalDescription");
-
 const transactionModalSource = document.getElementById("transactionModalSource");
 
+const calMesAnterior = document.getElementById("calMesAnterior");
+
+const calProximoMes = document.getElementById("calProximoMes");
 // ============================================================
 // DATA
 // ============================================================
@@ -1114,5 +1112,26 @@ export async function iniciarCalendario() {
 
     console.log(
         "✅ Calendário carregado."
+    );
+}
+
+if (calMesAnterior) {
+
+    calMesAnterior.addEventListener(
+        "click",
+        () => {
+            atualizarMes(-1);
+        }
+    );
+}
+
+
+if (calProximoMes) {
+
+    calProximoMes.addEventListener(
+        "click",
+        () => {
+            atualizarMes(1);
+        }
     );
 }

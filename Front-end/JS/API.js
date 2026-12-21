@@ -441,9 +441,7 @@ export async function alternarAtivo(id, dadosCartao) {
                         "include",
 
                     body:
-                        JSON.stringify({
                             dadosCartao
-                        })
 
                 }
             );
@@ -470,7 +468,7 @@ export async function alternarAtivo(id, dadosCartao) {
     }
 }
 
-export async function deletarCartao(id) {
+export async function excluirCartao(id) {
         try {
 
         const resposta =
@@ -659,9 +657,8 @@ export async function alternarAtivoConta(id, dadosConta){
 
                     credentials: "include",
 
-                    body: JSON.stringify({
-                        dadosConta     
-                    })
+                    body: dadosConta     
+                    
                 }
             );
 
@@ -723,7 +720,7 @@ export async function deletarConta(id) {
 //  TRANSAÇÕES
 // ============================================================
 
-export async function hojeISO() {
+export function hojeISO() {
     const agora = new Date();
 
     const ano = agora.getFullYear();

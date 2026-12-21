@@ -6,13 +6,23 @@ const formMovimentacao = document.getElementById("movimentacaoForm");
 const formCustos = document.getElementById("custosForm");
 const formReservados = document.getElementById("reservadosForm");
 
-let usuario = null;
 let contas = [];
 let cartoes = [];
 let enviando = false;
 
-import { cadastrarCustosRecorrentes, cadastrarTransacao, cadastrarTransacaoReservada, movimentarDinheiro } from "../API.js";
-import { hojeISO, escaparHTML, formatarMoeda, cartoesAPI, contasAPI, cadastrarTransacao, cadastrarCustosRecorrentes, cadastrarTransacaoReservada, movimentarDinheiro} from "./API.js";   
+import {
+  hojeISO,
+  formatarMoeda,
+  cartoesAPI,
+  contasAPI,
+  cadastrarTransacao,
+  cadastrarCustosRecorrentes,
+  cadastrarTransacaoReservada,
+  movimentarDinheiro,
+  carregarCartoes as buscarCartoes,
+  buscarContas
+} from "./API.js";
+
 // ============================================================
 // UTILIDADES
 // ============================================================
@@ -52,15 +62,28 @@ function definirLoading(form, carregando) {
 // CONTAS E CARTÕES
 // ============================================================
 
-async function carregarContas() {
+let entrouQuantConta = 0
+let entrouQuantCartao = 0
 
-    return contasAPI;
+async function carregarContas() { 
+    if (entrouQuantConta === 0) {
+        entrouQuantConta += 1
+        return contasAPI; 
+    } else {
+        const resultado = await buscarContas();
+        return resultado
+    }
 }
 
 
 async function carregarCartoes() {
-
-    return cartoesAPI;
+    if (entrouQuantCartao === 0) {
+        entrouQuantCartao += 1
+        return cartoesAPI; 
+    } else {
+        const resultado = await buscarCartoes();
+        return resultado
+    }
 }
 
 
@@ -404,7 +427,7 @@ async function criarTransacao({
     }
 
 
-        resultado = await cadastrarTransacao(dados);
+        const resultado = await cadastrarTransacao(dados);
         return resultado
 }
 
@@ -514,8 +537,6 @@ async function processarDespesa(evento) {
         await carregarCartoes();
 
         montarSelects();
-
-        await atualizarContadorNotificacoes();
 
 
     } catch (erro) {
@@ -658,9 +679,6 @@ async function processarEntrada(evento) {
 
         montarSelects();
 
-        await atualizarContadorNotificacoes();
-
-
     } catch (erro) {
 
         console.error(
@@ -758,7 +776,7 @@ async function criarCustoRecorrente({
   }
 
  
-  resultado = await cadastrarCustosRecorrentes(dados)
+  const resultado = await cadastrarCustosRecorrentes(dados)
   return resultado;
 }
 
@@ -828,7 +846,6 @@ async function processarCusto(evento) {
     await carregarContas();
     await carregarCartoes();
     montarSelects();
-    await atualizarContadorNotificacoes();
 
   } catch (erro) {
     console.error("Erro ao cadastrar custo recorrente:", erro);
@@ -891,7 +908,7 @@ async function criarTransacaoReservada({
     dados.conta_id = null;
   }
 
-  resultado = await cadastrarTransacaoReservada(dados)
+  const resultado = await cadastrarTransacaoReservada(dados)
   return resultado;
 }
 
@@ -955,7 +972,6 @@ async function processarReservado(evento) {
     await carregarContas();
     await carregarCartoes();
     montarSelects();
-    await atualizarContadorNotificacoes();
 
   } catch (erro) {
     console.error("Erro ao reservar transação:", erro);
@@ -1025,7 +1041,7 @@ async function criarMovimentacao({
         data: `${data}T12:00:00`
     };
 
-    resultado = await movimentarDinheiro(dados);
+    const resultado = await movimentarDinheiro(dados);
     return resultado;
 }
 
@@ -1122,9 +1138,6 @@ async function processarMovimentacao(evento) {
         await carregarCartoes();
 
         montarSelects();
-
-
-        await atualizarContadorNotificacoes();
 
     } catch (erro) {
 
@@ -1316,12 +1329,9 @@ frequenciaCusto.value;
 // INICIALIZAÇÃO
 // ============================================================
 
-async function iniciarTransacoes() {
-
-    preencherUsuario();
+export async function iniciarTransacoes() {
 
     preencherDatas();
-
 
     try {
 
@@ -1345,6 +1355,3 @@ async function iniciarTransacoes() {
         );
     }
 }
-
-
-iniciar();

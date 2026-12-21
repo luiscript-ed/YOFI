@@ -30,7 +30,7 @@ const disponivelTotal = document.getElementById("disponivelTotal");
 // ============================================================
 
 import { formatarMoeda, escaparHTML } from "../API.js";
-import { cartoesAPI, cadastrarCartoes, alternarAtivo, deletarCartao, verFatura} from "../API.js";
+import { cartoesAPI, cadastrarCartoes, alternarAtivo, excluirCartao, verFatura} from "../API.js";
 
 let cartoes = [];
 
@@ -39,7 +39,7 @@ let cartoes = [];
 // CARTÕES
 // ============================================================
 
-async function carregar() {
+async function carregarCartoes() {
 
     cartoesList.innerHTML =
         `<div class="empty-state">
@@ -57,13 +57,6 @@ async function carregar() {
 
     cartoes = cartoesAPI;
     renderizarCartoes();
-}
-
-function trocarPosicaoCartao(element, event) {
-    // Evita alternar se clicar nos botões de ação internos
-    if (event.target.closest('.card-actions')) return;
-    
-    element.classList.toggle('flipped');
 }
 
 // ============================================================
@@ -416,7 +409,6 @@ cartaoForm.addEventListener(
             if (resposta === true) {
 
             mostrarMensagem(
-                resultado.mensagem ||
                 "Cartão salvo com sucesso!",
                 "success"
             );
@@ -428,8 +420,7 @@ cartaoForm.addEventListener(
             await carregarContadorNotificacoes(); } else {
 
             console.error(
-                "Erro ao salvar cartão:",
-                erro
+                "Erro ao salvar cartão:"
             );
 
             mostrarMensagem(
@@ -548,7 +539,6 @@ async function alternarCartao(id) {
 
         if (respostaAtivo === true){
         mostrarMensagem(
-            resultado.mensagem ||
             "Status alterado com sucesso.",
             "success"
         );
@@ -589,11 +579,10 @@ async function deletarCartao(id) {
     }
 
 
-    const resultado = await deletarCartao(id);
+    const resultado = await excluirCartao(id);
 
     if (resultado === true) {
         mostrarMensagem(
-            resultado.mensagem ||
             "Cartão excluído com sucesso!",
             "success"
         ) 
@@ -766,9 +755,7 @@ function limparMensagem() {
 
 export async function iniciarCartoes() {
 
-    await carregarUsuario();
-
-    await carregar();
+    await carregarCartoes();
 
     await carregarContadorNotificacoes();
 

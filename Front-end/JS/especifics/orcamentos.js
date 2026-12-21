@@ -175,64 +175,7 @@ alterarModo?.addEventListener("click", () => {
 
 });
 
-// ============================================================
-// USUÁRIO
-// ============================================================
 
-async function carregarUsuario() {
-
-
-try {
-
-    const resposta = await fetch(
-        `${API_URL}/me`,
-        {
-            method: "GET",
-            credentials: "include"
-        }
-    );
-
-    if (!resposta.ok) {
-
-        if (resposta.status === 401) {
-
-            window.location.href =
-                "https://luiscript-ed.github.io/YOFI/Front-end/autentification/autentification";
-
-        }
-
-        return;
-
-    }
-
-    const dados = await resposta.json();
-
-    usuarioNome.textContent =
-        dados.nome || "Usuário";
-
-    usuarioEmail.textContent =
-        dados.email || "";
-
-        if (usuarioImagem) {
-            if (dados.imagem) {
-                usuarioImagem.src = dados.imagem;
-                usuarioImagem.alt = dados.nome || "Foto do usuário";
-            } else {
-                usuarioImagem.src = "../Imagens-Audios/404/usuarioGenerico.png";
-                usuarioImagem.alt = "Usuário";
-            }
-        }
-
-} catch (erro) {
-
-    console.error(
-        "Erro ao carregar usuário:",
-        erro
-    );
-
-}
-
-}
 
 // ============================================================
 // NOTIFICAÇÕES
@@ -1087,9 +1030,6 @@ mesInput.value =
 
 anoInput.value =
     agora.getFullYear();
-
-
-await carregarUsuario();
 
 await carregarOrcamentos();
 

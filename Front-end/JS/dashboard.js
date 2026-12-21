@@ -6,8 +6,8 @@
 let usuario = null;
 let usuarioId = null;
 
-let mesSelecionado = new Date().getMonth();
-let anoSelecionado = new Date().getFullYear();
+export let mesSelecionado = new Date().getMonth();
+export let anoSelecionado = new Date().getFullYear();
 
 let graficoCategorias = null;
 let graficoEvolucao = null;
@@ -27,7 +27,7 @@ import { apiGet, apiDelete } from "./API.js";
 import { iniciarCalendario } from "./especifics/calend.js";
 import { iniciarCartoes } from "./especifics/cartoes.js";
 import { iniciarContas } from "./especifics/contas.js";   
-import { iniciarTransacoes } from "./especifics/forms.js";   
+import { iniciarTransacoes } from "./especifics/forms.js";  
 
 // ============================================================
 // ELEMENTOS
@@ -4677,7 +4677,7 @@ const nomesDias = [
 
 ];
 
-function atualizarMesNaTela() {
+export function atualizarMesNaTela() {
 
     if (mesAtual) {
         mesAtual.textContent =

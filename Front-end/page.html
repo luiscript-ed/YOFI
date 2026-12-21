@@ -585,7 +585,15 @@
 
     <script type="module" src="./JS/API.js"></script>
     <script type="module" src="./JS/dashboard.js"></script>
-
+    
+    <script> 
+        function trocarPosicaoCartao(element, event) {
+            // Evita alternar se clicar nos botões de ação internos
+            if (event.target.closest('.card-actions')) return;
+            
+            element.classList.toggle('flipped');
+        }
+    </script>
 </body>
 
 </html>

@@ -27,7 +27,12 @@ const contasAtivas = document.getElementById("contasAtivas");
 // ============================================================
 
 let contas = [];
-import { formatarMoeda, escaparHTML} from "../API.js";
+import { formatarMoeda, 
+    escaparHTML, 
+    buscarContas, 
+    cadastrarConta, 
+    alternarAtivoConta, 
+    deletarConta} from "../API.js";
 
 // ============================================================
 // FORMATAÇÃO
@@ -342,8 +347,7 @@ contaForm.addEventListener(
 
         if (!resultado) {
             console.error(
-                "Erro ao salvar conta:",
-                erro
+                "Erro ao salvar conta:"
             );
 
             mostrarMensagem(
@@ -479,7 +483,6 @@ async function alternarConta(id) {
         );
     } else {
         mostrarMensagem(
-            resultado.mensagem ||
             "Status da conta alterado.",
             "success"
         );
@@ -516,7 +519,6 @@ async function deletarConta(id) {
             erro
         );} else {
         mostrarMensagem(
-            resultado.mensagem ||
             "Conta excluída com sucesso!",
             "success"
         );
@@ -588,8 +590,6 @@ function limparMensagem() {
 // ============================================================
 
 export async function iniciarContas() {
-
-    await carregarUsuario();
 
     await carregarContas();
 
