@@ -68,7 +68,21 @@ body.modo-claro {
     --alert-bg: #fff8e8;
 }
 
+.app {
+min-height: 100vh;
+margin-left: var(--sidebar-width);
+transition:
+margin-left 0.3s ease;
+background: #101020;
+}
 
+.app.sidebar-closed {
+margin-left: 0;
+}
+
+.hidden {
+display: none !important;
+}
 /* =========================================================
    ELEMENTOS QUE USAM CORES FIXAS
    ========================================================= */
@@ -172,7 +186,7 @@ background: #2a2a31;
 border-radius: 20px;
 }
 
-.sidebar::-webkit-scrollbar-thumb\:hover {
+.sidebar::-webkit-scrollbar-thumb:hover {
 background: #3a3a44;
 }
 
@@ -237,7 +251,7 @@ margin-bottom: 8px;
     justify-content: center;
     align-items: center;
     width: 20%;
-    height: 20;
+    height: 20px;
     max-width: 70px;
 }
 
@@ -347,7 +361,7 @@ color 0.2s ease,
 transform 0.2s ease;
 }
 
-.sidebar-link\:hover {
+.sidebar-link:hover {
 background: #17171c;
 color: var(--text-primary);
 }
@@ -388,7 +402,7 @@ background: #f1e1ff;
 border-radius: 50%
 }
 
-.sidebar-link\:hover .nav-icon {
+.sidebar-link:hover .nav-icon {
 transform: translateX(2px);
 opacity: 1;
 }
@@ -658,7 +672,7 @@ background 0.2s ease,
 color 0.2s ease;
 }
 
-.month-btn\:hover {
+.month-btn:hover {
 background: #19191f;
 color: var(--text-primary);
 }

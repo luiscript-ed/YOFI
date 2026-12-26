@@ -15,6 +15,7 @@ let graficoEvolucao = null;
 let ultimaNotificacaoId = null;
 let audioPermitido = false;
 let pageAtual = "resumo";
+
 // ============================================================
 // LISTA DE IMPORTS
 // ============================================================
@@ -2229,7 +2230,7 @@ if (buttonObjetivos) {
 
 // ORÇAMENTO PAGE
 if (buttonOrcamentos) {
-    buttonOrcamento.addEventListener("click", async () => {
+    buttonOrcamentos.addEventListener("click", async () => {
         if (pageAtual !== "orcamento") {
             pageAtual = "orcamento";
             await carregarCSS("CSS/especific/orcamentos.css");
@@ -3067,6 +3068,446 @@ if (buttonConfiguracoes) {
     })
 };
 
+// Iniciar página pela primeira vez
+document.addEventListener("DOMContentLoaded", () => {
+                mainContent.innerHTML = ` <!-- ================================================= -->
+                    <!-- RESUMO DO MÊS -->
+                    <!-- ================================================= -->
+
+                    <section class="month-summary">
+
+
+                        <div class="summary-card">
+
+                            <span>
+                                Saldo Atual
+                            </span>
+
+                            <strong id="saldo">
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-card">
+
+                            <span>
+                                Receitas
+                            </span>
+
+                            <strong id="ganhos">
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-card">
+
+                            <span>
+                                Despesas
+                            </span>
+
+                            <strong id="gastos">
+                                R$ 0,00
+                            </strong>
+
+                        </div>
+
+
+                    </section>
+
+
+
+                    <!-- ================================================= -->
+                    <!-- CONTAS -->
+                    <!-- ================================================= -->
+
+                    <section
+                        id="contas"
+                        class="dashboard-section accounts-section"
+                        >
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <h2>
+                                    Contas
+                                </h2>
+
+                                <p>
+                                    Acompanhe seus principais recursos financeiros.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="accounts-grid">
+
+
+                            <!-- INVESTIMENTOS -->
+                            <div class="account-card">
+
+                                <div class="account-icon">
+
+                                    <img
+                                        src="../Imagens-Audios/homepage/investi.png"
+                                        alt="Investimentos"
+                                    >
+
+                                </div>
+
+                                <div class="account-info">
+
+                                    <span>
+                                        Investimentos
+                                    </span>
+
+                                    <strong id="investimentos">
+                                        R$ 0,00
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- CARTEIRA -->
+                            <div class="account-card">
+
+                                <div class="account-icon">
+
+                                    <img
+                                        src="../Imagens-Audios/homepage/carteira.png"
+                                        alt="Carteira"
+                                    >
+
+                                </div>
+
+                                <div class="account-info">
+
+                                    <span>
+                                        Minha carteira
+                                    </span>
+
+                                    <strong id="carteira">
+                                        R$ 0,00
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- CONTA CORRENTE -->
+                            <div class="account-card">
+
+                                <div class="account-icon">
+
+                                    <img
+                                        src="../Imagens-Audios/homepage/corrente.png"
+                                        alt="Conta Corrente"
+                                    >
+
+                                </div>
+
+                                <div class="account-info">
+
+                                    <span>
+                                        Minha conta corrente
+                                    </span>
+
+                                    <strong id="contaCorrente">
+                                        R$ 0,00
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </section>
+
+                    <!-- ================================================= -->
+                    <!-- CARTÕES -->
+                    <!-- ================================================= -->
+
+                    <section
+                        id="cartoes"
+                        class="dashboard-section accounts-section"
+                        >
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <h2>
+                                Cartões
+                                </h2>
+
+                                <p>
+                                    Acompanhe seus cartões de crédito.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="accounts-grid"
+                            id="lista-cartoes"
+                        >
+
+                        </div>
+
+                    </section>
+
+                    <!-- ================================================= -->
+                    <!-- ECONOMIA MENSAL -->
+                    <!-- ================================================= -->
+
+                    <section
+                        class="dashboard-section economia-section"
+                        >
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <h2>
+                                    Economia Mensal
+                                </h2>
+
+                                <p>
+                                    Veja quanto da sua renda está sendo preservada.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="economia-card">
+
+
+                            <!-- RECEITAS CONSIDERADAS -->
+                            <div class="economia-info">
+
+                                <span>
+                                    Receitas consideradas
+                                </span>
+
+                                <strong id="economiaReceitas">
+                                    R$ 0,00
+                                </strong>
+
+                            </div>
+
+
+                            <!-- DESPESAS CONSIDERADAS -->
+                            <div class="economia-info">
+
+                                <span>
+                                    Despesas consideradas
+                                </span>
+
+                                <strong id="economiaDespesas">
+                                    R$ 0,00
+                                </strong>
+
+                            </div>
+
+
+                            <!-- PROGRESSO -->
+                            <div class="economia-progress-area">
+
+                                <div class="economia-progress-header">
+
+                                    <span>
+                                        Taxa de economia
+                                    </span>
+
+                                    <strong id="taxaEconomia">
+                                        0%
+                                    </strong>
+
+                                </div>
+
+
+                                <div
+                                    class="economia-progress"
+                                    aria-label="Taxa de economia"
+                                >
+
+                                    <div
+                                        id="economiaProgressBar"
+                                        class="economia-progress-fill"
+                                    >
+                                    </div>
+
+                                </div>
+
+
+                                <div class="economia-saved">
+
+                                    <span>
+                                        Valor economizado
+                                    </span>
+
+                                    <strong id="valorEconomizado">
+                                        R$ 0,00
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+
+                    <!-- ================================================= -->
+                    <!-- GRÁFICO DE DESPESAS POR CATEGORIA -->
+                    <!-- ================================================= -->
+
+                    <section
+                        id="categorias"
+                        class="dashboard-section"
+                        >
+
+                        <div class="chart-card">
+
+                            <div class="section-header">
+
+                                <div>
+
+                                    <h2>
+                                        Gastos por Categoria
+                                    </h2>
+
+                                    <p>
+                                        Veja onde seu dinheiro está sendo gasto.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="chart-container">
+
+                                <canvas
+                                    id="graficoCategorias"
+                                ></canvas>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+
+                    <!-- ================================================= -->
+                    <!-- EVOLUÇÃO DAS DESPESAS -->
+                    <!-- ================================================= -->
+
+                    <section
+                        id="graficos"
+                        class="dashboard-section"
+                    >
+
+                        <div class="chart-card">
+
+                            <div class="section-header">
+
+                                <div>
+
+                                    <h2>
+                                        Evolução das Despesas
+                                    </h2>
+
+                                    <p>
+                                        Acompanhe seus gastos ao longo das semanas do mês.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="chart-container">
+
+                                <canvas
+                                    id="graficoEvolucaoDespesas"
+                                ></canvas>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+
+                    <!-- ================================================= -->
+                    <!-- ÚLTIMAS TRANSAÇÕES -->
+                    <!-- ================================================= -->
+
+                    <section class="dashboard-section">
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <h2>
+                                    Últimas Transações
+                                </h2>
+
+                                <p>
+                                    Suas movimentações mais recentes.
+                                </p>
+
+                            </div>
+
+
+                            <a
+                                href="https://luiscript-ed.github.io/YOFI/Front-end/forms/form"
+                                class="section-action"
+                            >
+                                Ver todas
+                            </a>
+
+                        </div>
+
+
+                        <div
+                            id="lista-transacoes"
+                            class="transactions-list"
+                        >
+
+                            <div class="sem-transacoes">
+
+                                Nenhuma transação encontrada.
+
+                            </div>
+
+                        </div>
+
+                    </section> `
+            
+            
+});
+
 // ============================================================
 // AUTENTICAÇÃO
 // ============================================================
@@ -3152,12 +3593,7 @@ async function carregarDash() {
     try {
         const dados = await carregarDashboard(mesSelecionado, anoSelecionado);
 
-        if (!resposta.ok) {
-            console.error(
-                "Erro no dashboard:",
-                resposta.status,
-                dados
-            );
+        if (dados == false) {
 
             dashboardAtual = null;
             return null;
@@ -3171,11 +3607,6 @@ async function carregarDash() {
         return dados;
 
     } catch (erro) {
-        console.error(
-            "Erro ao carregar dashboard:",
-            erro
-        );
-
         dashboardAtual = null;
         return null;
     }
@@ -4714,7 +5145,7 @@ async function atualizarMes(direcao) {
 
 
     const dados =
-        await carregarDashboard();
+        await carregarDashboard(mesSelecionado, anoSelecionado);
 
     if (!dados) {
         return;

@@ -6,6 +6,11 @@ const API_URL = "https://yofi-api.onrender.com";
 const AUTH_URL = "https://luiscript-ed.github.io/YOFI/Front-end/autentification/autentification";
 
 // ===========================================================
+// INICIALIZAÇÃO ?
+// ===========================================================
+
+
+// ===========================================================
 // AUXILIARES 
 // ============================================================
 
@@ -104,7 +109,7 @@ export async function carregarDashboard(mesSelecionado, anoSelecionado) {
                 dados
             );
 
-            return null;
+            return false;
         }
 
         return dados;
@@ -115,7 +120,7 @@ export async function carregarDashboard(mesSelecionado, anoSelecionado) {
             erro
         );
 
-        return null;
+        return false;
     }
 }
 
@@ -176,7 +181,7 @@ async function carregarTransacoes() {
     }
 }
 
-export const transacoesAPI = await carregarTransacoes();
+export let transacoesAPI = await carregarTransacoes();
 
 
 async function carregarTransacoesReservadas() {
@@ -241,7 +246,7 @@ async function carregarTransacoesReservadas() {
     }
 }
 
-export const transacoesReservadasAPI = await carregarTransacoesReservadas();
+export let transacoesReservadasAPI = await carregarTransacoesReservadas();
 
 
 async function carregarCustosRecorrentes() {
@@ -306,7 +311,7 @@ async function carregarCustosRecorrentes() {
     }
 }
 
-export const custosRecorrentesAPI = await carregarCustosRecorrentes();
+export let custosRecorrentesAPI = await carregarCustosRecorrentes();
 
 // ============================================================
 //  CARTÕES
@@ -345,8 +350,7 @@ async function carregarCartoes() {
 
         }
 
-        cartoes =
-            await resposta.json();
+        const cartoes = await resposta.json();
 
             return cartoes;
 
@@ -363,7 +367,7 @@ async function carregarCartoes() {
 
 }
 
-export const cartoesAPI = await carregarCartoes();
+export let cartoesAPI = await carregarCartoes();
 
 export async function cadastrarCartoes(id, dadosCartao) {
      try {
@@ -572,7 +576,7 @@ export async function buscarContas() {
 
         }
 
-        contas = await resposta.json();
+        const contas = await resposta.json();
 
             return contas;
 
@@ -582,7 +586,7 @@ export async function buscarContas() {
     }
 }
 
-export const contasAPI = await buscarContas
+export let contasAPI = await buscarContas()
 
 export async function cadastrarConta(id, dadosConta) {
         try {
@@ -754,19 +758,12 @@ export async function cadastrarTransacao(dados) {
                 }
             );
 
-
-        let resultado = {};
-
-        
-
-            resultado =
-                await resposta.json();
+        const resultado = {};
+        resultado = await resposta.json();
 
         } catch {
-
             resultado = {};
         }
-
 
         if (!resposta.ok) {
 
@@ -776,7 +773,7 @@ export async function cadastrarTransacao(dados) {
             );
         }
 
-
+        carregarTransacoes();
         return resultado;
 }
 
@@ -808,6 +805,7 @@ export async function cadastrarCustosRecorrentes(dados) {
     );
   }
 
+  carregarCustosRecorrentes()
   return resultado;
 }
 
@@ -839,6 +837,7 @@ export async function cadastrarTransacaoReservada(dados) {
     );
   }
 
+  carregarTransacoesReservadas();
   return resultado;
 }
 
@@ -869,6 +868,7 @@ export async function movimentarDinheiro(dados) {
       resultado.detail || "Erro ao movimentar dinheiro"
     );
   }
-
+  carregarCartoes();
+  buscarContas();
   return resultado;
 }

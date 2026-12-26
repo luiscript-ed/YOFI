@@ -120,7 +120,7 @@ cursor: pointer;
 transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.mya-action-btn\:hover {
+.mya-action-btn:hover {
 transform: translateY(-2px);
 box-shadow: 0 5px 15px rgba(147, 51, 234, 0.4);
 }
@@ -209,7 +209,7 @@ cursor: pointer;
 transition: background 0.2s ease;
 }
 
-.notification-btn\:hover {
+.notification-btn:hover {
 background: #18181d;
 }
 
@@ -427,7 +427,7 @@ border-color 0.2s ease,
 background 0.2s ease;
 }
 
-.summary-card\:hover {
+.summary-card:hover {
 transform: translateY(-3px);
 border-color: rgba(
 139,
@@ -525,7 +525,7 @@ transition:
 color 0.2s ease;
 }
 
-.section-action\:hover {
+.section-action:hover {
 color: #c4b5fd;
 }
 
@@ -563,7 +563,7 @@ border-color 0.2s ease,
 background 0.2s ease;
 }
 
-.account-card\:hover {
+.account-card:hover {
 transform: translateY(-2px);
 border-color: #373741;
 background: var(--bg-card-hover);
@@ -769,7 +769,7 @@ transition:
 border-color 0.2s ease;
 }
 
-.chart-card\:hover {
+.chart-card:hover {
 border-color: #35353d;
 }
 
@@ -833,7 +833,7 @@ background 0.2s ease;
 border-bottom: none;
 }
 
-.transacao\:hover {
+.transacao:hover {
 background: #19191e;
 }
 

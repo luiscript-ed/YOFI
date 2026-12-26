@@ -308,7 +308,7 @@ function loginComGoogle(response) {
     mensagem.innerText = resultado.mensagem;
     localStorage.setItem("nome", resultado.nome);
     window.location.href =
-      "https://luiscript-ed.github.io/YOFI/Front-end/Inicial/page";
+      "https://luiscript-ed.github.io/YOFI/Front-end/page.html";
   })
   .catch((error) => {
     console.error("Erro no login com Google:", error);

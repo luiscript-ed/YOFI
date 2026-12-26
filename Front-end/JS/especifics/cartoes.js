@@ -98,19 +98,19 @@ function renderizarCartoes() {
                         } else if (nomeCartao === "SANTANDERUNLIMITED" || nomeCartao === "UNLIMITED" || nomeCartao === "SANTANDERUNLIMITEDBLACK" || nomeCartao === "SANTANDERUNLIMITEDINFINITE") {
                             imagemCartao = "santanderUnlimited.png";
                         } else if (nomeCartao === "BBALTUS" || nomeCartao === "BANCODOBRASILALTUS" || nomeCartao === "ALTUS" || nomeCartao === "ALTUSVISAINFINITE") {
-                            imagemCartao = "bbAltus.png";
+                            imagemCartao = "bbAltus.jpg";
                         } else if (nomeCartao === "C6CARBON" || nomeCartao === "C6CARBONBLACK" || nomeCartao === "CARBON" || nomeCartao === "CARBONBLACK") {
-                            imagemCartao = "c6Carbon.png";
+                            imagemCartao = "c6Carbon.jpg";
                         } else if (nomeCartao === "BTGULTRABLUE" || nomeCartao === "ULTRABLUE" || nomeCartao === "BTGULTRABLUEWEBP" || nomeCartao === "BTGBLUE") {
                             imagemCartao = "btgUltrablue.webp";
                         } else if (nomeCartao === "BRBDUX" || nomeCartao === "DUX" || nomeCartao === "DUXVISAINFINITE" || nomeCartao === "BRBDUXVISA") {
-                            imagemCartao = "brbDux.png";
+                            imagemCartao = "brbDux.jpg";
                         } else if (nomeCartao === "SANTANDERUNIQUE" || nomeCartao === "UNIQUE" || nomeCartao === "SANTANDERUNIQUEBLACK" || nomeCartao === "SANTANDERUNIQUEINFINITE") {
-                            imagemCartao = "santanderUnique.png";
+                            imagemCartao = "santanderUnique.jpg";
                         } else if (nomeCartao === "ITAUSIGNATURE" || nomeCartao === "ITAUNICLASSSIGNATURE" || nomeCartao === "UNICLASSSIGNATURE" || nomeCartao === "ITAUSIGNATUR") {
                             imagemCartao = "itauSignature.png";
                         } else if (nomeCartao === "XPINFINITE" || nomeCartao === "XPVISAINFINITE" || nomeCartao === "XP" || nomeCartao === "CARTAOXP") {
-                            imagemCartao = "xpInfinite.png";
+                            imagemCartao = "xpInfinite.jpg";
                         } else if (nomeCartao === "BRADESCOVISAGOLD" || nomeCartao === "BRADESCOGOLD" || nomeCartao === "VISAGOLDBRADESCO") {
                             imagemCartao = "bradescoVisaGold.png";
                         } else if (nomeCartao === "NUBANKGOLD" || nomeCartao === "NUGOLD" || nomeCartao === "NUBANKMASTERCARDGOLD") {
@@ -120,7 +120,7 @@ function renderizarCartoes() {
                         } else if (nomeCartao === "INTERGOLD" || nomeCartao === "BANCOINTERGOLD" || nomeCartao === "INTERMASTERCARDGOLD") {
                             imagemCartao = "interGold.png";
                         } else if (nomeCartao === "INTERPLATINUM" || nomeCartao === "BANCOINTERPLATINUM" || nomeCartao === "INTERMASTERCARDPLATINUM") {
-                            imagemCartao = "interPlatinum.png";
+                            imagemCartao = "interPlatinum.jpg";
                         } else if (nomeCartao === "SANTANDERSX" || nomeCartao === "SANTANDERSXVISA" || nomeCartao === "SANTANDERSXMASTERCARD" || nomeCartao === "SX") {
                             imagemCartao = "santanderSX.png";
                         } else if (nomeCartao === "ITAUCLICK" || nomeCartao === "CLICK" || nomeCartao === "ITAUCLICKVISA" || nomeCartao === "ITAUCLICKMASTERCARD") {
@@ -130,13 +130,13 @@ function renderizarCartoes() {
                         } else if (nomeCartao === "PICPAYBLACK" || nomeCartao === "PICPAYCARDBLACK" || nomeCartao === "PICPAYBLACK") {
                             imagemCartao = "picpayBlack.webp";
                         } else if (nomeCartao === "PICPAYGOLD" || nomeCartao === "PICPAYCARDGOLD" || nomeCartao === "PICPAYGOLD") {
-                            imagemCartao = "picpayGold.png";
+                            imagemCartao = "picpayGold.webp";
                         } else if (nomeCartao === "MERCADOPAGO" || nomeCartao === "MERCADOLIVRE" || nomeCartao === "CARTAOMERCADOPAGO" || nomeCartao === "MERCADOPAGOVISA") {
                             imagemCartao = "mercadoPago.png";
                         } else if (nomeCartao === "ITAUAZULPLATINUM" || nomeCartao === "AZULPLATINUM" || nomeCartao === "AZULITAUPLATINUM") {
-                            imagemCartao = "itauAzulPlatinum.png";
+                            imagemCartao = "itauAzulPlatinum.avif";
                         } else if (nomeCartao === "ITAUAZULINFINITE" || nomeCartao === "AZULINFINITE" || nomeCartao === "AZULITAUVISAINFINITE") {
-                            imagemCartao = "itauAzulInfinite.png";
+                            imagemCartao = "itauAzulInfinite.avif";
                         } else if (nomeCartao === "NEXTVISAPLATINUM" || nomeCartao === "NEXTPLATINUM" || nomeCartao === "NEXTVISAPLATINUM" || nomeCartao === "NEXT") {
                             imagemCartao = "NextVisaPlatinum.webp";
                         } else if (nomeCartao === "C6YELLOWPINKLOLILOP" || nomeCartao === "C6YELLOWPINK" || nomeCartao === "C6YELLOWLOLIPOP" || nomeCartao === "YELLOWPINK") {
