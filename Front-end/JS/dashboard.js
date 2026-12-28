@@ -122,7 +122,7 @@ function atualizarTituloTopbar(titulo) {
 }
 
 function atualizarAsideMya(acao) {
-    if (acao="remove") {
+    if (acao==="remove") {
         iaSidebar.classList.remove("active")
         buttonSidebar.classList.remove("active")
     } else {
@@ -2830,7 +2830,7 @@ if (buttonMYA) {
 
                     </div>`
 
-            carregar();
+            await import("./especifics/MYA.js");
         }
     })
 };
@@ -3660,12 +3660,18 @@ async function carregarDash() {
         renderizarResumo(dados);
         renderizarEconomia(dados);
 
+        console.log("Dados recebidos de /dashboard:", dados);
         return dados;
 
-    } catch (erro) {
-        dashboardAtual = null;
-        return null;
-    }
+        } catch (erro) {
+            console.error(
+                "Erro ao carregar ou renderizar o dashboard:",
+                erro
+            );
+
+            dashboardAtual = null;
+            return null;
+        }
 }
 
 // ============================================================

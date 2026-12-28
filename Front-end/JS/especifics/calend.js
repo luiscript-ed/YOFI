@@ -61,9 +61,6 @@ function registrarEventosCalendario() {
     }, { signal });
 }
 
-let calMesAnterior = document.getElementById("calMesAnterior");
-let calProximoMes = document.getElementById("calProximoMes");
-
 // ============================================================
 // DATA
 // ============================================================

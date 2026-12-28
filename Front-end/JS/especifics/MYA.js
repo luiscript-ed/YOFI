@@ -1,47 +1,6 @@
 // ============================================================
-// CONFIGURAÇÃO
-// ============================================================
-
-const API_URL = "https://yofi-api.onrender.com";
-
-const AUTH_PAGE =
-    "https://luiscript-ed.github.io/YOFI/Front-end/autentification/autentification";
-
-const HOME_PAGE =
-    "https://luiscript-ed.github.io/YOFI/Front-end/Inicial/page";
-
-
-// ============================================================
 // ELEMENTOS
 // ============================================================
-
-const sidebar =
-    document.getElementById("sidebar");
-
-const app =
-    document.getElementById("app");
-
-const menuBtn =
-    document.getElementById("menuBtn");
-
-const usuarioNome =
-    document.getElementById("usuarioNome");
-
-const usuarioEmail =
-    document.getElementById("usuarioEmail");
-
-const notificationBtn =
-    document.getElementById("notificationBtn");
-
-const notificationPanel =
-    document.getElementById("notificationPanel");
-
-const notificationCount =
-    document.getElementById("notificationCount");
-
-const notificationList =
-    document.getElementById("notificationList");
-
 
 const chatContainer =
     document.getElementById("chatContainer");
@@ -72,10 +31,7 @@ const imagePreviewName =
 
 const removeImageBtn =
     document.getElementById("removeImageBtn");
-
-const usuarioImagem = 
-    document.getElementById("usuarioImagem");
-
+    
 let imagemSelecionada = null;
 
 // ============================================================

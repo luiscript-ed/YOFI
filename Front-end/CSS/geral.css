@@ -148,7 +148,7 @@ button {
 font: inherit;
 }
 
-.button-container active {
+.button-container.active {
   position: fixed;
   right: 20px;
   top: 50%;
@@ -279,25 +279,24 @@ padding: 12px 10px 20px;
 margin-bottom: 8px;
 }
 
-.usuario-imagem {
-    width: 110%;
-    height: 110%;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-/* Container que segura o efeito */
 .userWarper {
     position: relative;
-    padding: 3px; /* Define a espessura da borda animada */
-    border-radius: 50%; /* Garante cantos arredondados */
-    overflow: hidden; /* Esconde o excesso da div que vai girar */
+    padding: 3px;
+    border-radius: 50%;
+    overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 20%;
-    height: 20px;
-    max-width: 70px;
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
+}
+
+.usuario-imagem {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 /* Pseudo-elemento com a animação roxa */

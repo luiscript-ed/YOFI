@@ -61,25 +61,34 @@ function definirLoading(form, carregando) {
 let entrouQuantConta = 0
 let entrouQuantCartao = 0
 
-async function carregarContas() { 
+async function carregarContas() {
+    let resultado;
+
     if (entrouQuantConta === 0) {
-        entrouQuantConta += 1
-        return contasAPI; 
+        entrouQuantConta++;
+        resultado = contasAPI;
     } else {
-        const resultado = await buscarContas();
-        return resultado
+        resultado = await buscarContas();
     }
+
+    contas = Array.isArray(resultado) ? resultado : [];
+
+    return contas;
 }
 
-
 async function carregarCartoes() {
+    let resultado;
+
     if (entrouQuantCartao === 0) {
-        entrouQuantCartao += 1
-        return cartoesAPI; 
+        entrouQuantCartao++;
+        resultado = cartoesAPI;
     } else {
-        const resultado = await buscarCartoes();
-        return resultado
+        resultado = await buscarCartoes();
     }
+
+    cartoes = Array.isArray(resultado) ? resultado : [];
+
+    return cartoes;
 }
 
 
