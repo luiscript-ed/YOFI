@@ -2579,9 +2579,12 @@ if (buttonOrcamentos) {
 
                             </div>
 
-                        </section>`
+                </section>`
 
-            carregar();
+            const { iniciarOrcamentos } =
+                await import("./especifics/orcamentos.js");
+
+            await iniciarOrcamentos();
         }
     })
 };
@@ -2998,7 +3001,7 @@ if (buttonExportar) {
         if (pageAtual !== "exportar") {
             pageAtual = "exportar";
             await carregarCSS("CSS/especific/exportar.css");
-            atualizarTituloTopbar("exporra");
+            atualizarTituloTopbar("INTEGRAÇÕES");
             atualizarAsideMya("remove")
 
             mainContent.innerHTML = `   
@@ -3106,7 +3109,9 @@ if (buttonExportar) {
                                 </div>
                             </section>`
 
-            carregar();
+            const { iniciarIntegracoes } = 
+                await import("./especifics/export.js");
+            await iniciarIntegracoes();
         }
     })
 };
