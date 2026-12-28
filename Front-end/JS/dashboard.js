@@ -5,6 +5,7 @@
 
 let usuario = null;
 let usuarioId = null;
+let dashboardAtual = null;
 
 export let mesSelecionado = new Date().getMonth();
 export let anoSelecionado = new Date().getFullYear();
@@ -38,10 +39,12 @@ const usuarioImagem = document.getElementById("usuarioImagem");
 const mesAtual = document.getElementById("mesAtual");
 const anoAtual = document.getElementById("anoAtual");
 
+const iaSidebar = document.querySelector(".ia-sidebar")
+const buttonSidebar = document.querySelector(".button-container")
 const mainContent = document.querySelector(".main-content");
 
 const resultadoMYA = document.getElementById("myaResultado");
-const MYAGIF = document.querySelector("MYAload");
+const MYAGIF = document.querySelector(".MYAload");
 
 if (MYAGIF) {
     MYAGIF.classList.add("active");
@@ -110,6 +113,23 @@ document
         });
 });
 
+function atualizarTituloTopbar(titulo) {
+    const elemento = document.getElementById("topbarTitle");
+
+    if (elemento) {
+        elemento.textContent = titulo;
+    }
+}
+
+function atualizarAsideMya(acao) {
+    if (acao="remove") {
+        iaSidebar.classList.remove("active")
+        buttonSidebar.classList.remove("active")
+    } else {
+        iaSidebar.classList.add("active")
+        buttonSidebar.classList.add("active")
+    }
+}
 
 // ============================================================
 // PAGINAÇÃO
@@ -122,7 +142,8 @@ if (buttonResumo) {
             pageAtual = "resumo";
 
             await carregarCSS("CSS/especific/dashboard.css");
-
+            atualizarTituloTopbar("RESUMO");
+            atualizarAsideMya("ativa")
             mainContent.innerHTML = ` <!-- ================================================= -->
                     <!-- RESUMO DO MÊS -->
                     <!-- ================================================= -->
@@ -570,6 +591,9 @@ if (buttonContas) {
             pageAtual = "contas";
             await carregarCSS("CSS/especific/contas.css");
 
+            atualizarAsideMya("remove")
+            atualizarTituloTopbar("MINHAS CONTAS");
+
             mainContent.innerHTML = ` 
                     <section class="page-header">
 
@@ -818,6 +842,7 @@ if (buttonContas) {
                         </div>
 
                     </section>`
+            
             const { iniciarContas } = await import("./especifics/contas.js");
             await iniciarContas();
         }
@@ -829,7 +854,10 @@ if (buttonCartoes) {
     buttonCartoes.addEventListener("click", async () => {
         if (pageAtual !== "cartoes") {
             pageAtual = "cartoes";
+
             await carregarCSS("CSS/especific/cartoes.css");
+            atualizarTituloTopbar("MEUS CARTÕES");
+            atualizarAsideMya("remove")
 
             mainContent.innerHTML = `<section class="page-header">
 
@@ -1108,6 +1136,7 @@ if (buttonCartoes) {
                     </section>`
 
             const { iniciarCartoes } = await import("./especifics/cartoes.js");
+            
             await iniciarCartoes();
         }
     })
@@ -1118,7 +1147,10 @@ if (buttonTransacoes) {
     buttonTransacoes.addEventListener("click", async () => {
         if (pageAtual !== "transacoes") {
             pageAtual = "transacoes";
+
             await carregarCSS("CSS/especific/transacoes.css");
+            atualizarTituloTopbar("TRANSAÇÕES");
+            atualizarAsideMya("remove")
 
             mainContent.innerHTML = ` <main class="movimentacao-container">
 
@@ -1886,6 +1918,7 @@ if (buttonTransacoes) {
                     </footer>`
 
             const { iniciarTransacoes } = await import("./especifics/forms.js");
+            
             await iniciarTransacoes();
         }
     })
@@ -1896,8 +1929,11 @@ if (buttonPrevisao) {
     buttonPrevisao.addEventListener("click", async () => {
         if (pageAtual !== "previsao") {
             pageAtual = "previsao";
-            await carregarCSS("CSS/especific/previsao.css");
 
+            await carregarCSS("CSS/especific/previsao.css");
+            atualizarAsideMya("remove")
+
+            atualizarTituloTopbar("PREVISÕES");
             mainContent.innerHTML = `    <!-- ===================================================== -->
                 <!-- AQUI É ONDE FICARÁ AS PREVISÕES FINANCEIRAS -->
                 <!-- ===================================================== -->`
@@ -1913,6 +1949,8 @@ if (buttonObjetivos) {
         if (pageAtual !== "objetivos") {
             pageAtual = "objetivos";
             await carregarCSS("CSS/especific/objetivos.css");
+            atualizarTituloTopbar("MEUS OBJETIVOS");
+            atualizarAsideMya("remove")
 
             mainContent.innerHTML = `<section class="page-header">
 
@@ -2230,7 +2268,9 @@ if (buttonOrcamentos) {
         if (pageAtual !== "orcamento") {
             pageAtual = "orcamento";
             await carregarCSS("CSS/especific/orcamentos.css");
+            atualizarTituloTopbar("MEUS ORÇAMENTOS");
 
+            atualizarAsideMya("remove")
             mainContent.innerHTML = `<!-- CABEÇALHO -->
 
                         <section class="page-header">
@@ -2549,6 +2589,8 @@ if (buttonCofrinho) {
             pageAtual = "cofrinho";
             await carregarCSS("CSS/especific/porquinho.css");
 
+            atualizarAsideMya("remove")
+            atualizarTituloTopbar("MEU COFRINHO");
             mainContent.innerHTML = ``
 
             carregar();
@@ -2562,8 +2604,11 @@ if (buttonMYA) {
         if (pageAtual !== "MYA") {
             pageAtual = "MYA";
             await carregarCSS("CSS/especific/mya.css");
+            atualizarTituloTopbar("MYA");
 
-            mainContent.innerHTML = `      <div class="containerMya" id="myaPage">
+            atualizarAsideMya("remove")
+            mainContent.innerHTML = `
+                  <div class="containerMya" id="myaPage">
 
                     <h1 class="title">MYA</h1>
 
@@ -2796,9 +2841,10 @@ if (buttonGraficos) {
         if (pageAtual !== "graficos") {
             pageAtual = "graficos";
             await carregarCSS("CSS/especific/grafico.css");
+            atualizarTituloTopbar("GRÁFICOS");
 
+            atualizarAsideMya("remove")
             mainContent.innerHTML = ``
-
             carregar();
         }
     })
@@ -2811,8 +2857,10 @@ if (buttonCategorias) {
             pageAtual = "categorias";
             await carregarCSS("CSS/especific/categorias.css");
 
+            atualizarTituloTopbar("CATEGORIAS");
             mainContent.innerHTML = ``
 
+            atualizarAsideMya("remove")
             carregar();
         }
     })
@@ -2824,8 +2872,11 @@ if (buttonCalendario) {
         if (pageAtual !== "calendario") {
             pageAtual = "calendario";
             await carregarCSS("CSS/especific/agenda.css");
+            atualizarTituloTopbar("CALENDÁRIO");
+            atualizarAsideMya("remove")
 
-            mainContent.innerHTML = ` <!-- ===================================================== -->
+            mainContent.innerHTML = ` 
+                    <!-- ===================================================== -->
                     <!-- AQUI É ONDE FICA O CALENDÁRIO -->
                     <!-- ===================================================== -->
 
@@ -2928,6 +2979,8 @@ if (buttonConquistas) {
             pageAtual = "conquistas";
             await carregarCSS("CSS/especific/conquistas.css");
 
+            atualizarAsideMya("remove")
+            atualizarTituloTopbar("CONQUISTAS");
             mainContent.innerHTML = ``
 
             carregar();
@@ -2941,8 +2994,11 @@ if (buttonExportar) {
         if (pageAtual !== "exportar") {
             pageAtual = "exportar";
             await carregarCSS("CSS/especific/exportar.css");
+            atualizarTituloTopbar("exporra");
+            atualizarAsideMya("remove")
 
-            mainContent.innerHTML = `   <!-- Título principal do trecho -->
+            mainContent.innerHTML = `   
+                        <!-- Título principal do trecho -->
                             <header class="page-header">
                                 <h1>Importação e exportação</h1>
                                 <p>Gerencie seus dados financeiros</p>
@@ -3057,7 +3113,9 @@ if (buttonConfiguracoes) {
         if (pageAtual !== "configuracoes") {
             pageAtual = "configuracoes";
             await carregarCSS("CSS/especific/configuracoes.css");
+            atualizarTituloTopbar("CONFIGURAÇÕES");
 
+            atualizarAsideMya("remove")
             mainContent.innerHTML = ``
 
             carregar();
@@ -3067,7 +3125,8 @@ if (buttonConfiguracoes) {
 
 // Iniciar página pela primeira vez
 document.addEventListener("DOMContentLoaded", () => {
-                mainContent.innerHTML = ` <!-- ================================================= -->
+                mainContent.innerHTML = ` 
+                <!-- ================================================= -->
                     <!-- RESUMO DO MÊS -->
                     <!-- ================================================= -->
 
@@ -4645,7 +4704,7 @@ function renderizarDashboard(dados) {
 
 const somMYA =
     new Audio(
-        "../Imagens-Audios/somMya.mp3"
+        "./Imagens-Audios/somMya.mp3"
     );
 
 somMYA.preload = "auto";

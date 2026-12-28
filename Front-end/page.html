@@ -8,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>YOFI | Início</title>
+    <link rel="icon" href="./Imagens-Audios/homepage/yofi-logo.png">
 
     <link rel="stylesheet" href="./CSS/geral.css">
     <!-- Chart.js -->
@@ -453,8 +454,7 @@ src="./Imagens-Audios/loadings/myaLoad.gif">
 
 
         <!-- LOGO / NOME -->
-        <div class="topbar-logo">
-            RESUMO FINANCEIRO
+        <div class="topbar-logo" id="topbarTitle">
         </div>
 
 
@@ -499,6 +499,7 @@ src="./Imagens-Audios/loadings/myaLoad.gif">
         <div class="notification-container">
 
             <button
+                id="notificationBtn"
                 class="notification-btn"
                 aria-label="Notificações"
             >
@@ -538,7 +539,7 @@ src="./Imagens-Audios/loadings/myaLoad.gif">
     </main>
 </div>
 
-<div class="button-container">
+<div class="button-container active">
     <button id="abrirIA" class="ia-button"> IA </button>
     <button class="tra-button"> + </button>
 </div>

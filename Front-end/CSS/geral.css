@@ -3,43 +3,43 @@ RESET / BASE
 ========================================================= */
 
 *{
-margin: 0;
-padding: 0;
-box-sizing: border-box;
-font-family: Arial, Helvetica, sans-serif;
-}
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    }
 
-:root {
---bg-main: #08080b;
---bg-sidebar: #0b0b0e;
---bg-card:
-linear-gradient(
-145deg,
-#2d223f,
-#140c25
-);;
---bg-card-hover:
-linear-gradient(
-145deg,
-#2d223f,
-#140c25
-);;
---border: #29292f;
---text-primary: #f5f5f7;
---text-secondary: #a1a1aa;
---text-muted: #71717a;
---purple: #8b5cf6;
---purple-light: #a78bfa;
---purple-dark: #6d28d9;
---green: #34d399;
---red: #f87171;
---danger: #ef4444;
---success: #4ade80;
---yellow: #fbbf24;
---blue: #60a5fa;
---sidebar-width: 265px;
---topbar-height: 72px;
---radius: 17px;
+    :root {
+    --bg-main: #08080b;
+    --bg-sidebar: #0b0b0e;
+    --bg-card:
+    linear-gradient(
+    145deg,
+    #2d223f,
+    #140c25
+    );;
+    --bg-card-hover:
+    linear-gradient(
+    145deg,
+    #2d223f,
+    #140c25
+    );;
+    --border: #29292f;
+    --text-primary: #f5f5f7;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --purple: #8b5cf6;
+    --purple-light: #a78bfa;
+    --purple-dark: #6d28d9;
+    --green: #34d399;
+    --red: #f87171;
+    --danger: #ef4444;
+    --success: #4ade80;
+    --yellow: #fbbf24;
+    --blue: #60a5fa;
+    --sidebar-width: 265px;
+    --topbar-height: 72px;
+    --radius: 17px;
 }
 
 /* =========================================================
@@ -147,6 +147,51 @@ color: inherit;
 button {
 font: inherit;
 }
+
+.button-container active {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column; 
+  gap: 12px;            
+  z-index: 1200;
+}
+
+.button-container {
+  position: fixed;
+  right: -200px;
+  top: 0%;
+  display: flex;
+  flex-direction: column; 
+  gap: 12px;            
+  z-index: -1200;
+}
+
+/* =========================================================
+IA SIDEBAR (Painel da IA)
+========================================================= */
+.ia-sidebar {
+position: fixed;
+top: 0;
+right: -400px;
+width: 400px;
+height: 100vh;
+background: #140c25;
+border-left: 1px solid #24163d;
+transition: right 0.3s ease;
+z-index: 1500;
+}
+
+.ia-sidebar.active {
+right: 0;
+}
+
+.ia-sidebar .ia-content {
+padding: 20px;
+}
+
 
 /* =========================================================
 SIDEBAR
@@ -305,7 +350,7 @@ margin-bottom: 8px;
     100% {
         transform: rotate(360deg);
     }
-            }
+}
 
 .user-info {
 min-width: 0;
@@ -335,6 +380,53 @@ text-overflow: ellipsis;
 NAVEGAÇÃO
 ========================================================= */
 
+.topbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    height: var(--topbar-height);
+    padding: 0 28px;
+
+    background: rgba(15, 15, 24, 0.94);
+    border-bottom: 1px solid var(--border);
+
+    z-index: 1000;
+    backdrop-filter: blur(14px);
+}
+
+.topbar-logo {
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: transparent;
+    color: var(--text-primary);
+
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.menu-btn:hover {
+    background: #18181d;
+}
+
 .sidebar-nav {
 display: flex;
 flex-direction: column;
@@ -344,21 +436,33 @@ gap: 4px;
 /* Links */
 
 .sidebar-link {
-position: relative;
-display: flex;
-align-items: center;
-gap: 14px;
-min-height: 46px;
-padding: 10px 13px;
-border-radius: 12px;
-color: var(--text-secondary);
-text-decoration: none;
-font-size: 15px;
-font-weight: 500;
-transition:
-background 0.2s ease,
-color 0.2s ease,
-transform 0.2s ease;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 13px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: transparent;
+    color: var(--text-secondary);
+
+    text-align: left;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
 }
 
 .sidebar-link:hover {
@@ -618,6 +722,20 @@ text-align: center;
 
 padding: 15px 0;
 
+}
+
+.MYAload {
+    display: none;
+}
+
+.MYAload.active {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    margin: 0;
+    display: block;
 }
 
 /* =========================================================
