@@ -22,7 +22,7 @@ let pageAtual = "";
 // ============================================================
 
 import { carregarDashboard, inicializarDadosAPI } from "./API.js";
-import { apiGet, apiDelete } from "./API.js";  
+import { apiGet, apiDelete, formatarMoeda, escaparHTML } from "./API.js";  
 
 // ============================================================
 // ELEMENTOS
@@ -1952,7 +1952,8 @@ if (buttonObjetivos) {
             atualizarTituloTopbar("MEUS OBJETIVOS");
             atualizarAsideMya("remove")
 
-            mainContent.innerHTML = `<section class="page-header">
+            mainContent.innerHTML = 
+                        `<section class="page-header">
 
                             <div>
 
@@ -2257,7 +2258,10 @@ if (buttonObjetivos) {
 
                         </section>`
 
-            carregar();
+            const { iniciarObjetivos } =
+                await import("./especifics/objetivos.js");
+
+            await iniciarObjetivos();
         }
     })
 };
