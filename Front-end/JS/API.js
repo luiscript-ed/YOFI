@@ -94,7 +94,12 @@ export async function apiDelete(endpoint) {
     };
 }
 
-async function apiEnviar(endpoint, metodo, dadosEnviados) {
+async function apiEnviar(
+    endpoint,
+    metodo,
+    dadosEnviados,
+    redirecionarSessaoExpirada = false
+) {
     const resposta = await fetch(
         `${API_URL}${endpoint}`,
         {
@@ -109,6 +114,14 @@ async function apiEnviar(endpoint, metodo, dadosEnviados) {
     );
 
     const dados = await obterJSON(resposta);
+
+    if (resposta.status === 401 && redirecionarSessaoExpirada) {
+        window.location.href = AUTH_URL;
+
+        const erro = new Error("Sua sessão expirou. Faça login novamente.");
+        erro.status = 401;
+        throw erro;
+    }
 
     if (!resposta.ok) {
         throw new Error(
@@ -255,6 +268,150 @@ export async function excluirOrcamento(id) {
     }
 
     return dados;
+}
+
+
+// ============================================================
+// INTEGRAÇÕES: IMPORTAÇÃO E EXPORTAÇÃO
+// ============================================================
+
+function validarRespostaIntegracoes(resposta, dados, mensagem) {
+    if (resposta.status === 401) {
+        window.location.href = AUTH_URL;
+        throw new Error("Sua sessão expirou. Faça login novamente.");
+    }
+
+    if (!resposta.ok) {
+        throw new Error(
+            dados?.detail ||
+            dados?.mensagem ||
+            mensagem
+        );
+    }
+
+    return dados;
+}
+
+function extrairListaIntegracoes(dados, chave) {
+    if (Array.isArray(dados)) {
+        return dados;
+    }
+
+    if (Array.isArray(dados?.[chave])) {
+        return dados[chave];
+    }
+
+    if (Array.isArray(dados?.data)) {
+        return dados.data;
+    }
+
+    throw new Error(
+        `A API retornou uma lista inválida para ${chave}.`
+    );
+}
+
+export async function buscarDadosIntegracoes() {
+    const endpoints = [
+        ["transacoes", "/transacoes"],
+        ["contas", "/contas"],
+        ["cartoes", "/cartoes"],
+        ["objetivos", "/objetivos"],
+        ["orcamentos", "/orcamentos"]
+    ];
+
+    const resultados = await Promise.all(
+        endpoints.map(async ([chave, endpoint]) => {
+            const { resposta, dados } = await apiGet(endpoint);
+
+            validarRespostaIntegracoes(
+                resposta,
+                dados,
+                `Não foi possível carregar ${chave} para a exportação.`
+            );
+
+            return [
+                chave,
+                extrairListaIntegracoes(dados, chave)
+            ];
+        })
+    );
+
+    return Object.fromEntries(resultados);
+}
+
+export async function buscarDestinosImportacao() {
+    const [respostaContas, respostaCartoes] = await Promise.all([
+        apiGet("/contas"),
+        apiGet("/cartoes")
+    ]);
+
+    const contas = validarRespostaIntegracoes(
+        respostaContas.resposta,
+        respostaContas.dados,
+        "Não foi possível carregar as contas para a importação."
+    );
+
+    const cartoes = validarRespostaIntegracoes(
+        respostaCartoes.resposta,
+        respostaCartoes.dados,
+        "Não foi possível carregar os cartões para a importação."
+    );
+
+    return {
+        contas: extrairListaIntegracoes(contas, "contas"),
+        cartoes: extrairListaIntegracoes(cartoes, "cartoes")
+    };
+}
+
+export async function importarTransacaoIntegracao(dadosTransacao) {
+    return apiEnviar(
+        "/transacoes",
+        "POST",
+        dadosTransacao,
+        true
+    );
+}
+
+export async function registrarHistoricoImportacao(dadosImportacao) {
+    return apiEnviar(
+        "/historico/importacoes",
+        "POST",
+        dadosImportacao,
+        true
+    );
+}
+
+export async function registrarHistoricoExportacao(dadosExportacao) {
+    return apiEnviar(
+        "/historico/exportacoes",
+        "POST",
+        dadosExportacao,
+        true
+    );
+}
+
+export async function buscarHistoricoIntegracoes() {
+    const [respostaImportacoes, respostaExportacoes] = await Promise.all([
+        apiGet("/historico/importacoes"),
+        apiGet("/historico/exportacoes")
+    ]);
+
+    const importacoes = validarRespostaIntegracoes(
+        respostaImportacoes.resposta,
+        respostaImportacoes.dados,
+        "Não foi possível carregar o histórico de importações."
+    );
+
+    const exportacoes = validarRespostaIntegracoes(
+        respostaExportacoes.resposta,
+        respostaExportacoes.dados,
+        "Não foi possível carregar o histórico de exportações."
+    );
+
+    return {
+        importacoes: extrairListaIntegracoes(importacoes, "importacoes"),
+        exportacoes: extrairListaIntegracoes(exportacoes, "exportacoes")
+    };
 }
 
 // ============================================================

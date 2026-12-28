@@ -1,16 +1,17 @@
+import {
+    buscarDadosIntegracoes,
+    buscarDestinosImportacao,
+    importarTransacaoIntegracao,
+    registrarHistoricoImportacao as registrarHistoricoImportacaoAPI,
+    registrarHistoricoExportacao as registrarHistoricoExportacaoAPI,
+    buscarHistoricoIntegracoes,
+    escaparHTML
+} from "../API.js";
+
 // ============================================================
-// CONFIGURAÇÃO
+// ESTADO DOS DADOS FINANCEIROS
 // ============================================================
 
-const API_URL = "https://yofi-api.onrender.com";
-const AUTH_PAGE =
-    "https://luiscript-ed.github.io/YOFI/Front-end/autentification/autentification";
-
-const HOME_PAGE =
-    "https://luiscript-ed.github.io/YOFI/Front-end/Inicial/page";
-
-let usuario = null;
-let usuarioId = null;
 let dadosFinanceiros = {
     transacoes: [],
     contas: [],
@@ -20,452 +21,31 @@ let dadosFinanceiros = {
 };
 
 // ============================================================
-// ELEMENTOS FORMATADOS PARA GANHAR MAIS LINHA
+// ELEMENTOS DA PÁGINA
 // ============================================================
 
-const fileInput = document.getElementById("fileInput");
-
-const importBtn = document.getElementById("importBtn");
-
-const exportBtn = document.getElementById("exportBtn");
-
-const exportFormat = document.getElementById("exportFormat");
-
-// ============================================================
-// UTILIDADES
-// ============================================================
-
-function escaparHTML(valor) {
-    if (valor === null || valor === undefined) {
-        return "";
-    }
-
-    return String(valor)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
-}
-
-async function obterJSON(resposta) {
-    const texto = await resposta.text();
-
-    if (!texto) {
-        return null;
-    }
-
-    try {
-        return JSON.parse(texto);
-    } catch {
-        return texto;
-    }
-}
-
-async function apiRequest(endpoint, opcoes = {}) {
-    const resposta = await fetch(
-        `${API_URL}${endpoint}`,
-        {
-            credentials: "include",
-            ...opcoes,
-            headers: {
-                "Accept": "application/json",
-                ...(opcoes.body instanceof FormData
-                    ? {}
-                    : {
-                        "Content-Type": "application/json"
-                    }),
-                ...(opcoes.headers || {})
-            }
-        }
-    );
-
-    const dados = await obterJSON(resposta);
-
-    return {
-        resposta,
-        dados
-    };
-}
+let fileInput;
+let importBtn;
+let exportBtn;
+let exportFormat;
 
 // ============================================================
 // DADOS FINANCEIROS
 // ============================================================
 
 async function carregarDadosFinanceiros() {
-    try {
-        const endpoints = [
-            ["transacoes", "/transacoes"],
-            ["contas", "/contas"],
-            ["cartoes", "/cartoes"],
-            ["objetivos", "/objetivos"],
-            ["orcamentos", "/orcamentos"]
-        ];
-
-        const resultados = await Promise.all(
-            endpoints.map(async ([chave, endpoint]) => {
-                const { resposta, dados } =
-                    await apiRequest(endpoint);
-
-                if (!resposta.ok) {
-                    console.error(
-                        `Erro em ${endpoint}:`,
-                        resposta.status,
-                        dados
-                    );
-
-                    return [
-                        chave,
-                        Array.isArray(dados) ? dados : []
-                    ];
-                }
-
-                return [
-                    chave,
-                    Array.isArray(dados)
-                        ? dados
-                        : (
-                            dados?.[chave] ||
-                            dados?.data ||
-                            []
-                        )
-                ];
-            })
-        );
-
-        resultados.forEach(([chave, dados]) => {
-            dadosFinanceiros[chave] = dados;
-        });
-
-        console.log(
-            "Dados financeiros carregados:",
-            dadosFinanceiros
-        );
-
-        return dadosFinanceiros;
-
-    } catch (erro) {
-        console.error(
-            "Erro ao carregar dados financeiros:",
-            erro
-        );
-
-        return dadosFinanceiros;
-    }
+    dadosFinanceiros = await buscarDadosIntegracoes();
+    return dadosFinanceiros;
 }
 
-// ============================================================
-// NOTIFICAÇÔES
-// ============================================================
+async function carregarDestinosImportacao() {
+    const destinos = await buscarDestinosImportacao();
 
+    dadosFinanceiros.contas = destinos.contas;
+    dadosFinanceiros.cartoes = destinos.cartoes;
 
-async function carregarContadorNotificacoes() {
-
-    if (!notificationCount) {
-        return;
-    }
-
-    try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/notificacoes/contador`,
-                {
-                    method: "GET",
-                    credentials: "include"
-                }
-            );
-
-
-        if (
-            resposta.status === 401
-        ) {
-
-            return;
-
-        }
-
-
-        if (!resposta.ok) {
-            return;
-        }
-
-
-        const dados =
-            await resposta.json();
-
-
-        notificationCount.textContent =
-            Number(
-                dados.quantidade || 0
-            );
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao carregar contador:",
-            erro
-        );
-
-    }
-
+    return destinos;
 }
-
-
-async function carregarNotificacoes() {
-
-    if (!notificationList) {
-        return;
-    }
-
-
-    notificationList.innerHTML = `
-        <div class="notification-empty">
-            Carregando...
-        </div>
-    `;
-
-
-    try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/notificacoes`,
-                {
-                    method: "GET",
-                    credentials: "include"
-                }
-            );
-
-
-        if (
-            resposta.status === 401
-        ) {
-
-            window.location.href =
-                AUTH_PAGE;
-
-            return;
-
-        }
-
-
-        if (!resposta.ok) {
-
-            throw new Error(
-                "Não foi possível carregar as notificações."
-            );
-
-        }
-
-
-        const notificacoes =
-            await resposta.json();
-
-
-        if (
-            !Array.isArray(notificacoes) ||
-            notificacoes.length === 0
-        ) {
-
-            notificationList.innerHTML = `
-                <div class="notification-empty">
-                    Nenhuma notificação.
-                </div>
-            `;
-
-            notificationCount.textContent =
-                "0";
-
-            return;
-
-        }
-
-
-        notificationList.innerHTML =
-            notificacoes.map(
-                notificacao => `
-
-                    <div class="notification-item">
-
-                        <strong>
-                            ${escaparHTML(
-                                notificacao.titulo
-                            )}
-                        </strong>
-
-                        <p>
-                            ${escaparHTML(
-                                notificacao.mensagem
-                            )}
-                        </p>
-
-                        <button
-                            type="button"
-                            data-notificacao-id="${notificacao.id}"
-                            class="notification-read-btn"
-                        >
-                            Marcar como lida
-                        </button>
-
-                    </div>
-
-                `
-            ).join("");
-
-
-        notificationCount.textContent =
-            notificacoes.length;
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao carregar notificações:",
-            erro
-        );
-
-        notificationList.innerHTML = `
-            <div class="notification-empty">
-                Erro ao carregar notificações.
-            </div>
-        `;
-
-    }
-
-}
-
-
-async function deletarNotificacao(id) {
-
-    try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/notificacoes/${id}`,
-                {
-                    method: "DELETE",
-                    credentials: "include"
-                }
-            );
-
-
-        if (
-            resposta.status === 401
-        ) {
-
-            window.location.href =
-                AUTH_PAGE;
-
-            return;
-
-        }
-
-
-        if (!resposta.ok) {
-
-            throw new Error(
-                "Não foi possível remover a notificação."
-            );
-
-        }
-
-
-        await carregarNotificacoes();
-
-        await carregarContadorNotificacoes();
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao excluir notificação:",
-            erro
-        );
-
-    }
-
-}
-
-
-if (notificationBtn) {
-
-    notificationBtn.addEventListener(
-        "click",
-        async evento => {
-
-            evento.stopPropagation();
-
-            notificationPanel.classList.toggle(
-                "hidden"
-            );
-
-
-            if (
-                !notificationPanel.classList.contains(
-                    "hidden"
-                )
-            ) {
-
-                await carregarNotificacoes();
-
-            }
-
-        }
-    );
-
-}
-
-
-if (notificationList) {
-
-    notificationList.addEventListener(
-        "click",
-        async evento => {
-
-            const botao =
-                evento.target.closest(
-                    ".notification-read-btn"
-                );
-
-            if (!botao) {
-                return;
-            }
-
-
-            const id =
-                botao.dataset.notificacaoId;
-
-
-            await deletarNotificacao(id);
-
-        }
-    );
-
-}
-
-
-document.addEventListener(
-    "click",
-    evento => {
-
-        if (
-            notificationPanel &&
-            notificationBtn &&
-            !notificationPanel.contains(
-                evento.target
-            ) &&
-            !notificationBtn.contains(
-                evento.target
-            )
-        ) {
-
-            notificationPanel.classList.add(
-                "hidden"
-            );
-
-        }
-
-    }
-);
 
 // ============================================================
 // PARTE DA IMPORTAÇÃO
@@ -1159,7 +739,9 @@ function criarSeletorDestino() {
 
     select.appendChild(vazio);
 
-    dadosFinanceiros.contas.forEach(
+    dadosFinanceiros.contas
+        .filter(conta => conta.ativo !== false)
+        .forEach(
         conta => {
             const option =
                 document.createElement("option");
@@ -1177,7 +759,9 @@ function criarSeletorDestino() {
         }
     );
 
-    dadosFinanceiros.cartoes.forEach(
+    dadosFinanceiros.cartoes
+        .filter(cartao => cartao.ativo !== false)
+        .forEach(
         cartao => {
             const option =
                 document.createElement("option");
@@ -1398,7 +982,7 @@ async function prepararImportacao() {
         importBtn.textContent =
             "Lendo arquivo...";
 
-        await carregarDadosFinanceiros();
+        await carregarDestinosImportacao();
 
         const transacoes =
             await lerArquivo(
@@ -1527,25 +1111,19 @@ async function importarTransacoes(
                 corpo.conta_id = null;
             }
 
-            const { resposta, dados } =
-                await apiRequest(
-                    "/transacoes",
-                    {
-                        method: "POST",
-                        body: JSON.stringify(
-                            corpo
-                        )
-                    }
-                );
-
-            if (resposta.ok) {
+            try {
+                await importarTransacaoIntegracao(corpo);
                 sucesso++;
-            } else {
+            } catch (erro) {
+                if (erro?.status === 401) {
+                    throw erro;
+                }
+
                 falhas++;
 
                 console.error(
                     "Falha ao importar transação:",
-                    dados
+                    erro
                 );
             }
         }
@@ -1576,7 +1154,15 @@ async function importarTransacoes(
 
         cancelarImportacao();
 
-        await carregarDadosFinanceiros();
+        try {
+            await carregarDestinosImportacao();
+        } catch (erroAtualizacao) {
+            console.warn(
+                "As transações foram processadas, mas não foi possível atualizar os destinos:",
+                erroAtualizacao
+            );
+        }
+
         await carregarHistorico();
 
     } catch (erro) {
@@ -1603,69 +1189,24 @@ async function importarTransacoes(
 // ============================================================
 
 async function registrarImportacao(dados) {
-    const total =
-        Number(dados?.total) || 0;
-
-    const sucesso =
-        Number(dados?.sucesso) || 0;
-
-    const falhas =
-        Number(dados?.falhas) || 0;
+    const total = Number(dados?.total) || 0;
+    const sucesso = Number(dados?.sucesso) || 0;
+    const falhas = Number(dados?.falhas) || 0;
 
     const corpo = {
-        nome_arquivo:
-            String(dados?.arquivo || "arquivo"),
-
-        formato:
-            String(dados?.formato || "desconhecido")
-                .toLowerCase(),
-
-        quantidade_registros:
-            total,
-
-        quantidade_importada:
-            sucesso,
-
-        quantidade_ignorados:
-            falhas,
-
-        status:
-            falhas === 0
-                ? "sucesso"
-                : "parcial",
-
-        mensagem:
-            `${sucesso} importados, ${falhas} ignorados`
+        nome_arquivo: String(dados?.arquivo || "arquivo"),
+        formato: String(dados?.formato || "desconhecido").toLowerCase(),
+        quantidade_registros: total,
+        quantidade_importada: sucesso,
+        quantidade_ignorados: falhas,
+        status: falhas === 0 ? "sucesso" : "parcial",
+        mensagem: `${sucesso} importados, ${falhas} ignorados`
     };
 
     try {
-        const { resposta, dados: retorno } =
-            await apiRequest(
-                "/historico/importacoes",
-                {
-                    method: "POST",
-                    body: JSON.stringify(corpo)
-                }
-            );
-
-        if (!resposta.ok) {
-            console.error(
-                "Falha ao registrar importação no histórico:",
-                resposta.status,
-                retorno
-            );
-
-            return null;
-        }
-
-        return retorno;
-
+        return await registrarHistoricoImportacaoAPI(corpo);
     } catch (erro) {
-        console.error(
-            "Erro ao registrar importação:",
-            erro
-        );
-
+        console.error("Erro ao registrar importação no histórico:", erro);
         return null;
     }
 }
@@ -1673,53 +1214,20 @@ async function registrarImportacao(dados) {
 
 async function registrarExportacao(dados) {
     // O backend espera List[str] em dados_exportados.
-    // Por isso mandamos um array de strings de verdade,
-    // e não uma string com vírgulas.
-    const listaExportada =
-        Array.isArray(dados?.dados)
-            ? dados.dados.map(item => String(item))
-            : [];
+    const listaExportada = Array.isArray(dados?.dados)
+        ? dados.dados.map(item => String(item))
+        : [];
 
     const corpo = {
-        formato:
-            String(dados?.formato || "csv")
-                .toLowerCase(),
-
-        dados_exportados:
-            listaExportada,
-
-        quantidade_registros:
-            Number(dados?.quantidade) || 0
+        formato: String(dados?.formato || "csv").toLowerCase(),
+        dados_exportados: listaExportada,
+        quantidade_registros: Number(dados?.quantidade) || 0
     };
 
     try {
-        const { resposta, dados: retorno } =
-            await apiRequest(
-                "/historico/exportacoes",
-                {
-                    method: "POST",
-                    body: JSON.stringify(corpo)
-                }
-            );
-
-        if (!resposta.ok) {
-            console.error(
-                "Falha ao registrar exportação no histórico:",
-                resposta.status,
-                retorno
-            );
-
-            return null;
-        }
-
-        return retorno;
-
+        return await registrarHistoricoExportacaoAPI(corpo);
     } catch (erro) {
-        console.error(
-            "Erro ao registrar exportação:",
-            erro
-        );
-
+        console.error("Erro ao registrar exportação no histórico:", erro);
         return null;
     }
 }
@@ -2362,25 +1870,23 @@ function renderizarHistorico(
 
 async function carregarHistorico() {
     try {
-        const [importacoes, exportacoes] = await Promise.all([
-            apiRequest("/historico/importacoes"),
-            apiRequest("/historico/exportacoes")
-        ]);
-
-        const listaImportacoes = importacoes.resposta.ok && Array.isArray(importacoes.dados) 
-            ? importacoes.dados 
-            : [];
-
-        const listaExportacoes = exportacoes.resposta.ok && Array.isArray(exportacoes.dados) 
-            ? exportacoes.dados 
-            : [];
+        const {
+            importacoes: listaImportacoes,
+            exportacoes: listaExportacoes
+        } = await buscarHistoricoIntegracoes();
 
         const historico = [
-            ...listaImportacoes.map(item => ({ ...item, tipo: "Importação" })),
-            ...listaExportacoes.map(item => ({ ...item, tipo: "Exportação" }))
+            ...listaImportacoes.map(item => ({
+                ...item,
+                tipo: "Importação"
+            })),
+            ...listaExportacoes.map(item => ({
+                ...item,
+                tipo: "Exportação"
+            }))
         ]
-        .sort((a, b) => new Date(b.criado_em || 0) - new Date(a.criado_em || 0))
-        .slice(0, 20);
+            .sort((a, b) => new Date(b.criado_em || 0) - new Date(a.criado_em || 0))
+            .slice(0, 20);
 
         renderizarHistorico(historico);
     } catch (erro) {
@@ -2389,123 +1895,80 @@ async function carregarHistorico() {
 }
 
 // ============================================================
-// EVENTOS
+// INICIALIZAÇÃO DA PÁGINA
 // ============================================================
 
-if (fileInput) {
-    fileInput.addEventListener(
-        "change",
-        () => {
-            arquivoSelecionado =
-                fileInput.files?.[0] ||
-                null;
+export async function iniciarIntegracoes() {
+    // O dashboard injeta o HTML antes de chamar esta função.
+    // Por isso, os elementos são capturados a cada navegação.
+    fileInput = document.getElementById("fileInput");
+    importBtn = document.getElementById("importBtn");
+    exportBtn = document.getElementById("exportBtn");
+    exportFormat = document.getElementById("exportFormat");
 
-            const label =
-                document.querySelector(
-                    ".file-label span:last-child"
-                );
+    const elementosObrigatorios = [
+        fileInput,
+        importBtn,
+        exportBtn,
+        exportFormat
+    ];
 
-            if (label) {
-                label.textContent =
-                    arquivoSelecionado
-                        ? arquivoSelecionado.name
-                        : "Escolher arquivo";
-            }
+    if (elementosObrigatorios.some(elemento => !elemento)) {
+        throw new Error(
+            "Não foi possível inicializar Integrações: elementos da página não encontrados."
+        );
+    }
 
-            const destino =
-                document.getElementById(
-                    "importDestination"
-                );
+    // Limpa o estado da página anterior, caso o módulo já tenha sido importado.
+    arquivoSelecionado = null;
+    importacoesPendentes = [];
+    dadosFinanceiros = {
+        transacoes: [],
+        contas: [],
+        cartoes: [],
+        objetivos: [],
+        orcamentos: []
+    };
 
-            if (destino) {
-                destino.remove();
-            }
+    fileInput.value = "";
 
-            const preview =
-                document.getElementById(
-                    "importPreview"
-                );
+    const labelArquivo = document.querySelector(
+        ".file-label span:last-child"
+    );
 
-            if (preview) {
-                preview.style.display =
-                    "none";
-                preview.innerHTML = "";
-            }
+    if (labelArquivo) {
+        labelArquivo.textContent = "Escolher arquivo";
+    }
+
+    fileInput.addEventListener("change", () => {
+        arquivoSelecionado = fileInput.files?.[0] || null;
+
+        const label = document.querySelector(
+            ".file-label span:last-child"
+        );
+
+        if (label) {
+            label.textContent = arquivoSelecionado
+                ? arquivoSelecionado.name
+                : "Escolher arquivo";
         }
-    );
-}
 
+        const destino = document.getElementById("importDestination");
+        destino?.remove();
 
-if (importBtn) {
-    importBtn.addEventListener(
-        "click",
-        prepararImportacao
-    );
-}
+        const preview = document.getElementById("importPreview");
 
+        if (preview) {
+            preview.style.display = "none";
+            preview.innerHTML = "";
+        }
 
-if (exportBtn) {
-    exportBtn.addEventListener(
-        "click",
-        exportarDados
-    );
-}
+        importacoesPendentes = [];
+        importBtn.textContent = "Importar dados";
+    });
 
-// ============================================================
-// ALTERAR VISUALIZAÇÃO
-// ============================================================
+    importBtn.addEventListener("click", prepararImportacao);
+    exportBtn.addEventListener("click", exportarDados);
 
-const alterarModo = document.getElementById("alterarModo");
-
-function aplicarModoSalvo() {
-
-    const modo = localStorage.getItem("modoYofi");
-
-    if (modo === "claro") {
-        document.body.classList.add("modo-claro");
-    }
-
-}
-
-aplicarModoSalvo();
-
-
-alterarModo?.addEventListener("click", () => {
-
-    document.body.classList.toggle("modo-claro");
-
-    const modoClaro =
-        document.body.classList.contains("modo-claro");
-
-    localStorage.setItem(
-        "modoYofi",
-        modoClaro ? "claro" : "escuro"
-    );
-
-});
-// ============================================================
-// INICIALIZAÇÃO
-// ============================================================
-
-async function iniciarPagina() {
-    console.log(
-        "🚀 Iniciando página de importação/exportação..."
-    );
-
-    const autenticado =
-        await verificarLogin();
-
-    if (!autenticado) {
-        return;
-    }
-
-    await carregarDadosFinanceiros();
     await carregarHistorico();
-
-    console.log(
-        "✅ Página de importação/exportação carregada."
-    );
 }
-
-
-iniciarPagina();
