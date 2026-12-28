@@ -14,7 +14,7 @@ let graficoEvolucao = null;
 
 let ultimaNotificacaoId = null;
 let audioPermitido = false;
-let pageAtual = "resumo";
+let pageAtual = "";
 
 // ============================================================
 // LISTA DE IMPORTS
