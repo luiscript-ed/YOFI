@@ -15,7 +15,10 @@ const AUTH_URL = "https://luiscript-ed.github.io/YOFI/Front-end/autentification/
 // ============================================================
 
 export function formatarMoeda(valor) {
-    return `R$ ${(Number(valor) || 0).toFixed(2)}`;
+    return (Number(valor) || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
 }
 
 
@@ -91,6 +94,33 @@ export async function apiDelete(endpoint) {
     };
 }
 
+async function apiEnviar(endpoint, metodo, dadosEnviados) {
+    const resposta = await fetch(
+        `${API_URL}${endpoint}`,
+        {
+            method: metodo,
+            credentials: "include",
+            headers: {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(dadosEnviados)
+        }
+    );
+
+    const dados = await obterJSON(resposta);
+
+    if (!resposta.ok) {
+        throw new Error(
+            dados?.detail ||
+            dados?.mensagem ||
+            "Não foi possível concluir a operação."
+        );
+    }
+
+    return dados;
+}
+
 // ============================================================
 // DASHBOARD
 // ============================================================
@@ -122,6 +152,57 @@ export async function carregarDashboard(mesSelecionado, anoSelecionado) {
 
         return false;
     }
+}
+
+// ============================================================
+// OBJETIVOS
+// ============================================================
+
+export async function buscarObjetivos() {
+    const { resposta, dados } = await apiGet("/objetivos");
+
+    if (resposta.status === 401) {
+        window.location.href = AUTH_URL;
+        throw new Error("Sua sessão expirou. Faça login novamente.");
+    }
+
+    if (!resposta.ok) {
+        throw new Error(
+            dados?.detail ||
+            "Não foi possível carregar os objetivos."
+        );
+    }
+
+    if (!Array.isArray(dados)) {
+        throw new Error("A API retornou uma lista de objetivos inválida.");
+    }
+
+    return dados;
+}
+
+export async function salvarObjetivo(id, dadosObjetivo) {
+    const endpoint = id
+        ? `/objetivos/${id}`
+        : "/objetivos";
+
+    return apiEnviar(
+        endpoint,
+        id ? "PUT" : "POST",
+        dadosObjetivo
+    );
+}
+
+export async function excluirObjetivo(id) {
+    const { resposta, dados } = await apiDelete(`/objetivos/${id}`);
+
+    if (!resposta.ok) {
+        throw new Error(
+            dados?.detail ||
+            "Não foi possível excluir o objetivo."
+        );
+    }
+
+    return dados;
 }
 
 // ============================================================

@@ -1,76 +1,50 @@
-const API_URL =
-    "https://yofi-api.onrender.com";
-
+import {
+    formatarMoeda,
+    escaparHTML,
+    buscarObjetivos,
+    salvarObjetivo as salvarObjetivoAPI,
+    excluirObjetivo as excluirObjetivoAPI
+} from "../API.js";
 
 // ============================================================
 // ELEMENTOS
 // ============================================================
 
-const sidebar =
-    document.getElementById("sidebar");
+let objetivoForm;
+let objetivoId;
+let nomeObjetivo;
+let tipoObjetivo;
+let valorMeta;
+let valorAtual;
+let prazo;
+let salvarObjetivo;
+let cancelarEdicao;
+let formTitulo;
+let mensagem;
+let objetivosList;
+let totalObjetivos;
+let metaTotal;
+let valorAtualTotal;
+let progressoGeral;
 
-const app =
-    document.getElementById("app");
-
-const menuBtn =
-    document.getElementById("menuBtn");
-
-
-const objetivoForm =
-    document.getElementById("objetivoForm");
-
-const objetivoId =
-    document.getElementById("objetivoId");
-
-const nomeObjetivo =
-    document.getElementById("nomeObjetivo");
-
-const tipoObjetivo =
-    document.getElementById("tipoObjetivo");
-
-const valorMeta =
-    document.getElementById("valorMeta");
-
-const valorAtual =
-    document.getElementById("valorAtual");
-
-const prazo =
-    document.getElementById("prazo");
-
-const salvarObjetivo =
-    document.getElementById("salvarObjetivo");
-
-const cancelarEdicao =
-    document.getElementById("cancelarEdicao");
-
-const formTitulo =
-    document.getElementById("formTitulo");
-
-const mensagem =
-    document.getElementById("mensagem");
-
-const objetivosList =
-    document.getElementById("objetivosList");
-
-const totalObjetivos =
-    document.getElementById("totalObjetivos");
-
-const metaTotal =
-    document.getElementById("metaTotal");
-
-const valorAtualTotal =
-    document.getElementById("valorAtualTotal");
-
-const progressoGeral =
-    document.getElementById("progressoGeral");
-
-const usuarioNome =
-    document.getElementById("usuarioNome");
-
-const usuarioEmail =
-    document.getElementById("usuarioEmail");
-
-const usuarioImagem = document.getElementById("usuarioImagem");
+function capturarElementosObjetivos() {
+    objetivoForm = document.getElementById("objetivoForm");
+    objetivoId = document.getElementById("objetivoId");
+    nomeObjetivo = document.getElementById("nomeObjetivo");
+    tipoObjetivo = document.getElementById("tipoObjetivo");
+    valorMeta = document.getElementById("valorMeta");
+    valorAtual = document.getElementById("valorAtual");
+    prazo = document.getElementById("prazo");
+    salvarObjetivo = document.getElementById("salvarObjetivo");
+    cancelarEdicao = document.getElementById("cancelarEdicao");
+    formTitulo = document.getElementById("formTitulo");
+    mensagem = document.getElementById("mensagem");
+    objetivosList = document.getElementById("objetivosList");
+    totalObjetivos = document.getElementById("totalObjetivos");
+    metaTotal = document.getElementById("metaTotal");
+    valorAtualTotal = document.getElementById("valorAtualTotal");
+    progressoGeral = document.getElementById("progressoGeral");
+}
 
 // ============================================================
 // ESTADO
@@ -80,430 +54,49 @@ let objetivos = [];
 
 
 // ============================================================
-// FORMATAÇÃO
+// FORMATAÇÃO ESPECÍFICA DA INTERFACE
 // ============================================================
 
-function formatarMoeda(valor) {
-
-    return Number(
-        valor || 0
-    ).toLocaleString(
-        "pt-BR",
-        {
-            style: "currency",
-            currency: "BRL"
-        }
-    );
-
-}
-
-
-function escaparHTML(texto) {
-
-    const div =
-        document.createElement("div");
-
-    div.textContent =
-        texto ?? "";
-
-    return div.innerHTML;
-
-}
-
-
 function nomeTipoObjetivo(tipo) {
-
     const tipos = {
-
         viagem: "Viagem",
-
         compra: "Compra",
-
         reserva: "Reserva de emergência",
-
         investimento: "Investimento",
-
         outro: "Outro"
-
     };
 
     return tipos[tipo] || tipo;
-
 }
 
 
-// ============================================================
-// SIDEBAR
-// ============================================================
-
-function atualizarMenu() {
-
-    const aberto =
-        !sidebar.classList.contains(
-            "closed"
-        );
-
-    menuBtn.setAttribute(
-        "aria-expanded",
-        String(aberto)
-    );
-
-}
-
-
-menuBtn.addEventListener(
-    "click",
-    () => {
-
-        if (
-            window.innerWidth <= 800
-        ) {
-
-            sidebar.classList.toggle(
-                "open"
-            );
-
-        } else {
-
-            sidebar.classList.toggle(
-                "closed"
-            );
-
-            app.classList.toggle(
-                "sidebar-closed"
-            );
-
-        }
-
-        atualizarMenu();
-
-    }
-);
-
-
-document
-    .querySelectorAll(".sidebar-link")
-    .forEach(link => {
-
-        link.addEventListener(
-            "click",
-            () => {
-
-                if (
-                    window.innerWidth <= 800
-                ) {
-
-                    sidebar.classList.remove(
-                        "open"
-                    );
-
-                }
-
-            }
-        );
-
-    });
-
-
-
-// ============================================================
-// NOTIFICAÇÕES
-// ============================================================
-
-const notificationBtn =
-    document.getElementById(
-        "notificationBtn"
-    );
-
-const notificationPanel =
-    document.getElementById(
-        "notificationPanel"
-    );
-
-const notificationCount =
-    document.getElementById(
-        "notificationCount"
-    );
-
-const notificationList =
-    document.getElementById(
-        "notificationList"
-    );
-
-
-notificationBtn.addEventListener(
-    "click",
-    async () => {
-
-        notificationPanel.classList.toggle(
-            "hidden"
-        );
-
-        if (
-            !notificationPanel.classList.contains(
-                "hidden"
-            )
-        ) {
-
-            await carregarNotificacoes();
-
-        }
-
-    }
-);
-
-
-async function carregarContadorNotificacoes() {
-
-    try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/notificacoes/contador`,
-                {
-                    credentials:
-                        "include"
-                }
-            );
-
-        if (!resposta.ok) {
-            return;
-        }
-
-        const dados =
-            await resposta.json();
-
-        notificationCount.textContent =
-            dados.quantidade || 0;
-
-    } catch (erro) {
-
-        console.error(
-            "Erro no contador:",
-            erro
-        );
-
-    }
-
-}
-
-
-async function carregarNotificacoes() {
-
-    notificationList.innerHTML =
-        `<div class="notification-empty">
-            Carregando...
-        </div>`;
-
-    try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/notificacoes`,
-                {
-                    credentials:
-                        "include"
-                }
-            );
-
-        if (!resposta.ok) {
-
-            notificationList.innerHTML =
-                `<div class="notification-empty">
-                    Não foi possível carregar.
-                </div>`;
-
-            return;
-
-        }
-
-        const notificacoes =
-            await resposta.json();
-
-        if (
-            !notificacoes.length
-        ) {
-
-            notificationList.innerHTML =
-                `<div class="notification-empty">
-                    Nenhuma notificação.
-                </div>`;
-
-            notificationCount.textContent =
-                "0";
-
-            return;
-
-        }
-
-        notificationList.innerHTML =
-            notificacoes.map(
-                notificacao => `
-
-                    <div class="notification-item">
-
-                        <strong>
-                            ${escaparHTML(
-                                notificacao.titulo
-                            )}
-                        </strong>
-
-                        <p>
-                            ${escaparHTML(
-                                notificacao.mensagem
-                            )}
-                        </p>
-
-                        <button
-                            type="button"
-                            onclick="deletarNotificacao(${notificacao.id})"
-                        >
-                            Marcar como lida
-                        </button>
-
-                    </div>
-
-                `
-            ).join("");
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao carregar notificações:",
-            erro
-        );
-
-    }
-
-}
-
-
-async function deletarNotificacao(id) {
-
-    try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/notificacoes/${id}`,
-                {
-                    method: "DELETE",
-                    credentials:
-                        "include"
-                }
-            );
-
-        if (!resposta.ok) {
-            return;
-        }
-
-        await carregarNotificacoes();
-
-        await carregarContadorNotificacoes();
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao remover notificação:",
-            erro
-        );
-
-    }
-
-}
-
-
-window.deletarNotificacao =
-    deletarNotificacao;
-
-
-document.addEventListener(
-    "click",
-    evento => {
-
-        if (
-            !notificationPanel.contains(
-                evento.target
-            ) &&
-            !notificationBtn.contains(
-                evento.target
-            )
-        ) {
-
-            notificationPanel.classList.add(
-                "hidden"
-            );
-
-        }
-
-    }
-);
-
-
-// ============================================================
+// // ============================================================
 // OBJETIVOS
 // ============================================================
 
 async function carregarObjetivos() {
-
-    objetivosList.innerHTML =
-        `<div class="empty-state">
+    objetivosList.innerHTML = `
+        <div class="empty-state">
             Carregando objetivos...
-        </div>`;
+        </div>
+    `;
 
     try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/objetivos`,
-                {
-                    method: "GET",
-                    credentials:
-                        "include"
-                }
-            );
-
-        if (!resposta.ok) {
-
-            if (
-                resposta.status === 401
-            ) {
-
-                window.location.href =
-                    "https://luiscript-ed.github.io/YOFI/Front-end/autentification/autentification";
-
-                return;
-
-            }
-
-            throw new Error(
-                "Não foi possível carregar os objetivos."
-            );
-
-        }
-
-        objetivos =
-            await resposta.json();
-
+        objetivos = await buscarObjetivos();
         renderizarObjetivos();
-
     } catch (erro) {
+        console.error("Erro ao carregar objetivos:", erro);
 
-        console.error(
-            "Erro ao carregar objetivos:",
-            erro
-        );
-
-        objetivosList.innerHTML =
-            `<div class="empty-state">
+        objetivosList.innerHTML = `
+            <div class="empty-state">
                 Erro ao carregar os objetivos.
-            </div>`;
-
+            </div>
+        `;
     }
-
 }
 
 
-// ============================================================
+// // ============================================================
 // RENDERIZAR
 // ============================================================
 
@@ -877,199 +470,80 @@ function textoPrazo(data) {
 // FORMULÁRIO
 // ============================================================
 
-objetivoForm.addEventListener(
-    "submit",
-    async evento => {
-
+function registrarEventosObjetivos() {
+    objetivoForm?.addEventListener("submit", async evento => {
         evento.preventDefault();
 
+        const id = objetivoId.value;
+        const meta = Number(valorMeta.value);
+        const atual = Number(valorAtual.value);
 
-        const id =
-            objetivoId.value;
-
-
-        const meta =
-            Number(
-                valorMeta.value
-            );
-
-        const atual =
-            Number(
-                valorAtual.value
-            );
-
-
-        if (
-            atual > meta
-        ) {
-
+        if (atual > meta) {
             mostrarMensagem(
                 "O valor atual não pode ser maior que a meta.",
                 "error"
             );
-
             return;
-
         }
-
 
         const dados = {
-
-            nome:
-                nomeObjetivo.value.trim(),
-
-            tipo:
-                tipoObjetivo.value,
-
-            valor_meta:
-                meta,
-
-            valor_atual:
-                atual,
-
-            prazo:
-                prazo.value,
-
-            ativo:
-                true
-
+            nome: nomeObjetivo.value.trim(),
+            tipo: tipoObjetivo.value,
+            valor_meta: meta,
+            valor_atual: atual,
+            prazo: prazo.value,
+            ativo: true
         };
 
-
         if (!dados.nome) {
-
-            mostrarMensagem(
-                "Informe o nome do objetivo.",
-                "error"
-            );
-
+            mostrarMensagem("Informe o nome do objetivo.", "error");
             return;
-
         }
-
 
         if (!dados.tipo) {
-
-            mostrarMensagem(
-                "Selecione o tipo do objetivo.",
-                "error"
-            );
-
+            mostrarMensagem("Selecione o tipo do objetivo.", "error");
             return;
-
         }
-
 
         if (!dados.prazo) {
-
-            mostrarMensagem(
-                "Informe o prazo do objetivo.",
-                "error"
-            );
-
+            mostrarMensagem("Informe o prazo do objetivo.", "error");
             return;
-
         }
 
-
-        salvarObjetivo.disabled =
-            true;
-
-        salvarObjetivo.textContent =
-            id
-                ? "Salvando..."
-                : "Criando...";
-
+        salvarObjetivo.disabled = true;
+        salvarObjetivo.textContent = id ? "Salvando..." : "Criando...";
         limparMensagem();
 
-
         try {
-
-            const resposta =
-                await fetch(
-
-                    id
-                        ? `${API_URL}/objetivos/${id}`
-                        : `${API_URL}/objetivos`,
-
-                    {
-
-                        method:
-                            id
-                                ? "PUT"
-                                : "POST",
-
-                        headers: {
-                            "Content-Type":
-                                "application/json"
-                        },
-
-                        credentials:
-                            "include",
-
-                        body:
-                            JSON.stringify(
-                                dados
-                            )
-
-                    }
-
-                );
-
-
-            const resultado =
-                await resposta.json();
-
-
-            if (!resposta.ok) {
-
-                throw new Error(
-                    resultado.detail ||
-                    "Não foi possível salvar o objetivo."
-                );
-
-            }
-
+            const resultado = await salvarObjetivoAPI(id || null, dados);
 
             mostrarMensagem(
-                resultado.mensagem ||
-                "Objetivo salvo com sucesso!",
+                resultado?.mensagem || "Objetivo salvo com sucesso!",
                 "success"
             );
 
-
             limparFormulario();
-
             await carregarObjetivos();
-
         } catch (erro) {
-
-            console.error(
-                "Erro ao salvar objetivo:",
-                erro
-            );
+            console.error("Erro ao salvar objetivo:", erro);
 
             mostrarMensagem(
-                
-                "Erro ao salvar o objetivo.",
+                erro.message || "Erro ao salvar o objetivo.",
                 "error"
             );
-
         } finally {
-
-            salvarObjetivo.disabled =
-                false;
-
-            salvarObjetivo.textContent =
-                "Criar objetivo";
-
+            salvarObjetivo.disabled = false;
+            salvarObjetivo.textContent = objetivoId.value
+                ? "Salvar alterações"
+                : "Criar objetivo";
         }
+    });
 
-    }
-);
+    cancelarEdicao?.addEventListener("click", limparFormulario);
+}
 
 
-// ============================================================
+// // ============================================================
 // EDITAR
 // ============================================================
 
@@ -1134,197 +608,73 @@ window.editarObjetivo =
 // ============================================================
 
 async function alternarObjetivo(id) {
+    const objetivo = objetivos.find(
+        item => Number(item.id) === Number(id)
+    );
 
-    const objetivo =
-        objetivos.find(
-            item =>
-                Number(item.id) ===
-                Number(id)
-        );
-
-    if (!objetivo) {
-        return;
-    }
-
+    if (!objetivo) return;
 
     try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/objetivos/${id}`,
-                {
-
-                    method: "PUT",
-
-                    headers: {
-                        "Content-Type":
-                            "application/json"
-                    },
-
-                    credentials:
-                        "include",
-
-                    body:
-                        JSON.stringify({
-
-                            nome:
-                                objetivo.nome,
-
-                            tipo:
-                                objetivo.tipo,
-
-                            valor_meta:
-                                objetivo.valor_meta,
-
-                            valor_atual:
-                                objetivo.valor_atual,
-
-                            prazo:
-                                objetivo.prazo,
-
-                            ativo:
-                                !objetivo.ativo
-
-                        })
-
-                }
-            );
-
-
-        const resultado =
-            await resposta.json();
-
-
-        if (!resposta.ok) {
-
-            throw new Error(
-                resultado.detail ||
-                "Não foi possível alterar o objetivo."
-            );
-
-        }
-
+        const resultado = await salvarObjetivoAPI(id, {
+            nome: objetivo.nome,
+            tipo: objetivo.tipo,
+            valor_meta: objetivo.valor_meta,
+            valor_atual: objetivo.valor_atual,
+            prazo: objetivo.prazo,
+            ativo: !objetivo.ativo
+        });
 
         mostrarMensagem(
-            resultado.mensagem ||
-            "Status alterado com sucesso.",
+            resultado?.mensagem || "Status alterado com sucesso.",
             "success"
         );
 
-
         await carregarObjetivos();
-
     } catch (erro) {
-
-        console.error(
-            "Erro ao alterar objetivo:",
-            erro
-        );
-
+        console.error("Erro ao alterar objetivo:", erro);
         mostrarMensagem(
-            
-            "Erro ao alterar o objetivo.",
+            erro.message || "Erro ao alterar o objetivo.",
             "error"
         );
-
     }
-
 }
 
-
-window.alternarObjetivo =
-    alternarObjetivo;
+window.alternarObjetivo = alternarObjetivo;
 
 
-// ============================================================
+// // ============================================================
 // EXCLUIR
 // ============================================================
 
 async function deletarObjetivo(id) {
+    const confirmar = confirm(
+        "Tem certeza que deseja excluir este objetivo?"
+    );
 
-    const confirmar =
-        confirm(
-            "Tem certeza que deseja excluir este objetivo?"
-        );
-
-    if (!confirmar) {
-        return;
-    }
-
+    if (!confirmar) return;
 
     try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/objetivos/${id}`,
-                {
-                    method: "DELETE",
-                    credentials:
-                        "include"
-                }
-            );
-
-
-        const resultado =
-            await resposta.json();
-
-
-        if (!resposta.ok) {
-
-            throw new Error(
-                resultado.detail ||
-                "Não foi possível excluir o objetivo."
-            );
-
-        }
-
+        const resultado = await excluirObjetivoAPI(id);
 
         mostrarMensagem(
-            resultado.mensagem ||
-            "Objetivo excluído com sucesso!",
+            resultado?.mensagem || "Objetivo excluído com sucesso!",
             "success"
         );
 
-
         await carregarObjetivos();
-
     } catch (erro) {
-
-        console.error(
-            "Erro ao excluir objetivo:",
-            erro
-        );
-
+        console.error("Erro ao excluir objetivo:", erro);
         mostrarMensagem(
-            
-            "Erro ao excluir o objetivo.",
+            erro.message || "Erro ao excluir o objetivo.",
             "error"
         );
-
     }
-
 }
 
-
-window.deletarObjetivo =
-    deletarObjetivo;
+window.deletarObjetivo = deletarObjetivo;
 
 
-// ============================================================
-// CANCELAR EDIÇÃO
-// ============================================================
-
-cancelarEdicao.addEventListener(
-    "click",
-    () => {
-
-        limparFormulario();
-
-    }
-);
-
-
-// ============================================================
+// // ============================================================
 // LIMPAR FORMULÁRIO
 // ============================================================
 
@@ -1353,39 +703,6 @@ function limparFormulario() {
     );
 
 }
-
-// ============================================================
-// ALTERAR VISUALIZAÇÃO
-// ============================================================
-
-const alterarModo = document.getElementById("alterarModo");
-
-function aplicarModoSalvo() {
-
-    const modo = localStorage.getItem("modoYofi");
-
-    if (modo === "claro") {
-        document.body.classList.add("modo-claro");
-    }
-
-}
-
-aplicarModoSalvo();
-
-
-alterarModo?.addEventListener("click", () => {
-
-    document.body.classList.toggle("modo-claro");
-
-    const modoClaro =
-        document.body.classList.contains("modo-claro");
-
-    localStorage.setItem(
-        "modoYofi",
-        modoClaro ? "claro" : "escuro"
-    );
-
-});
 
 // ============================================================
 // MENSAGENS
@@ -1420,13 +737,8 @@ function limparMensagem() {
 // INICIALIZAÇÃO
 // ============================================================
 
-async function iniciarPagina() {
-
+export async function iniciarObjetivos() {
+    capturarElementosObjetivos();
+    registrarEventosObjetivos();
     await carregarObjetivos();
-
-    await carregarContadorNotificacoes();
-
 }
-
-
-iniciarPagina();
