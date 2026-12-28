@@ -922,7 +922,7 @@ cartaoForm.addEventListener(
             );
 
             mostrarMensagem(
-                erro.message ||
+                
                 "Erro ao salvar cartão.",
                 "error"
             );
@@ -1094,7 +1094,7 @@ async function alternarCofrinho(id) {
         );
 
         mostrarMensagem(
-            erro.message ||
+            
             "Erro ao alterar o cartão.",
             "error"
         );
@@ -1168,7 +1168,7 @@ async function deletarCofrinho(id) {
         );
 
         mostrarMensagem(
-            erro.message ||
+            
             "Erro ao excluir o cartão.",
             "error"
         );
@@ -1257,7 +1257,7 @@ Transações: ${resultado.transacoes.length}`;
         );
 
         mostrarMensagem(
-            erro.message ||
+            
             "Erro ao carregar a fatura.",
             "error"
         );

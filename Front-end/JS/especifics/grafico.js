@@ -652,7 +652,7 @@ async function alternarCofrinho(id) {
         );
 
         mostrarMensagem(
-            erro.message ||
+            
             "Erro ao alterar o cartão.",
             "error"
         );
@@ -745,7 +745,7 @@ Transações: ${resultado.transacoes.length}`;
         );
 
         mostrarMensagem(
-            erro.message ||
+            
             "Erro ao carregar a fatura.",
             "error"
         );

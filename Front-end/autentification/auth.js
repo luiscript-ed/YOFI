@@ -142,7 +142,7 @@ async function verificarLogin() {
 
     const usuario = await resposta.json();
     window.location.href =
-      "https://luiscript-ed.github.io/YOFI/Front-end/Inicial/page";
+      "https://luiscript-ed.github.io/YOFI/Front-end/page.html";
 
     return true;
   } catch (erro) {
@@ -268,7 +268,7 @@ loginForm.addEventListener("submit", async (e) => {
     if (resposta.ok) {
       localStorage.setItem("nome", resultado.nome);
       window.location.href =
-        "https://luiscript-ed.github.io/YOFI/Front-end/Inicial/page";
+        "https://luiscript-ed.github.io/YOFI/Front-end/page.html";
     }
   } catch (error) {
     console.error("Erro no login:", error);

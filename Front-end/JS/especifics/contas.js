@@ -32,7 +32,7 @@ import { formatarMoeda,
     buscarContas, 
     cadastrarConta, 
     alternarAtivoConta, 
-    deletarConta} from "../API.js";
+    excluirConta} from "../API.js";
 
 // ============================================================
 // FORMATAÇÃO
@@ -351,7 +351,6 @@ contaForm.addEventListener(
             );
 
             mostrarMensagem(
-                erro.message ||
                 "Erro ao salvar a conta.",
                 "error"
             );
@@ -361,8 +360,6 @@ contaForm.addEventListener(
             limparFormulario();
 
             await carregarContas();
-
-            await carregarContadorNotificacoes();
         }
 
     }
@@ -477,7 +474,6 @@ async function alternarConta(id) {
         );
 
         mostrarMensagem(
-            erro.message ||
             "Erro ao alterar a conta.",
             "error"
         );
@@ -592,7 +588,5 @@ function limparMensagem() {
 export async function iniciarContas() {
 
     await carregarContas();
-
-    await carregarContadorNotificacoes();
 
 }

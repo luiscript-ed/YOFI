@@ -332,59 +332,6 @@ function escaparHTML(valor) {
 }
 
 
-async function carregarContadorNotificacoes() {
-
-    if (!notificationCount) {
-        return;
-    }
-
-    try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/notificacoes/contador`,
-                {
-                    method: "GET",
-                    credentials: "include"
-                }
-            );
-
-
-        if (
-            resposta.status === 401
-        ) {
-
-            return;
-
-        }
-
-
-        if (!resposta.ok) {
-            return;
-        }
-
-
-        const dados =
-            await resposta.json();
-
-
-        notificationCount.textContent =
-            Number(
-                dados.quantidade || 0
-            );
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao carregar contador:",
-            erro
-        );
-
-    }
-
-}
-
-
 async function carregarNotificacoes() {
 
     if (!notificationList) {
@@ -544,8 +491,6 @@ async function deletarNotificacao(id) {
 
 
         await carregarNotificacoes();
-
-        await carregarContadorNotificacoes();
 
     } catch (erro) {
 
@@ -1607,7 +1552,7 @@ async function enviarMensagem(mensagem) {
         );
 
         adicionarMensagem(
-            erro.message ||
+            
             "Não foi possível falar com a MYA.",
             "error"
         );
@@ -1984,8 +1929,6 @@ async function iniciarMYA() {
     if (!autenticado) {
         return;
     }
-
-    await carregarContadorNotificacoes();
 
     await carregarDashboardAnterior();
     await carregarDashboardAtual();

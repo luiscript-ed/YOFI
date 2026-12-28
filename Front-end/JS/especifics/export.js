@@ -1448,7 +1448,7 @@ async function prepararImportacao() {
         );
 
         alert(
-            erro.message ||
+            
             "Não foi possível processar o arquivo."
         );
 

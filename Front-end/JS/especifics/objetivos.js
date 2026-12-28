@@ -1050,7 +1050,7 @@ objetivoForm.addEventListener(
             );
 
             mostrarMensagem(
-                erro.message ||
+                
                 "Erro ao salvar o objetivo.",
                 "error"
             );
@@ -1222,7 +1222,7 @@ async function alternarObjetivo(id) {
         );
 
         mostrarMensagem(
-            erro.message ||
+            
             "Erro ao alterar o objetivo.",
             "error"
         );
@@ -1296,7 +1296,7 @@ async function deletarObjetivo(id) {
         );
 
         mostrarMensagem(
-            erro.message ||
+            
             "Erro ao excluir o objetivo.",
             "error"
         );

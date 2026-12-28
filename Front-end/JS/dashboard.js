@@ -2839,8 +2839,8 @@ if (buttonCalendario) {
                         <button id="calMesAnterior" class="calendar-nav-btn">‹</button>
 
                         <div class="calendar-month-info">
-                        <h2 id="calMesAtual">Agosto</h2>
-                        <span id="calAnoAtual">2026</span>
+                        <h2 id="mesAtual">Agosto</h2>
+                        <span id="anoAtual">2026</span>
                         </div>
 
                         <button id="calProximoMes" class="calendar-nav-btn">›</button>
@@ -4589,7 +4589,7 @@ function renderizarCartoes(cartoes) {
                 <div class="account-icon">
 
                     <img
-                        src="../Imagens-Audios/cartoes/${imagemCartao}"
+                        src="./Imagens-Audios/cartoes/${imagemCartao}"
                         alt="${nome}"
                     >
 

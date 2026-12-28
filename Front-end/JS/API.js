@@ -444,8 +444,9 @@ export async function alternarAtivo(id, dadosCartao) {
                     credentials:
                         "include",
 
-                    body:
-                            dadosCartao
+                    body: JSON.stringify(
+                        dadosCartao)
+                            
 
                 }
             );
@@ -661,7 +662,8 @@ export async function alternarAtivoConta(id, dadosConta){
 
                     credentials: "include",
 
-                    body: dadosConta     
+                    body: JSON.stringify(
+                        dadosConta)     
                     
                 }
             );
@@ -736,45 +738,26 @@ export function hojeISO() {
 
 export async function cadastrarTransacao(dados) {
     try {
-        const resposta =
-            await fetch(
-                `${API_URL}/transacoes`,
-                {
+        const resposta = await fetch(`${API_URL}/transacoes`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify(dados)
+        });
 
-                    method: "POST",
-
-                    headers: {
-                        "Content-Type":
-                            "application/json"
-                    },
-
-                    credentials:
-                        "include",
-
-                    body:
-                        JSON.stringify(
-                            dados
-                        )
-                }
-            );
-
-        const resultado = {};
-        resultado = await resposta.json();
-
-        } catch {
-            resultado = {};
-        }
+        // Tenta extrair o JSON mesmo se houver erro na resposta da API
+        const resultado = await resposta.json().catch(() => ({}));
 
         if (!resposta.ok) {
-
-            throw new Error(
-                resultado.detail ||
-                "Erro ao cadastrar a transação."
-            );
+            throw new Error(resultado.detail || 'Erro ao cadastrar a transação.');
         }
 
-        carregarTransacoes();
+        await carregarTransacoes();
         return resultado;
+    } catch (erro) {
+        console.error('Falha na requisição:', erro.message);
+        throw erro; // Repassa o erro para ser tratado na interface (ex: toast/alerta)
+    }
 }
 
 export async function cadastrarCustosRecorrentes(dados) {

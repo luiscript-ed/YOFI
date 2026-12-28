@@ -24,9 +24,9 @@ const calendarDays = document.getElementById("calendarDays")
 const transactionModalDescription = document.getElementById("transactionModalDescription");
 const transactionModalSource = document.getElementById("transactionModalSource");
 
-const calMesAnterior = document.getElementById("calMesAnterior");
+let calMesAnterior = document.getElementById("calMesAnterior");
+let calProximoMes = document.getElementById("calProximoMes");
 
-const calProximoMes = document.getElementById("calProximoMes");
 // ============================================================
 // DATA
 // ============================================================
@@ -1104,6 +1104,13 @@ export async function iniciarCalendario() {
         "🚀 Iniciando calendário YOFI..."
     );
 
+    const calendarDays =
+        document.getElementById("calendarDays");
+
+    const calMesAnterior =
+        document.getElementById("calMesAnterior");
+
+
     atualizarMesNaTela();
 
 
@@ -1112,26 +1119,5 @@ export async function iniciarCalendario() {
 
     console.log(
         "✅ Calendário carregado."
-    );
-}
-
-if (calMesAnterior) {
-
-    calMesAnterior.addEventListener(
-        "click",
-        () => {
-            atualizarMes(-1);
-        }
-    );
-}
-
-
-if (calProximoMes) {
-
-    calProximoMes.addEventListener(
-        "click",
-        () => {
-            atualizarMes(1);
-        }
     );
 }

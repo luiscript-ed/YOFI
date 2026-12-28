@@ -792,7 +792,7 @@ async (evento) => {
         );
 
         mostrarMensagem(
-            erro.message ||
+            
             "Erro ao salvar orçamento.",
             "error"
         );
@@ -937,7 +937,7 @@ try {
     );
 
     mostrarMensagem(
-        erro.message ||
+        
         "Erro ao excluir orçamento.",
         "error"
     );

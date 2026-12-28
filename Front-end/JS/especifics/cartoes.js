@@ -213,7 +213,7 @@ function renderizarCartoes() {
     <div class="card-stack" onclick="trocarPosicaoCartao(this, event)">
         
         <div class="card-layer-back">
-            <img src="../Imagens-Audios/cartoes/${imagemCartao}" alt="Design do Cartão" />
+            <img src="./Imagens-Audios/cartoes/${imagemCartao}" alt="Design do Cartão" />
         </div>
 
         <article class="card-item card-layer-front ${classeInativa}">
@@ -416,15 +416,14 @@ cartaoForm.addEventListener(
             limparFormulario();
 
             await carregarCartoes();
-
-            await carregarContadorNotificacoes(); } else {
+                 } else {
 
             console.error(
                 "Erro ao salvar cartão:"
             );
 
             mostrarMensagem(
-                erro.message ||
+                
                 "Erro ao salvar cartão.",
                 "error"
             ); }
@@ -551,7 +550,7 @@ async function alternarCartao(id) {
         );
 
         mostrarMensagem(
-            erro.message ||
+            
             "Erro ao alterar o cartão.",
             "error"
         );
@@ -595,7 +594,7 @@ async function deletarCartao(id) {
         );
 
         mostrarMensagem(
-            erro.message ||
+            
             "Erro ao excluir o cartão.",
             "error"
         );
@@ -634,7 +633,7 @@ async function abrirFatura(id) {
         );
 
         mostrarMensagem(
-            erro.message ||
+            
             "Erro ao carregar a fatura.",
             "error"
         );
@@ -756,7 +755,5 @@ function limparMensagem() {
 export async function iniciarCartoes() {
 
     await carregarCartoes();
-
-    await carregarContadorNotificacoes();
 
 }

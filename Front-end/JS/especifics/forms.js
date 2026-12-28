@@ -21,7 +21,7 @@ import {
   movimentarDinheiro,
   carregarCartoes as buscarCartoes,
   buscarContas
-} from "./API.js";
+} from "../API.js";
 
 // ============================================================
 // UTILIDADES
@@ -547,7 +547,7 @@ async function processarDespesa(evento) {
         );
 
         mostrarErro(
-            erro.message ||
+            
             "Erro ao registrar despesa."
         );
 
@@ -687,7 +687,7 @@ async function processarEntrada(evento) {
         );
 
         mostrarErro(
-            erro.message ||
+            
             "Erro ao registrar entrada."
         );
 
@@ -849,7 +849,7 @@ async function processarCusto(evento) {
 
   } catch (erro) {
     console.error("Erro ao cadastrar custo recorrente:", erro);
-    mostrarErro(erro.message || "Erro ao cadastrar custo recorrente.");
+    mostrarErro( "Erro ao cadastrar custo recorrente.");
 
   } finally {
     enviando = false;
@@ -975,7 +975,7 @@ async function processarReservado(evento) {
 
   } catch (erro) {
     console.error("Erro ao reservar transação:", erro);
-    mostrarErro(erro.message || "Erro ao reservar transação.");
+    mostrarErro( "Erro ao reservar transação.");
 
   } finally {
     enviando = false;
@@ -1147,7 +1147,7 @@ async function processarMovimentacao(evento) {
         );
 
         mostrarErro(
-            erro.message ||
+            
             "Erro ao registrar movimentação."
         );
 
@@ -1350,7 +1350,7 @@ export async function iniciarTransacoes() {
         );
 
         mostrarErro(
-            erro.message ||
+            
             "Não foi possível carregar suas contas e cartões."
         );
     }
