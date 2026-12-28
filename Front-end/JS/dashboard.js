@@ -20,15 +20,8 @@ let pageAtual = "resumo";
 // LISTA DE IMPORTS
 // ============================================================
 
-import { carregarDashboard } from "./API.js";
-import { apiGet, apiDelete } from "./API.js";
-
-// ESPECFICOS
-
-import { iniciarCalendario } from "./especifics/calend.js";
-import { iniciarCartoes } from "./especifics/cartoes.js";
-import { iniciarContas } from "./especifics/contas.js";   
-import { iniciarTransacoes } from "./especifics/forms.js";  
+import { carregarDashboard, inicializarDadosAPI } from "./API.js";
+import { apiGet, apiDelete } from "./API.js";  
 
 // ============================================================
 // ELEMENTOS
@@ -215,7 +208,7 @@ if (buttonResumo) {
                                 <div class="account-icon">
 
                                     <img
-                                        src="../Imagens-Audios/homepage/investi.png"
+                                        src="./Imagens-Audios/homepage/investi.png"
                                         alt="Investimentos"
                                     >
 
@@ -242,7 +235,7 @@ if (buttonResumo) {
                                 <div class="account-icon">
 
                                     <img
-                                        src="../Imagens-Audios/homepage/carteira.png"
+                                        src="./Imagens-Audios/homepage/carteira.png"
                                         alt="Carteira"
                                     >
 
@@ -269,7 +262,7 @@ if (buttonResumo) {
                                 <div class="account-icon">
 
                                     <img
-                                        src="../Imagens-Audios/homepage/corrente.png"
+                                        src="./Imagens-Audios/homepage/corrente.png"
                                         alt="Conta Corrente"
                                     >
 
@@ -825,6 +818,7 @@ if (buttonContas) {
                         </div>
 
                     </section>`
+            const { iniciarContas } = await import("./especifics/contas.js");
             await iniciarContas();
         }
     })
@@ -1113,6 +1107,7 @@ if (buttonCartoes) {
 
                     </section>`
 
+            const { iniciarCartoes } = await import("./especifics/cartoes.js");
             await iniciarCartoes();
         }
     })
@@ -1890,6 +1885,7 @@ if (buttonTransacoes) {
 
                     </footer>`
 
+            const { iniciarTransacoes } = await import("./especifics/forms.js");
             await iniciarTransacoes();
         }
     })
@@ -2663,7 +2659,7 @@ if (buttonMYA) {
                                     aria-label="Enviar imagem"
                                 >
                                     <img
-                                        src="../Imagens-Audios/homepage/uploadFile.png"
+                                        src="./Imagens-Audios/homepage/uploadFile.png"
                                         alt="Upload"
                                     >
                                 </button>
@@ -2692,7 +2688,7 @@ if (buttonMYA) {
                                 >
                                     <img
                                         id="imageAudio"
-                                        src="../Imagens-Audios/homepage/microfone.png"
+                                        src="./Imagens-Audios/homepage/microfone.png"
                                         alt="Upload"
                                         class="imgAudio"
                                     >
@@ -2839,8 +2835,8 @@ if (buttonCalendario) {
                         <button id="calMesAnterior" class="calendar-nav-btn">‹</button>
 
                         <div class="calendar-month-info">
-                        <h2 id="mesAtual">Agosto</h2>
-                        <span id="anoAtual">2026</span>
+                        <h2 id="calMesAtual">Agosto</h2>
+                        <span id="calAnoAtual">2026</span>
                         </div>
 
                         <button id="calProximoMes" class="calendar-nav-btn">›</button>
@@ -2918,6 +2914,7 @@ if (buttonCalendario) {
                     </div>
                     </div>`
 
+            const { iniciarCalendario } = await import("./especifics/calend.js");
             await iniciarCalendario();
             
         }
@@ -3155,7 +3152,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                 <div class="account-icon">
 
                                     <img
-                                        src="../Imagens-Audios/homepage/investi.png"
+                                        src="./Imagens-Audios/homepage/investi.png"
                                         alt="Investimentos"
                                     >
 
@@ -3182,7 +3179,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                 <div class="account-icon">
 
                                     <img
-                                        src="../Imagens-Audios/homepage/carteira.png"
+                                        src="./Imagens-Audios/homepage/carteira.png"
                                         alt="Carteira"
                                     >
 
@@ -3209,7 +3206,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                 <div class="account-icon">
 
                                     <img
-                                        src="../Imagens-Audios/homepage/corrente.png"
+                                        src="./Imagens-Audios/homepage/corrente.png"
                                         alt="Conta Corrente"
                                     >
 
@@ -5124,24 +5121,20 @@ export function atualizarMesNaTela() {
 }
 
 
-async function atualizarMes(direcao) {
-
+export function ajustarMesSelecionado(direcao) {
     mesSelecionado += direcao;
-
-
     if (mesSelecionado < 0) {
         mesSelecionado = 11;
         anoSelecionado--;
-    }
-
-
-    if (mesSelecionado > 11) {
+    } else if (mesSelecionado > 11) {
         mesSelecionado = 0;
         anoSelecionado++;
     }
-
-
     atualizarMesNaTela();
+}
+
+async function atualizarMes(direcao) {
+    ajustarMesSelecionado(direcao);
 
 
     const dados =
@@ -5573,25 +5566,23 @@ async function carregar() {
 
 
 async function iniciarPagina() {
-    // =======================================
-    // Iniciando YOFI
-    // =======================================
-
-    console.log("🚀 Iniciando YOFI...");
+    await new Promise(resolve => {
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", resolve, { once: true });
+        } else resolve();
+    });
 
     const autenticado = await verificarLogin();
-
     if (!autenticado) {
+        window.location.href = "https://luiscript-ed.github.io/YOFI/Front-end/autentification/autentification";
         return;
     }
 
-    if (MYAGIF) {
-        MYAGIF.classList.add("active");
-    }
-
-    carregar();
-
-    console.log("✅ Dashboard carregado.");
+    await inicializarDadosAPI();
+    await carregarCSS("CSS/especific/dashboard.css");
+    if (MYAGIF) MYAGIF.classList.add("active");
+    buttonResumo?.click();
+    window.setInterval(carregarContadorNotificacoes, 100000);
 }
 
 iniciarPagina();
@@ -5632,12 +5623,3 @@ async function carregarCSS(caminho) {
 // ============================================================
 // MONITORAMENTO
 // ============================================================
-
-setInterval(
-    async () => {
-
-        await carregarContadorNotificacoes();
-
-    },
-    100000
-);

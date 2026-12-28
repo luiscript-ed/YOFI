@@ -1,10 +1,6 @@
 const API_URL = "https://yofi-api.onrender.com";
 
-const formGastos = document.getElementById("gastosForm");
-const formGanhos = document.getElementById("ganhosForm");
-const formMovimentacao = document.getElementById("movimentacaoForm");
-const formCustos = document.getElementById("custosForm");
-const formReservados = document.getElementById("reservadosForm");
+let formGastos, formGanhos, formMovimentacao, formCustos, formReservados;
 
 let contas = [];
 let cartoes = [];
@@ -19,7 +15,7 @@ import {
   cadastrarCustosRecorrentes,
   cadastrarTransacaoReservada,
   movimentarDinheiro,
-  carregarCartoes as buscarCartoes,
+  buscarCartoes,
   buscarContas
 } from "../API.js";
 
@@ -1213,116 +1209,32 @@ function trocarDisplay(botao) {
 }
 
 
-/* =========================================================
-   NAVEGAÇÃO DOS FORMULÁRIOS
-   ========================================================= */
+function capturarElementosTransacoes() {
+    formGastos = document.getElementById("gastosForm");
+    formGanhos = document.getElementById("ganhosForm");
+    formMovimentacao = document.getElementById("movimentacaoForm");
+    formCustos = document.getElementById("custosForm");
+    formReservados = document.getElementById("reservadosForm");
+}
 
-const botoesCategoria = document.querySelectorAll(
-    ".categoria-btn"
-);
-
-botoesCategoria.forEach(botao => {
-
-    botao.addEventListener("click", () => {
-
-        trocarDisplay(botao);
-
+function registrarEventosTransacoes() {
+    document.querySelectorAll(".categoria-btn").forEach(botao => {
+        botao.addEventListener("click", () => trocarDisplay(botao));
     });
+    formGastos?.addEventListener("submit", processarDespesa);
+    formGanhos?.addEventListener("submit", processarEntrada);
+    formMovimentacao?.addEventListener("submit", processarMovimentacao);
+    formCustos?.addEventListener("submit", processarCusto);
+    formReservados?.addEventListener("submit", processarReservado);
 
-});
-
-// ============================================================
-// EVENTOS
-// ============================================================
-
-if (formGastos) {
-
-    formGastos.addEventListener(
-        "submit",
-        processarDespesa
-    );
-
-}
-
-if (formGanhos) {
-
-    formGanhos.addEventListener(
-        "submit",
-        processarEntrada
-    );
-
-}
-
-if (formMovimentacao) {
-
-    formMovimentacao.addEventListener(
-        "submit",
-        processarMovimentacao
-    );
-
-}
-
-if (formCustos) {
-    formCustos.addEventListener(
-    "submit",
-    processarCusto
-);
-}
-
-if (formReservados) {
-    formReservados.addEventListener(
-    "submit",
-    processarReservado
-    );
-}
-
-const frequenciaCusto =
-document.getElementById(
-"frequenciaCusto"
-);
-
-const datasMensaisCusto =
-document.getElementById(
-"datasMensaisCusto"
-);
-
-const dataAnualCusto =
-document.getElementById(
-"dataAnualCusto"
-);
-
-if (frequenciaCusto) {
-frequenciaCusto.addEventListener(
-"change",
-() => {
-const frequencia =
-frequenciaCusto.value;
-
-        if (frequencia === "mensal") {
-            if (datasMensaisCusto) {
-                datasMensaisCusto.style.display =
-                    "block";
-            }
-
-            if (dataAnualCusto) {
-                dataAnualCusto.style.display =
-                    "none";
-            }
-        }
-
-        if (frequencia === "anual") {
-            if (datasMensaisCusto) {
-                datasMensaisCusto.style.display =
-                    "none";
-            }
-
-            if (dataAnualCusto) {
-                dataAnualCusto.style.display =
-                    "block";
-            }
-        }
-    }
-);
+    const frequencia = document.getElementById("frequenciaCusto");
+    const mensais = document.getElementById("datasMensaisCusto");
+    const anual = document.getElementById("dataAnualCusto");
+    frequencia?.addEventListener("change", () => {
+        const mensal = frequencia.value === "mensal";
+        if (mensais) mensais.style.display = mensal ? "block" : "none";
+        if (anual) anual.style.display = mensal ? "none" : "block";
+    });
 }
 
 // ============================================================
@@ -1331,6 +1243,8 @@ frequenciaCusto.value;
 
 export async function iniciarTransacoes() {
 
+    capturarElementosTransacoes();
+    registrarEventosTransacoes();
     preencherDatas();
 
     try {

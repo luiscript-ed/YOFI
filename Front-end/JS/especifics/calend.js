@@ -3,26 +3,63 @@
 // ============================================================
 
 import { transacoesAPI, transacoesReservadasAPI, custosRecorrentesAPI, escaparHTML, formatarMoeda } from "../API.js";
-import { atualizarMesNaTela, mesSelecionado, anoSelecionado } from "../dashboard.js";
+import { atualizarMesNaTela, ajustarMesSelecionado, mesSelecionado, anoSelecionado } from "../dashboard.js";
 // ============================================================
 // ELEMENTOS
 // ============================================================
 
 
-const transactionModal = document.getElementById("transactionModal");
-const closeTransactionModal = document.getElementById("closeTransactionModal");
-const transactionModalIcon = document.getElementById("transactionModalIcon");
+let transactionModal, closeTransactionModal, transactionModalIcon;
+let transactionModalTitle, transactionModalDate, transactionModalType;
+let transactionModalCategory, transactionModalValue, calendarDays;
+let transactionModalDescription, transactionModalSource;
+let calMesAnterior, calProximoMes, calMesAtual, calAnoAtual;
+let calendarController;
 
-const transactionModalTitle = document.getElementById("transactionModalTitle");
-const transactionModalDate = document.getElementById("transactionModalDate");
-const transactionModalType = document.getElementById("transactionModalType");
+function capturarElementosCalendario() {
+    transactionModal = document.getElementById("transactionModal");
+    closeTransactionModal = document.getElementById("closeTransactionModal");
+    transactionModalIcon = document.getElementById("transactionModalIcon");
+    transactionModalTitle = document.getElementById("transactionModalTitle");
+    transactionModalDate = document.getElementById("transactionModalDate");
+    transactionModalType = document.getElementById("transactionModalType");
+    transactionModalCategory = document.getElementById("transactionModalCategory");
+    transactionModalValue = document.getElementById("transactionModalValue");
+    calendarDays = document.getElementById("calendarDays");
+    transactionModalDescription = document.getElementById("transactionModalDescription");
+    transactionModalSource = document.getElementById("transactionModalSource");
+    calMesAnterior = document.getElementById("calMesAnterior");
+    calProximoMes = document.getElementById("calProximoMes");
+    calMesAtual = document.getElementById("calMesAtual");
+    calAnoAtual = document.getElementById("calAnoAtual");
+}
 
-const transactionModalCategory = document.getElementById("transactionModalCategory");
-const transactionModalValue = document.getElementById("transactionModalValue");
-const calendarDays = document.getElementById("calendarDays")
+function atualizarCabecalhoCalendario() {
+    const meses = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+    if (calMesAtual) calMesAtual.textContent = meses[mesSelecionado];
+    if (calAnoAtual) calAnoAtual.textContent = String(anoSelecionado);
+}
 
-const transactionModalDescription = document.getElementById("transactionModalDescription");
-const transactionModalSource = document.getElementById("transactionModalSource");
+async function navegarMesCalendario(delta) {
+    ajustarMesSelecionado(delta);
+    atualizarCabecalhoCalendario();
+    await carregarCalendario();
+}
+
+function registrarEventosCalendario() {
+    calendarController?.abort();
+    calendarController = new AbortController();
+    const signal = calendarController.signal;
+    closeTransactionModal?.addEventListener("click", fecharModal, { signal });
+    transactionModal?.addEventListener("click", event => {
+        if (event.target === transactionModal) fecharModal();
+    }, { signal });
+    calMesAnterior?.addEventListener("click", () => navegarMesCalendario(-1), { signal });
+    calProximoMes?.addEventListener("click", () => navegarMesCalendario(1), { signal });
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") fecharModal();
+    }, { signal });
+}
 
 let calMesAnterior = document.getElementById("calMesAnterior");
 let calProximoMes = document.getElementById("calProximoMes");
@@ -1017,51 +1054,6 @@ function fecharModal() {
 }
 
 
-if (
-    closeTransactionModal
- ) {
-
-    closeTransactionModal.addEventListener(
-        "click",
-        fecharModal
-    );
-}
-
-
-if (
-    transactionModal
- ) {
-
-    transactionModal.addEventListener(
-        "click",
-        evento => {
-
-            if (
-                evento.target ===
-                transactionModal
-            ) {
-
-                fecharModal();
-            }
-        }
-    );
-}
-
-
-document.addEventListener(
-    "keydown",
-    evento => {
-
-        if (
-            evento.key ===
-            "Escape"
-        ) {
-
-            fecharModal();
-        }
-    }
-);
-
 // ============================================================
 // CARREGAR CALENDÁRIO
 // ============================================================
@@ -1071,7 +1063,7 @@ async function carregarCalendario() {
     try {
 
         atualizarMesNaTela();
-
+        atualizarCabecalhoCalendario();
 
         const mapaEventos =
             prepararEventos(
@@ -1099,25 +1091,9 @@ async function carregarCalendario() {
 // ============================================================
 
 export async function iniciarCalendario() {
-
-    console.log(
-        "🚀 Iniciando calendário YOFI..."
-    );
-
-    const calendarDays =
-        document.getElementById("calendarDays");
-
-    const calMesAnterior =
-        document.getElementById("calMesAnterior");
-
-
+    capturarElementosCalendario();
+    registrarEventosCalendario();
     atualizarMesNaTela();
-
-
+    atualizarCabecalhoCalendario();
     await carregarCalendario();
-
-
-    console.log(
-        "✅ Calendário carregado."
-    );
 }

@@ -2,27 +2,27 @@
 // ELEMENTOS
 // ============================================================
 
-const cartaoForm = document.getElementById("cartaoForm");
-const cartaoId = document.getElementById("cartaoId");
-const nomeCartao = document.getElementById("nomeCartao");
+let cartaoForm;
+let cartaoId;
+let nomeCartao;
 
-const bancoCartao = document.getElementById("bancoCartao");
-const limiteCartao = document.getElementById("limiteCartao");
-const diaFechamento = document.getElementById("diaFechamento");
+let bancoCartao;
+let limiteCartao;
+let diaFechamento;
 
-const diaVencimento = document.getElementById("diaVencimento");
-const salvarCartao = document.getElementById("salvarCartao");
-const cancelarEdicao = document.getElementById("cancelarEdicao");
+let diaVencimento;
+let salvarCartao;
+let cancelarEdicao;
 
-const formTitulo = document.getElementById("formTitulo");
-const mensagem = document.getElementById("mensagem");
-const cartoesList = document.getElementById("cartoesList");
+let formTitulo;
+let mensagem;
+let cartoesList;
 
-const totalCartoes = document.getElementById("totalCartoes");
-const limiteTotal = document.getElementById("limiteTotal");
-const utilizadoTotal = document.getElementById("utilizadoTotal");
+let totalCartoes;
+let limiteTotal;
+let utilizadoTotal;
 
-const disponivelTotal = document.getElementById("disponivelTotal");
+let disponivelTotal;
 
 
 // ============================================================
@@ -33,6 +33,26 @@ import { formatarMoeda, escaparHTML } from "../API.js";
 import { cartoesAPI, cadastrarCartoes, alternarAtivo, excluirCartao, verFatura} from "../API.js";
 
 let cartoes = [];
+
+function capturarElementosCartoes() {
+    cartaoForm = document.getElementById("cartaoForm");
+    cartaoId = document.getElementById("cartaoId");
+    nomeCartao = document.getElementById("nomeCartao");
+    bancoCartao = document.getElementById("bancoCartao");
+    limiteCartao = document.getElementById("limiteCartao");
+    diaFechamento = document.getElementById("diaFechamento");
+    diaVencimento = document.getElementById("diaVencimento");
+    salvarCartao = document.getElementById("salvarCartao");
+    cancelarEdicao = document.getElementById("cancelarEdicao");
+    formTitulo = document.getElementById("formTitulo");
+    mensagem = document.getElementById("mensagem");
+    cartoesList = document.getElementById("cartoesList");
+    totalCartoes = document.getElementById("totalCartoes");
+    limiteTotal = document.getElementById("limiteTotal");
+    utilizadoTotal = document.getElementById("utilizadoTotal");
+    disponivelTotal = document.getElementById("disponivelTotal");
+}
+
 
 
 // ============================================================
@@ -320,124 +340,6 @@ function atualizarResumo() {
 // FORMULÁRIO
 // ============================================================
 
-cartaoForm.addEventListener(
-    "submit",
-    async evento => {
-
-        evento.preventDefault();
-
-
-        const id =
-            cartaoId.value;
-
-
-        const dados = {
-
-            nome:
-                nomeCartao.value.trim(),
-
-            banco:
-                bancoCartao.value.trim(),
-
-            limite:
-                Number(
-                    limiteCartao.value
-                ),
-
-            dia_vencimento:
-                Number(
-                    diaVencimento.value
-                ),
-
-            dia_fechamento:
-                Number(
-                    diaFechamento.value
-                ),
-
-            ativo:
-                true
-
-        };
-
-
-        if (
-            dados.dia_vencimento < 1 ||
-            dados.dia_vencimento > 31
-        ) {
-
-            mostrarMensagem(
-                "O dia de vencimento deve estar entre 1 e 31.",
-                "error"
-            );
-
-            return;
-
-        }
-
-
-        if (
-            dados.dia_fechamento < 1 ||
-            dados.dia_fechamento > 31
-        ) {
-
-            mostrarMensagem(
-                "O dia de fechamento deve estar entre 1 e 31.",
-                "error"
-            );
-
-            return;
-
-        }
-
-
-        salvarCartao.disabled =
-            true;
-
-        salvarCartao.textContent =
-            id
-                ? "Salvando..."
-                : "Adicionando...";
-
-        limparMensagem();
-
-
-            const resposta = await cadastrarCartoes(
-                id,
-                dados
-            );
-
-            if (resposta === true) {
-
-            mostrarMensagem(
-                "Cartão salvo com sucesso!",
-                "success"
-            );
-
-            limparFormulario();
-
-            await carregarCartoes();
-                 } else {
-
-            console.error(
-                "Erro ao salvar cartão:"
-            );
-
-            mostrarMensagem(
-                
-                "Erro ao salvar cartão.",
-                "error"
-            ); }
-
-            salvarCartao.disabled =
-                false;
-
-            salvarCartao.textContent =
-                "Adicionar cartão";
-        }
-);
-
-
-// ============================================================
 // EDITAR
 // ============================================================
 
@@ -544,10 +446,7 @@ async function alternarCartao(id) {
 
 
         await carregarCartoes();} else {
-                    console.error(
-            "Erro ao alterar cartão:",
-            erro
-        );
+                    console.error("Erro ao alterar cartão: a API retornou falha.");
 
         mostrarMensagem(
             
@@ -588,10 +487,7 @@ async function deletarCartao(id) {
         await carregarCartoes();} 
         
         else {
-        console.error(
-            "Erro ao excluir cartão:",
-            erro
-        );
+        console.error("Erro ao excluir cartão: a API retornou falha.");
 
         mostrarMensagem(
             
@@ -627,10 +523,7 @@ async function abrirFatura(id) {
     const resultadoFatura = await verFatura(id, mes, ano);
 
     if (resultadoFatura === false) {
-        console.error(
-            "Erro ao carregar fatura:",
-            erro
-        );
+        console.error("Erro ao carregar a fatura: a API retornou falha.");
 
         mostrarMensagem(
             
@@ -678,17 +571,142 @@ window.abrirFatura =
 // CANCELAR EDIÇÃO
 // ============================================================
 
-cancelarEdicao.addEventListener(
-    "click",
-    () => {
-
-        limparFormulario();
-
+function registrarEventosCartoes() {
+    if (cartaoForm) {
+        cartaoForm.addEventListener(
+            "submit",
+            async evento => {
+        
+                evento.preventDefault();
+        
+        
+                const id =
+                    cartaoId.value;
+        
+        
+                const dados = {
+        
+                    nome:
+                        nomeCartao.value.trim(),
+        
+                    banco:
+                        bancoCartao.value.trim(),
+        
+                    limite:
+                        Number(
+                            limiteCartao.value
+                        ),
+        
+                    dia_vencimento:
+                        Number(
+                            diaVencimento.value
+                        ),
+        
+                    dia_fechamento:
+                        Number(
+                            diaFechamento.value
+                        ),
+        
+                    ativo:
+                        true
+        
+                };
+        
+        
+                if (
+                    dados.dia_vencimento < 1 ||
+                    dados.dia_vencimento > 31
+                ) {
+        
+                    mostrarMensagem(
+                        "O dia de vencimento deve estar entre 1 e 31.",
+                        "error"
+                    );
+        
+                    return;
+        
+                }
+        
+        
+                if (
+                    dados.dia_fechamento < 1 ||
+                    dados.dia_fechamento > 31
+                ) {
+        
+                    mostrarMensagem(
+                        "O dia de fechamento deve estar entre 1 e 31.",
+                        "error"
+                    );
+        
+                    return;
+        
+                }
+        
+        
+                salvarCartao.disabled =
+                    true;
+        
+                salvarCartao.textContent =
+                    id
+                        ? "Salvando..."
+                        : "Adicionando...";
+        
+                limparMensagem();
+        
+        
+                    const resposta = await cadastrarCartoes(
+                        id,
+                        dados
+                    );
+        
+                    if (resposta === true) {
+        
+                    mostrarMensagem(
+                        "Cartão salvo com sucesso!",
+                        "success"
+                    );
+        
+                    limparFormulario();
+        
+                    await carregarCartoes();
+                         } else {
+        
+                    console.error(
+                        "Erro ao salvar cartão:"
+                    );
+        
+                    mostrarMensagem(
+                        
+                        "Erro ao salvar cartão.",
+                        "error"
+                    ); }
+        
+                    salvarCartao.disabled =
+                        false;
+        
+                    salvarCartao.textContent =
+                        "Adicionar cartão";
+                }
+        );
+        
+        
+        // ============================================================
     }
-);
+    if (cancelarEdicao) {
+        cancelarEdicao.addEventListener(
+            "click",
+            () => {
+        
+                limparFormulario();
+        
+            }
+        );
+        
+        
+        // ============================================================
+    }
+}
 
-
-// ============================================================
 // LIMPAR FORMULÁRIO
 // ============================================================
 
@@ -753,7 +771,7 @@ function limparMensagem() {
 // ============================================================
 
 export async function iniciarCartoes() {
-
+    capturarElementosCartoes();
+    registrarEventosCartoes();
     await carregarCartoes();
-
 }

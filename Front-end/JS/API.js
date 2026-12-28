@@ -181,7 +181,7 @@ async function carregarTransacoes() {
     }
 }
 
-export let transacoesAPI = await carregarTransacoes();
+export let transacoesAPI = [];
 
 
 async function carregarTransacoesReservadas() {
@@ -246,7 +246,7 @@ async function carregarTransacoesReservadas() {
     }
 }
 
-export let transacoesReservadasAPI = await carregarTransacoesReservadas();
+export let transacoesReservadasAPI = [];
 
 
 async function carregarCustosRecorrentes() {
@@ -311,13 +311,29 @@ async function carregarCustosRecorrentes() {
     }
 }
 
-export let custosRecorrentesAPI = await carregarCustosRecorrentes();
+export let custosRecorrentesAPI = [];
+
+export async function inicializarDadosAPI() {
+    [
+        transacoesAPI,
+        transacoesReservadasAPI,
+        custosRecorrentesAPI,
+        cartoesAPI,
+        contasAPI
+    ] = await Promise.all([
+        carregarTransacoes(),
+        carregarTransacoesReservadas(),
+        carregarCustosRecorrentes(),
+        buscarCartoes(),
+        buscarContas()
+    ]);
+}
 
 // ============================================================
 //  CARTÕES
 // ============================================================
 
-async function carregarCartoes() {
+export async function buscarCartoes() {
 
     try {
 
@@ -367,7 +383,7 @@ async function carregarCartoes() {
 
 }
 
-export let cartoesAPI = await carregarCartoes();
+export let cartoesAPI = [];
 
 export async function cadastrarCartoes(id, dadosCartao) {
      try {
@@ -587,7 +603,7 @@ export async function buscarContas() {
     }
 }
 
-export let contasAPI = await buscarContas()
+export let contasAPI = [];
 
 export async function cadastrarConta(id, dadosConta) {
         try {
@@ -851,7 +867,7 @@ export async function movimentarDinheiro(dados) {
       resultado.detail || "Erro ao movimentar dinheiro"
     );
   }
-  carregarCartoes();
-  buscarContas();
+  cartoesAPI = await buscarCartoes();
+  contasAPI = await buscarContas();
   return resultado;
 }

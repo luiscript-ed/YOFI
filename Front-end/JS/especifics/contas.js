@@ -3,36 +3,55 @@
 // ============================================================
 
 
-const contaForm = document.getElementById("contaForm");
-const contaId = document.getElementById("contaId");
+let contaForm;
+let contaId;
 
-const nomeConta = document.getElementById("nomeConta");
-const tipoConta = document.getElementById("tipoConta");
-const saldoInicial = document.getElementById("saldoInicial");
+let nomeConta;
+let tipoConta;
+let saldoInicial;
 
-const salvarConta = document.getElementById("salvarConta");
-const cancelarEdicao = document.getElementById("cancelarEdicao");
+let salvarConta;
+let cancelarEdicao;
 
-const formTitulo = document.getElementById("formTitulo");
-const mensagem = document.getElementById("mensagem");
+let formTitulo;
+let mensagem;
 
-const contasList = document.getElementById("contasList");
-const totalContas = document.getElementById("totalContas");
-const saldoTotal = document.getElementById("saldoTotal");
+let contasList;
+let totalContas;
+let saldoTotal;
 
-const contasAtivas = document.getElementById("contasAtivas");
+let contasAtivas;
 
 // ============================================================
 // ESTADO / IMPORTS
 // ============================================================
 
 let contas = [];
-import { formatarMoeda, 
-    escaparHTML, 
-    buscarContas, 
-    cadastrarConta, 
-    alternarAtivoConta, 
-    excluirConta} from "../API.js";
+
+function capturarElementosContas() {
+    contaForm = document.getElementById("contaForm");
+    contaId = document.getElementById("contaId");
+    nomeConta = document.getElementById("nomeConta");
+    tipoConta = document.getElementById("tipoConta");
+    saldoInicial = document.getElementById("saldoInicial");
+    salvarConta = document.getElementById("salvarConta");
+    cancelarEdicao = document.getElementById("cancelarEdicao");
+    formTitulo = document.getElementById("formTitulo");
+    mensagem = document.getElementById("mensagem");
+    contasList = document.getElementById("contasList");
+    totalContas = document.getElementById("totalContas");
+    saldoTotal = document.getElementById("saldoTotal");
+    contasAtivas = document.getElementById("contasAtivas");
+}
+
+import {
+    formatarMoeda,
+    escaparHTML,
+    buscarContas,
+    cadastrarConta,
+    alternarAtivoConta,
+    deletarConta as excluirContaAPI
+} from "../API.js";
 
 // ============================================================
 // FORMATAÇÃO
@@ -276,97 +295,6 @@ function atualizarResumo() {
 // FORMULÁRIO
 // ============================================================
 
-contaForm.addEventListener(
-    "submit",
-    async evento => {
-
-        evento.preventDefault();
-
-
-        const id =
-            contaId.value;
-
-
-        const dados = {
-
-            nome:
-                nomeConta.value.trim(),
-
-            tipo:
-                tipoConta.value,
-
-            saldo_inicial:
-                Number(
-                    saldoInicial.value
-                ),
-
-            ativo:
-                true
-
-        };
-
-
-        if (!dados.nome) {
-
-            mostrarMensagem(
-                "Informe o nome da conta.",
-                "error"
-            );
-
-            return;
-
-        }
-
-
-        if (!dados.tipo) {
-
-            mostrarMensagem(
-                "Selecione o tipo da conta.",
-                "error"
-            );
-
-            return;
-
-        }
-
-
-        salvarConta.disabled =
-            true;
-
-
-        salvarConta.textContent =
-            id
-                ? "Salvando..."
-                : "Criando...";
-
-
-        limparMensagem();
-
-
-        const resultado = await cadastrarConta(id, dados);
-
-        if (!resultado) {
-            console.error(
-                "Erro ao salvar conta:"
-            );
-
-            mostrarMensagem(
-                "Erro ao salvar a conta.",
-                "error"
-            );
-
-        } else {
-
-            limparFormulario();
-
-            await carregarContas();
-        }
-
-    }
-);
-
-
-// ============================================================
 // EDITAR CONTA
 // ============================================================
 
@@ -424,17 +352,6 @@ window.editarConta =
 // CANCELAR EDIÇÃO
 // ============================================================
 
-cancelarEdicao.addEventListener(
-    "click",
-    () => {
-
-        limparFormulario();
-
-    }
-);
-
-
-// ============================================================
 // ALTERNAR CONTA
 // ============================================================
 
@@ -468,10 +385,7 @@ async function alternarConta(id) {
     const resultado = await alternarAtivoConta(id, dadosConta);
 
     if (!resultado) {
-        console.error(
-            "Erro ao alterar conta:",
-            erro
-        );
+        console.error("Erro ao alterar conta: a API retornou falha.");
 
         mostrarMensagem(
             "Erro ao alterar a conta.",
@@ -507,13 +421,10 @@ async function deletarConta(id) {
         return;
     }
 
-    const resultado = await excluirConta(id);
+    const resultado = await excluirContaAPI(id);
 
     if (!resultado) {
-        console.error(
-            "Erro ao excluir conta:",
-            erro
-        );} else {
+        console.error("Erro ao excluir conta: a API retornou falha.");} else {
         mostrarMensagem(
             "Conta excluída com sucesso!",
             "success"
@@ -528,6 +439,115 @@ window.deletarConta =
 
 
 // ============================================================
+function registrarEventosContas() {
+    if (contaForm) {
+        contaForm.addEventListener(
+            "submit",
+            async evento => {
+        
+                evento.preventDefault();
+        
+        
+                const id =
+                    contaId.value;
+        
+        
+                const dados = {
+        
+                    nome:
+                        nomeConta.value.trim(),
+        
+                    tipo:
+                        tipoConta.value,
+        
+                    saldo_inicial:
+                        Number(
+                            saldoInicial.value
+                        ),
+        
+                    ativo:
+                        true
+        
+                };
+        
+        
+                if (!dados.nome) {
+        
+                    mostrarMensagem(
+                        "Informe o nome da conta.",
+                        "error"
+                    );
+        
+                    return;
+        
+                }
+        
+        
+                if (!dados.tipo) {
+        
+                    mostrarMensagem(
+                        "Selecione o tipo da conta.",
+                        "error"
+                    );
+        
+                    return;
+        
+                }
+        
+        
+                salvarConta.disabled =
+                    true;
+        
+        
+                salvarConta.textContent =
+                    id
+                        ? "Salvando..."
+                        : "Criando...";
+        
+        
+                limparMensagem();
+        
+        
+                const resultado = await cadastrarConta(id, dados);
+        
+                if (!resultado) {
+                    console.error(
+                        "Erro ao salvar conta:"
+                    );
+        
+                    mostrarMensagem(
+                        "Erro ao salvar a conta.",
+                        "error"
+                    );
+        
+                } else {
+        
+                    limparFormulario();
+        
+                    await carregarContas();
+                }
+        
+            }
+        );
+        
+        
+        // ============================================================
+    }
+    if (cancelarEdicao) {
+        cancelarEdicao.addEventListener(
+            "click",
+            () => {
+        
+                limparFormulario();
+        
+            }
+        );
+        
+        
+        // ============================================================
+    }
+}
+
 // LIMPAR FORMULÁRIO
 // ============================================================
 
@@ -586,7 +606,7 @@ function limparMensagem() {
 // ============================================================
 
 export async function iniciarContas() {
-
+    capturarElementosContas();
+    registrarEventosContas();
     await carregarContas();
-
 }
