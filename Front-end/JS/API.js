@@ -205,6 +205,58 @@ export async function excluirObjetivo(id) {
     return dados;
 }
 
+
+// ============================================================
+// ORÇAMENTOS
+// ============================================================
+
+export async function buscarOrcamentos() {
+    const { resposta, dados } = await apiGet("/orcamentos");
+
+    if (resposta.status === 401) {
+        window.location.href = AUTH_URL;
+        throw new Error("Sua sessão expirou. Faça login novamente.");
+    }
+
+    if (!resposta.ok) {
+        throw new Error(
+            dados?.detail ||
+            "Não foi possível carregar os orçamentos."
+        );
+    }
+
+    if (!Array.isArray(dados)) {
+        throw new Error("A API retornou uma lista de orçamentos inválida.");
+    }
+
+    return dados;
+}
+
+export async function salvarOrcamento(id, dadosOrcamento) {
+    const endpoint = id
+        ? `/orcamentos/${id}`
+        : "/orcamentos";
+
+    return apiEnviar(
+        endpoint,
+        id ? "PUT" : "POST",
+        dadosOrcamento
+    );
+}
+
+export async function excluirOrcamento(id) {
+    const { resposta, dados } = await apiDelete(`/orcamentos/${id}`);
+
+    if (!resposta.ok) {
+        throw new Error(
+            dados?.detail ||
+            "Não foi possível excluir o orçamento."
+        );
+    }
+
+    return dados;
+}
+
 // ============================================================
 //  TRANSAÇÕES
 // ============================================================
