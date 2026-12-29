@@ -434,29 +434,41 @@ function extrairListaIntegracoes(dados, chave) {
     );
 }
 
-export async function buscarDadosIntegracoes() {
-    const endpoints = [
-        ["transacoes", "/transacoes"],
-        ["contas", "/contas"],
-        ["cartoes", "/cartoes"],
-        ["objetivos", "/objetivos"],
-        ["orcamentos", "/orcamentos"]
-    ];
+export async function buscarDadosIntegracoes(chavesSelecionadas = []) {
+    const endpoints = {
+        transacoes: "/transacoes",
+        contas: "/contas",
+        cartoes: "/cartoes",
+        objetivos: "/objetivos",
+        orcamentos: "/orcamentos"
+    };
+
+    if (!Array.isArray(chavesSelecionadas)) {
+        throw new Error("Informe uma lista válida de dados para exportação.");
+    }
+
+    const chaves = [...new Set(chavesSelecionadas)];
+    const invalida = chaves.find(
+        chave => !Object.prototype.hasOwnProperty.call(endpoints, chave)
+    );
+
+    if (invalida) {
+        throw new Error("Tipo de dado inválido para exportação: " + invalida);
+    }
+
+    if (!chaves.length) return {};
 
     const resultados = await Promise.all(
-        endpoints.map(async ([chave, endpoint]) => {
-            const { resposta, dados } = await apiGet(endpoint);
+        chaves.map(async chave => {
+            const { resposta, dados } = await apiGet(endpoints[chave]);
 
             validarRespostaIntegracoes(
                 resposta,
                 dados,
-                `Não foi possível carregar ${chave} para a exportação.`
+                "Não foi possível carregar " + chave + " para a exportação."
             );
 
-            return [
-                chave,
-                extrairListaIntegracoes(dados, chave)
-            ];
+            return [chave, extrairListaIntegracoes(dados, chave)];
         })
     );
 
