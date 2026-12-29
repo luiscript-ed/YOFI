@@ -92,8 +92,7 @@ async function carregarContas() {
         
         if (contas === false) {
         console.error(
-            "Erro ao carregar contas:",
-            erro
+            "Erro ao carregar contas:"
         );
 
         contasList.innerHTML =

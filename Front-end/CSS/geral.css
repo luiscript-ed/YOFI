@@ -743,6 +743,18 @@ SELETOR DE MÊS
 
 .month-selector {
 position: absolute;
+left: -500%;
+top: -500%;
+transform: translate(-50%, -50%);
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 14px;
+margin: 2000;
+}
+
+.month-selector.active {
+position: absolute;
 left: 50%;
 top: 50%;
 transform: translate(-50%, -50%);

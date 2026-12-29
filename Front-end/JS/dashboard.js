@@ -43,6 +43,7 @@ const iaSidebar = document.querySelector(".ia-sidebar")
 const buttonSidebar = document.querySelector(".button-container")
 const mainContent = document.querySelector(".main-content");
 
+const monthSelector = document.querySelector(".month-selector")
 const resultadoMYA = document.getElementById("myaResultado");
 const MYAGIF = document.querySelector(".MYAload");
 
@@ -123,9 +124,11 @@ function atualizarTituloTopbar(titulo) {
 
 function atualizarAsideMya(acao) {
     if (acao==="remove") {
+        monthSelector.remove("active")
         iaSidebar.classList.remove("active")
         buttonSidebar.classList.remove("active")
     } else {
+        monthSelector.add("active")
         iaSidebar.classList.add("active")
         buttonSidebar.classList.add("active")
     }
@@ -552,14 +555,6 @@ if (buttonResumo) {
                                 </p>
 
                             </div>
-
-
-                            <a
-                                href="https://luiscript-ed.github.io/YOFI/Front-end/forms/form"
-                                class="section-action"
-                            >
-                                Ver todas
-                            </a>
 
                         </div>
 
@@ -3544,14 +3539,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                             </div>
 
-
-                            <a
-                                href="https://luiscript-ed.github.io/YOFI/Front-end/forms/form"
-                                class="section-action"
-                            >
-                                Ver todas
-                            </a>
-
                         </div>
 
 
@@ -5180,7 +5167,7 @@ const nomesDias = [
 ];
 
 export function atualizarMesNaTela() {
-
+if (pageAtual === "resumo") {
     if (mesAtual) {
         mesAtual.textContent =
             nomesMeses[
@@ -5191,7 +5178,8 @@ export function atualizarMesNaTela() {
     if (anoAtual) {
         anoAtual.textContent =
             anoSelecionado;
-    }
+    }    
+}
 }
 
 

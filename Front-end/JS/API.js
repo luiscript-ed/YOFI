@@ -99,7 +99,7 @@ async function apiEnviar(
     metodo,
     dadosEnviados,
     redirecionarSessaoExpirada = false
-) {
+ ) {
     const resposta = await fetch(
         `${API_URL}${endpoint}`,
         {
@@ -454,6 +454,7 @@ async function carregarTransacoes() {
                 dados?.transacoes
             )
         ) {
+            await atualizarVariavel("transacoes")
             return dados.transacoes;
         }
 
@@ -619,6 +620,23 @@ export async function inicializarDadosAPI() {
     ]);
 }
 
+async function atualizarVariavel(Var) {
+    if ("cartao" in Var) {
+        cartoesAPI = buscarCartoes()
+    } 
+    if ("conta" in Var) {
+        contasAPI = buscarContas()
+    }
+    if ("transacao" in Var) {
+        contasAPI = buscarContas();
+        cartoesAPI = buscarCartoes();
+
+        transacoesReservadasAPI = carregarTransacoesReservadas();
+        custosRecorrentesAPI = carregarCustosRecorrentes();
+        transacoesAPI = carregarTransacoes();
+    }
+}
+
 // ============================================================
 //  CARTÕES
 // ============================================================
@@ -723,6 +741,7 @@ export async function cadastrarCartoes(id, dadosCartao) {
 
             }
 
+            await atualizarVariavel("cartao")
             return true;
 
         } catch (erro) {
@@ -770,6 +789,7 @@ export async function alternarAtivo(id, dadosCartao) {
             );
 
         }
+        await atualizarVariavel("cartao")
         return true;
 
     } catch (erro) {
@@ -806,6 +826,7 @@ export async function excluirCartao(id) {
 
         }
 
+        await atualizarVariavel("cartao")
         return true;
 
     } catch (erro) {
@@ -943,6 +964,7 @@ export async function cadastrarConta(id, dadosConta) {
 
             }
 
+            await atualizarVariavel("conta")
             return true;
 
         } catch (erro) {
@@ -988,6 +1010,7 @@ export async function alternarAtivoConta(id, dadosConta){
 
         }
 
+        await atualizarVariavel("conta")
         return true;
 
     } catch (erro) {
@@ -1019,6 +1042,7 @@ export async function deletarConta(id) {
             );
         }
 
+        await atualizarVariavel("conta")
         return true;
 
     } catch (erro) {
@@ -1059,6 +1083,8 @@ export async function cadastrarTransacao(dados) {
         }
 
         await carregarTransacoes();
+        await atualizarVariavel("transacao");
+
         return resultado;
     } catch (erro) {
         console.error('Falha na requisição:', erro.message);
@@ -1094,7 +1120,7 @@ export async function cadastrarCustosRecorrentes(dados) {
     );
   }
 
-  carregarCustosRecorrentes()
+  await atualizarVariavel("transacao")
   return resultado;
 }
 
@@ -1126,7 +1152,7 @@ export async function cadastrarTransacaoReservada(dados) {
     );
   }
 
-  carregarTransacoesReservadas();
+    await atualizarVariavel("transacao")
   return resultado;
 }
 
@@ -1157,7 +1183,6 @@ export async function movimentarDinheiro(dados) {
       resultado.detail || "Erro ao movimentar dinheiro"
     );
   }
-  cartoesAPI = await buscarCartoes();
-  contasAPI = await buscarContas();
+  await atualizarVariavel("transacao")
   return resultado;
 }
