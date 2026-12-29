@@ -962,3 +962,15 @@ min-height: 230px;
 max-width: 170px;
 }
 }
+
+/* MYA — adaptação da sidebar ao tema claro */
+body.modo-claro .ia-sidebar { background: var(--bg-card); border-color: var(--border); color: var(--text-primary); }
+body.modo-claro .ia-sidebar,
+body.modo-claro .ia-sidebar p,
+body.modo-claro .ia-sidebar span,
+body.modo-claro .ia-sidebar h1,
+body.modo-claro .ia-sidebar h2,
+body.modo-claro .ia-sidebar h3 { color: var(--text-primary); }
+body.modo-claro .ia-sidebar input,
+body.modo-claro .ia-sidebar textarea,
+body.modo-claro .ia-sidebar button { border-color: var(--border); }

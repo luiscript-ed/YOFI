@@ -988,3 +988,7 @@ max-height: 70vh;
 width: min(290px, 88vw);
 }
 }
+/* Ajustes de alinhamento e identidade dos títulos */
+.topbar { justify-content: flex-start; gap: 18px; }
+.topbar-logo { color: var(--purple-light); }
+.notification-container { margin-left: auto; }

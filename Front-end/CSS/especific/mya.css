@@ -1165,3 +1165,7 @@ RESPONSIVIDADE
 .containerMya.mya-started .finance-cards {
     display: none;
 }
+
+/* Botão de envio: estado visual sem mensagem */
+.buttonMya:disabled { opacity: 0.45; cursor: not-allowed; }
+.buttonMya:not(:disabled) { opacity: 1; cursor: pointer; transition: opacity 0.2s ease, background 0.2s ease; }

@@ -683,3 +683,10 @@ repeat(3, minmax(0, 1fr));
 gap: 18px;
 margin-bottom: 28px;
 }
+/* Ajustes de tema do calendário */
+.calendar-day:hover { background: var(--bg-card); }
+.calendar-day.other-month { background: var(--bg-main); }
+body.modo-claro .calendar-day:hover { background: var(--bg-card-hover); }
+body.modo-claro .calendar-day.other-month { background: var(--bg-main); }
+body.modo-claro .calendar-day.other-month .calendar-day-number { color: var(--text-muted); }
+body.modo-claro .calendar-day { border-color: var(--border); }

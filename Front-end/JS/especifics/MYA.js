@@ -11,6 +11,7 @@ let myaPage = null;
 let chatContainer = null;
 let chatForm = null;
 let userInput = null;
+let botaoEnviarMYA = null;
 let buttonUpload = null;
 let imageInput = null;
 let imagePreview = null;
@@ -472,6 +473,7 @@ async function enviarMensagem(mensagem) {
 
     if (inputDaRequisicao) {
         inputDaRequisicao.value = "";
+        atualizarBotaoEnviarMYA();
     }
 
     const loading = criarLoading();
@@ -586,11 +588,14 @@ async function enviarMensagem(mensagem) {
                 }
             }
 
-            if (botaoEnviar) {
-                botaoEnviar.disabled = false;
-            }
+            atualizarBotaoEnviarMYA();
         }
     }
+}
+
+function atualizarBotaoEnviarMYA() {
+    if (!botaoEnviarMYA) return;
+    botaoEnviarMYA.disabled = !userInput?.value.trim() || enviandoMensagem;
 }
 
 // ============================================================
@@ -617,6 +622,7 @@ function prepararEventosChat(signal) {
     }
 
     if (userInput) {
+        userInput.addEventListener("input", atualizarBotaoEnviarMYA, { signal });
         userInput.addEventListener(
             "keydown",
             evento => {
@@ -803,6 +809,7 @@ function inicializarPrompts(signal) {
             }
 
             userInput.value = prompt;
+            atualizarBotaoEnviarMYA();
             userInput.focus();
             userInput.setSelectionRange(
                 userInput.value.length,
@@ -890,6 +897,7 @@ export async function iniciarMYA() {
     chatContainer = pagina.querySelector("#chatContainer");
     chatForm = pagina.querySelector("#chatForm");
     userInput = pagina.querySelector("#userInput");
+    botaoEnviarMYA = pagina.querySelector(".buttonMya");
     buttonUpload = pagina.querySelector(".buttonUpload");
     imageInput = pagina.querySelector("#imageInput");
     imagePreview = pagina.querySelector("#imagePreview");
@@ -924,6 +932,7 @@ export async function iniciarMYA() {
     );
 
     prepararEventosChat(signal);
+    atualizarBotaoEnviarMYA();
     inicializarReconhecimentoVoz(signal);
     inicializarPrompts(signal);
 
