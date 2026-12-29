@@ -259,7 +259,7 @@ function criarLoading() {
 
     loading.innerHTML = `
         <img
-            src="../Imagens-Audios/MYA.png"
+            src="./Imagens-Audios/MYA.png"
             alt="MYA"
             class="mya-loading-logo"
         >
