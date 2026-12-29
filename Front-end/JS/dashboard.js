@@ -2832,8 +2832,10 @@ if (buttonMYA) {
 
                     </div>`
 
-            await import("./especifics/MYA.js");
-        }
+            const { iniciarMYA } =
+                await import("./especifics/MYA.js");
+
+            await iniciarMYA(); }
     })
 };
 
