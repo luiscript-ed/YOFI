@@ -124,11 +124,11 @@ function atualizarTituloTopbar(titulo) {
 
 function atualizarAsideMya(acao) {
     if (acao==="remove") {
-        monthSelector.remove("active")
+        monthSelector.classList.remove("active")
         iaSidebar.classList.remove("active")
         buttonSidebar.classList.remove("active")
     } else {
-        monthSelector.add("active")
+        monthSelector.classList.add("active")
         iaSidebar.classList.add("active")
         buttonSidebar.classList.add("active")
     }

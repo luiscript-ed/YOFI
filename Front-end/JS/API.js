@@ -621,13 +621,13 @@ export async function inicializarDadosAPI() {
 }
 
 async function atualizarVariavel(Var) {
-    if ("cartao" in Var) {
+    if ("cartao" === Var) {
         cartoesAPI = buscarCartoes()
     } 
-    if ("conta" in Var) {
+    if ("conta" === Var) {
         contasAPI = buscarContas()
     }
-    if ("transacao" in Var) {
+    if ("transacao" === Var) {
         contasAPI = buscarContas();
         cartoesAPI = buscarCartoes();
 
