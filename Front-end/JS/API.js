@@ -168,6 +168,130 @@ export async function carregarDashboard(mesSelecionado, anoSelecionado) {
 }
 
 // ============================================================
+// MYA
+// ============================================================
+
+function normalizarDadosFinanceirosMYA(dados) {
+    const resumo = dados?.resumo || {};
+    const economia = dados?.economia || {};
+
+    return {
+        resumo: {
+            saldo: Number(resumo.saldo) || 0,
+            ganhos: Number(resumo.ganhos) || 0,
+            gastos: Number(resumo.gastos) || 0
+        },
+        economia: {
+            receitas: Number(economia.receitas) || 0,
+            despesas: Number(economia.despesas) || 0,
+            valorEconomizado: Math.max(
+                0,
+                Number(economia.valor_economizado) || 0
+            ),
+            taxa: Math.max(
+                0,
+                Math.min(100, Number(economia.taxa) || 0)
+            )
+        },
+        ultimasTransacoes: Array.isArray(dados?.ultimas_transacoes)
+            ? dados.ultimas_transacoes
+            : [],
+        categorias: Array.isArray(dados?.categorias)
+            ? dados.categorias
+            : [],
+        evolucao: Array.isArray(dados?.evolucao)
+            ? dados.evolucao
+            : [],
+        contas: Array.isArray(dados?.contas)
+            ? dados.contas
+            : [],
+        cartoes: Array.isArray(dados?.cartoes)
+            ? dados.cartoes
+            : []
+    };
+}
+
+export async function carregarContextoFinanceiroMYA() {
+    const agora = new Date();
+    const anoAtual = agora.getFullYear();
+    const mesAtual = agora.getMonth();
+
+    const mesAnterior = (mesAtual + 11) % 12;
+    const anoAnterior = mesAtual === 0
+        ? anoAtual - 1
+        : anoAtual;
+
+    const [dadosMesAnterior, dadosMesAtual] = await Promise.all([
+        carregarDashboard(mesAnterior, anoAnterior),
+        carregarDashboard(mesAtual, anoAtual)
+    ]);
+
+    return {
+        mes_anterior: normalizarDadosFinanceirosMYA(dadosMesAnterior),
+        mes_atual: normalizarDadosFinanceirosMYA(dadosMesAtual)
+    };
+}
+
+export async function enviarMensagemMYA(formData, signal) {
+    const resposta = await fetch(
+        API_URL + "/mya",
+        {
+            method: "POST",
+            credentials: "include",
+            signal,
+            body: formData
+        }
+    );
+
+    if (resposta.status === 401) {
+        window.setTimeout(() => {
+            window.location.href = AUTH_URL;
+        }, 1200);
+
+        const erro = new Error(
+            "Sua sessão expirou. Faça login novamente."
+        );
+        erro.status = 401;
+        throw erro;
+    }
+
+    if (resposta.status === 429) {
+        const erro = new Error(
+            "A MYA está sobrecarregada. Tente novamente mais tarde."
+        );
+        erro.status = 429;
+        throw erro;
+    }
+
+    let dados;
+
+    try {
+        dados = await obterJSON(resposta);
+    } catch {
+        throw new Error(
+            "O servidor retornou uma resposta inválida."
+        );
+    }
+
+    if (!resposta.ok) {
+        const erro = new Error(
+            dados?.detail ||
+            ("Erro " + resposta.status + " ao conversar com a MYA.")
+        );
+        erro.status = resposta.status;
+        throw erro;
+    }
+
+    if (!dados || typeof dados.resposta !== "string") {
+        throw new Error(
+            "A MYA não retornou uma resposta válida."
+        );
+    }
+
+    return dados;
+}
+
+// ============================================================
 // OBJETIVOS
 // ============================================================
 

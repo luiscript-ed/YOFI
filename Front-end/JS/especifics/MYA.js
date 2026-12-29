@@ -1,1024 +1,160 @@
+import {
+    carregarContextoFinanceiroMYA,
+    enviarMensagemMYA
+} from "../API.js";
+
 // ============================================================
-// ELEMENTOS
+// ESTADO E ELEMENTOS DA MYA
 // ============================================================
 
-const chatContainer =
-    document.getElementById("chatContainer");
+let myaPage = null;
+let chatContainer = null;
+let chatForm = null;
+let userInput = null;
+let buttonUpload = null;
+let imageInput = null;
+let imagePreview = null;
+let imagePreviewImg = null;
+let imagePreviewName = null;
+let removeImageBtn = null;
+let imageAudio = null;
+let buttonAudio = null;
 
-const myaPage =
-    document.getElementById("myaPage");
-
-const chatForm =
-    document.getElementById("chatForm");
-
-const userInput =
-    document.getElementById("userInput");
-
-const buttonUpload =
-    document.querySelector(".buttonUpload");
-
-const imageInput =
-    document.getElementById("imageInput");
-
-const imagePreview =
-    document.getElementById("imagePreview");
-
-const imagePreviewImg =
-    document.getElementById("imagePreviewImg");
-
-const imagePreviewName =
-    document.getElementById("imagePreviewName");
-
-const removeImageBtn =
-    document.getElementById("removeImageBtn");
-    
 let imagemSelecionada = null;
-
-// ============================================================
-// ESTADO
-// ============================================================
-
+let urlImagemPreview = null;
 let enviandoMensagem = false;
-
 let controllerAtual = null;
+let reconhecimentoVoz = null;
+let eventosMYA = null;
+let observadorMYA = null;
+let paginaInicializada = null;
+let animationFrameMYA = null;
+let loadingAtual = null;
+let sessaoMYA = 0;
 
+const mensagemErroMYAcansada =
+    "A MYA está temporariamente com alta demanda. Aguarde alguns segundos e tente novamente.";
+
+function criarDadosFinanceirosVazios() {
+    return {
+        resumo: {
+            saldo: 0,
+            ganhos: 0,
+            gastos: 0
+        },
+        economia: {
+            receitas: 0,
+            despesas: 0,
+            valorEconomizado: 0,
+            taxa: 0
+        },
+        ultimasTransacoes: [],
+        categorias: [],
+        evolucao: [],
+        contas: [],
+        cartoes: []
+    };
+}
+
+let dadosFinanceirosAnteriores = criarDadosFinanceirosVazios();
+let dadosFinanceirosAtuais = criarDadosFinanceirosVazios();
 
 // ============================================================
-// SIDEBAR
+// CICLO DE VIDA
 // ============================================================
 
-function atualizarEstadoMenu() {
+function limparInicializacaoMYA() {
+    sessaoMYA++;
 
-    if (!sidebar || !menuBtn) {
+    if (observadorMYA) {
+        observadorMYA.disconnect();
+        observadorMYA = null;
+    }
+
+    if (eventosMYA) {
+        eventosMYA.abort();
+        eventosMYA = null;
+    }
+
+    if (controllerAtual) {
+        controllerAtual.abort();
+        controllerAtual = null;
+    }
+
+    if (reconhecimentoVoz) {
+        try {
+            reconhecimentoVoz.abort();
+        } catch (erro) {
+            console.warn(
+                "Não foi possível encerrar o reconhecimento de voz:",
+                erro
+            );
+        }
+
+        reconhecimentoVoz = null;
+    }
+
+    if (animationFrameMYA !== null) {
+        cancelAnimationFrame(animationFrameMYA);
+        animationFrameMYA = null;
+    }
+
+    if (loadingAtual) {
+        if (typeof loadingAtual.pararAnimacao === "function") {
+            loadingAtual.pararAnimacao();
+        }
+
+        loadingAtual.remove();
+        loadingAtual = null;
+    }
+
+    if (urlImagemPreview) {
+        URL.revokeObjectURL(urlImagemPreview);
+        urlImagemPreview = null;
+    }
+
+    imagemSelecionada = null;
+    enviandoMensagem = false;
+    paginaInicializada = null;
+
+    myaPage = null;
+    chatContainer = null;
+    chatForm = null;
+    userInput = null;
+    buttonUpload = null;
+    imageInput = null;
+    imagePreview = null;
+    imagePreviewImg = null;
+    imagePreviewName = null;
+    removeImageBtn = null;
+    imageAudio = null;
+    buttonAudio = null;
+
+    dadosFinanceirosAnteriores = criarDadosFinanceirosVazios();
+    dadosFinanceirosAtuais = criarDadosFinanceirosVazios();
+}
+
+function observarRemocaoMYA(pagina) {
+    const pai = pagina.parentElement;
+
+    if (!pai || typeof MutationObserver === "undefined") {
         return;
     }
 
-    const aberta =
-        window.innerWidth <= 800
-            ? sidebar.classList.contains("open")
-            : !sidebar.classList.contains("closed");
-
-    menuBtn.setAttribute(
-        "aria-expanded",
-        String(aberta)
-    );
-
-}
-
-
-function alternarSidebar() {
-
-    if (!sidebar || !app) {
-        return;
-    }
-
-    if (window.innerWidth <= 800) {
-
-        sidebar.classList.toggle("open");
-
-    } else {
-
-        sidebar.classList.toggle("closed");
-
-        app.classList.toggle(
-            "sidebar-closed"
-        );
-
-    }
-
-    atualizarEstadoMenu();
-
-}
-
-
-if (menuBtn) {
-
-    menuBtn.addEventListener(
-        "click",
-        alternarSidebar
-    );
-
-}
-
-
-document
-    .querySelectorAll(".sidebar-link")
-    .forEach(link => {
-
-        link.addEventListener(
-            "click",
-            () => {
-
-                if (
-                    window.innerWidth <= 800
-                ) {
-
-                    sidebar.classList.remove(
-                        "open"
-                    );
-
-                    atualizarEstadoMenu();
-
-                }
-
-            }
-        );
-
+    observadorMYA = new MutationObserver(() => {
+        if (
+            paginaInicializada === pagina &&
+            !pagina.isConnected
+        ) {
+            limparInicializacaoMYA();
+        }
     });
 
-
-    window.addEventListener(
-        "resize",
-        () => {
-
-            if (
-                window.innerWidth > 800
-            ) {
-
-                sidebar.classList.remove(
-                    "open"
-                );
-
-            }
-
-            atualizarEstadoMenu();
-
-        }
-);
-
-// ============================================================ 
-// APIget
-// ============================================================
-async function obterJSON(resposta) {
-    const texto = await resposta.text();
-
-    if (!texto) {
-        return null;
-    }
-
-    try {
-        return JSON.parse(texto);
-    } catch {
-        return texto;
-    }
-}
-
-async function apiGet(endpoint) {
-    const resposta = await fetch(
-        `${API_URL}${endpoint}`,
-        {
-            method: "GET",
-            credentials: "include",
-            headers: {
-                "Accept": "application/json"
-            }
-        }
-    );
-
-    let dados = null;
-
-    try {
-        dados = await resposta.json();
-
-        console.log(
-            "Resposta completa da API MYA:",
-            dados
-        );
-
-    } catch {
-        throw new Error(
-            "O servidor retornou uma resposta inválida."
-        );
-    }
-
-
-
-        return {
-            resposta,
-            dados
-        };
-    }
-
-// ============================================================
-// USUÁRIO
-// ============================================================
-
-async function verificarLogin() {
-    try {
-        const { resposta, dados } =
-            await apiGet("/me");
-
-        if (!resposta.ok) {
-            console.warn(
-                "Usuário não autenticado:",
-                resposta.status,
-                dados
-            );
-
-            return false;
-        }
-
-        usuario = dados;
-        usuarioId = usuario.usuario_id;
-
-        if (!usuarioId) {
-            console.error(
-                "O endpoint /me não retornou usuario_id."
-            );
-
-            return false;
-        }
-
-        console.log(
-            "Usuário autenticado:",
-            usuario
-        );
-
-        console.log(
-            "ID do usuário:",
-            usuarioId
-        );
-
-        if (usuarioNome) {
-            usuarioNome.textContent =
-                usuario.nome || "Usuário";
-        }
-
-        if (usuarioEmail) {
-            usuarioEmail.textContent =
-                usuario.email || "";
-        }
-
-        if (usuarioImagem) {
-            if (usuario.imagem) {
-                usuarioImagem.src = usuario.imagem;
-                usuarioImagem.alt = usuario.nome || "Foto do usuário";
-            } else {
-                usuarioImagem.src = "../Imagens-Audios/404/usuarioGenerico.png";
-                usuarioImagem.alt = "Usuário";
-            }
-        }
-
-        return true;
-
-    } catch (erro) {
-        console.error(
-            "Erro ao verificar autenticação:",
-            erro
-        );
-
-        return false;
-    }
-}
-
-// ============================================================
-// NOTIFICAÇÕES
-// ============================================================
-
-function escaparHTML(valor) {
-
-    const elemento =
-        document.createElement("div");
-
-    elemento.textContent =
-        valor ?? "";
-
-    return elemento.innerHTML;
-
-}
-
-
-async function carregarNotificacoes() {
-
-    if (!notificationList) {
-        return;
-    }
-
-
-    notificationList.innerHTML = `
-        <div class="notification-empty">
-            Carregando...
-        </div>
-    `;
-
-
-    try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/notificacoes`,
-                {
-                    method: "GET",
-                    credentials: "include"
-                }
-            );
-
-
-        if (
-            resposta.status === 401
-        ) {
-
-            window.location.href =
-                AUTH_PAGE;
-
-            return;
-
-        }
-
-
-        if (!resposta.ok) {
-
-            throw new Error(
-                "Não foi possível carregar as notificações."
-            );
-
-        }
-
-
-        const notificacoes =
-            await resposta.json();
-
-
-        if (
-            !Array.isArray(notificacoes) ||
-            notificacoes.length === 0
-        ) {
-
-            notificationList.innerHTML = `
-                <div class="notification-empty">
-                    Nenhuma notificação.
-                </div>
-            `;
-
-            notificationCount.textContent =
-                "0";
-
-            return;
-
-        }
-
-
-        notificationList.innerHTML =
-            notificacoes.map(
-                notificacao => `
-
-                    <div class="notification-item">
-
-                        <strong>
-                            ${escaparHTML(
-                                notificacao.titulo
-                            )}
-                        </strong>
-
-                        <p>
-                            ${escaparHTML(
-                                notificacao.mensagem
-                            )}
-                        </p>
-
-                        <button
-                            type="button"
-                            data-notificacao-id="${notificacao.id}"
-                            class="notification-read-btn"
-                        >
-                            Marcar como lida
-                        </button>
-
-                    </div>
-
-                `
-            ).join("");
-
-
-        notificationCount.textContent =
-            notificacoes.length;
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao carregar notificações:",
-            erro
-        );
-
-        notificationList.innerHTML = `
-            <div class="notification-empty">
-                Erro ao carregar notificações.
-            </div>
-        `;
-
-    }
-
-}
-
-
-async function deletarNotificacao(id) {
-
-    try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/notificacoes/${id}`,
-                {
-                    method: "DELETE",
-                    credentials: "include"
-                }
-            );
-
-
-        if (
-            resposta.status === 401
-        ) {
-
-            window.location.href =
-                AUTH_PAGE;
-
-            return;
-
-        }
-
-
-        if (!resposta.ok) {
-
-            throw new Error(
-                "Não foi possível remover a notificação."
-            );
-
-        }
-
-
-        await carregarNotificacoes();
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao excluir notificação:",
-            erro
-        );
-
-    }
-
-}
-
-
-if (notificationBtn) {
-
-    notificationBtn.addEventListener(
-        "click",
-        async evento => {
-
-            evento.stopPropagation();
-
-            notificationPanel.classList.toggle(
-                "hidden"
-            );
-
-
-            if (
-                !notificationPanel.classList.contains(
-                    "hidden"
-                )
-            ) {
-
-                await carregarNotificacoes();
-
-            }
-
-        }
-    );
-
-}
-
-
-if (notificationList) {
-
-    notificationList.addEventListener(
-        "click",
-        async evento => {
-
-            const botao =
-                evento.target.closest(
-                    ".notification-read-btn"
-                );
-
-            if (!botao) {
-                return;
-            }
-
-
-            const id =
-                botao.dataset.notificacaoId;
-
-
-            await deletarNotificacao(id);
-
-        }
-    );
-
-}
-
-
-document.addEventListener(
-    "click",
-    evento => {
-
-        if (
-            notificationPanel &&
-            notificationBtn &&
-            !notificationPanel.contains(
-                evento.target
-            ) &&
-            !notificationBtn.contains(
-                evento.target
-            )
-        ) {
-
-            notificationPanel.classList.add(
-                "hidden"
-            );
-
-        }
-
-    }
-);
-
-// ============================================================
-// PEGAR DADOS
-// ============================================================
-
-const dataAtual = new Date();
-
-const anoAtual = dataAtual.getFullYear();
-const mesAtual = dataAtual.getMonth() + 1;
-
-const mesAnterior =
-    mesAtual === 1
-        ? 12
-        : mesAtual - 1;
-
-const anoAnterior =
-    mesAtual === 1
-        ? anoAtual - 1
-        : anoAtual;
-
-
-// ============================================================
-// DADOS FINANCEIROS DO USUÁRIO
-// ============================================================
-
-let dadosFinanceirosAnteriores = {
-
-    resumo: {
-        saldo: 0,
-        ganhos: 0,
-        gastos: 0
-    },
-
-    economia: {
-        receitas: 0,
-        despesas: 0,
-        valorEconomizado: 0,
-        taxa: 0
-    },
-
-    ultimasTransacoes: [],
-
-    categorias: [],
-
-    evolucao: [],
-
-    contas: [],
-
-    cartoes: []
-};
-
-let dadosFinanceirosAtuais = {
-
-    resumo: {
-        saldo: 0,
-        ganhos: 0,
-        gastos: 0
-    },
-
-    economia: {
-        receitas: 0,
-        despesas: 0,
-        valorEconomizado: 0,
-        taxa: 0
-    },
-
-    ultimasTransacoes: [],
-
-    categorias: [],
-
-    evolucao: [],
-
-    contas: [],
-
-    cartoes: []
-};
-// ============================================================
-// CARREGAR DASHBOARD
-// ============================================================
-
-async function carregarDashboardAnterior() {
-
-    try {
-
-        const { resposta, dados } =
-            await apiGet(
-                `/dashboard?mes=${mesAnterior}&ano=${anoAnterior}`
-            );
-
-
-        if (!resposta.ok) {
-
-            console.error(
-                "Erro no dashboard:",
-                resposta.status,
-                dados
-            );
-
-            dadosFinanceirosAnteriores = {
-                resumo: {
-                    saldo: 0,
-                    ganhos: 0,
-                    gastos: 0
-                },
-
-                economia: {
-                    receitas: 0,
-                    despesas: 0,
-                    valorEconomizado: 0,
-                    taxa: 0
-                },
-
-                ultimasTransacoes: [],
-                categorias: [],
-                evolucao: [],
-                contas: [],
-                cartoes: []
-            };
-
-            return null;
-        }
-
-        organizarDadosFinanceirosAnterior(dados);
-
-        return dados;
-
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao carregar dashboard:",
-            erro
-        );
-
-        return null;
-    }
-}
-
-
-// ============================================================
-// ORGANIZAR DADOS FINANCEIROS
-// ============================================================
-
-function organizarDadosFinanceirosAnterior(dados) {
-
-    const resumo =
-        dados?.resumo || {};
-
-    const economia =
-        dados?.economia || {};
-
-
-    dadosFinanceirosAnteriores = {
-
-        // ----------------------------------------------------
-        // RESUMO
-        // ----------------------------------------------------
-
-        resumo: {
-
-            saldo:
-                Number(
-                    resumo.saldo
-                ) || 0,
-
-            ganhos:
-                Number(
-                    resumo.ganhos
-                ) || 0,
-
-            gastos:
-                Number(
-                    resumo.gastos
-                ) || 0
-        },
-
-
-        // ----------------------------------------------------
-        // ECONOMIA
-        // ----------------------------------------------------
-
-        economia: {
-
-            receitas:
-                Number(
-                    economia.receitas
-                ) || 0,
-
-            despesas:
-                Number(
-                    economia.despesas
-                ) || 0,
-
-            valorEconomizado:
-                Math.max(
-                    0,
-                    Number(
-                        economia.valor_economizado
-                    ) || 0
-                ),
-
-            taxa:
-                Math.max(
-                    0,
-                    Math.min(
-                        100,
-                        Number(
-                            economia.taxa
-                        ) || 0
-                    )
-                )
-        },
-
-
-        // ----------------------------------------------------
-        // TRANSAÇÕES
-        // ----------------------------------------------------
-
-        ultimasTransacoes:
-            Array.isArray(
-                dados?.ultimas_transacoes
-            )
-                ? dados.ultimas_transacoes
-                : [],
-
-
-        // ----------------------------------------------------
-        // CATEGORIAS
-        // ----------------------------------------------------
-
-        categorias:
-            Array.isArray(
-                dados?.categorias
-            )
-                ? dados.categorias
-                : [],
-
-
-        // ----------------------------------------------------
-        // EVOLUÇÃO
-        // ----------------------------------------------------
-
-        evolucao:
-            Array.isArray(
-                dados?.evolucao
-            )
-                ? dados.evolucao
-                : [],
-
-
-        // ----------------------------------------------------
-        // CONTAS
-        // ----------------------------------------------------
-
-        contas:
-            Array.isArray(
-                dados?.contas
-            )
-                ? dados.contas
-                : [],
-
-
-        // ----------------------------------------------------
-        // CARTÕES
-        // ----------------------------------------------------
-
-        cartoes:
-            Array.isArray(
-                dados?.cartoes
-            )
-                ? dados.cartoes
-                : []
-    };
-
-
-    console.log(
-        "Dados financeiros Anteriores:",
-        dadosFinanceirosAnteriores
-    );
-}
-
-async function carregarDashboardAtual() {
-
-    try {
-
-        const { resposta, dados } =
-            await apiGet(
-                `/dashboard?mes=${mesAtual}&ano=${anoAtual}`
-            );
-
-
-        if (!resposta.ok) {
-
-            console.error(
-                "Erro no dashboard:",
-                resposta.status,
-                dados
-            );
-
-            dadosFinanceirosAtuais = {
-                resumo: {
-                    saldo: 0,
-                    ganhos: 0,
-                    gastos: 0
-                },
-
-                economia: {
-                    receitas: 0,
-                    despesas: 0,
-                    valorEconomizado: 0,
-                    taxa: 0
-                },
-
-                ultimasTransacoes: [],
-                categorias: [],
-                evolucao: [],
-                contas: [],
-                cartoes: []
-            };
-
-            return null;
-        }
-
-        organizarDadosFinanceirosAtual(dados);
-
-        return dados;
-
-    } catch (erro) {
-
-        console.error(
-            "Erro ao carregar dashboard:",
-            erro
-        );
-
-        return null;
-    }
-}
-
-
-// ============================================================
-// ORGANIZAR DADOS FINANCEIROS
-// ============================================================
-
-function organizarDadosFinanceirosAtual(dados) {
-
-    const resumo =
-        dados?.resumo || {};
-
-    const economia =
-        dados?.economia || {};
-
-
-    dadosFinanceirosAtuais = {
-
-        // ----------------------------------------------------
-        // RESUMO
-        // ----------------------------------------------------
-
-        resumo: {
-
-            saldo:
-                Number(
-                    resumo.saldo
-                ) || 0,
-
-            ganhos:
-                Number(
-                    resumo.ganhos
-                ) || 0,
-
-            gastos:
-                Number(
-                    resumo.gastos
-                ) || 0
-        },
-
-
-        // ----------------------------------------------------
-        // ECONOMIA
-        // ----------------------------------------------------
-
-        economia: {
-
-            receitas:
-                Number(
-                    economia.receitas
-                ) || 0,
-
-            despesas:
-                Number(
-                    economia.despesas
-                ) || 0,
-
-            valorEconomizado:
-                Math.max(
-                    0,
-                    Number(
-                        economia.valor_economizado
-                    ) || 0
-                ),
-
-            taxa:
-                Math.max(
-                    0,
-                    Math.min(
-                        100,
-                        Number(
-                            economia.taxa
-                        ) || 0
-                    )
-                )
-        },
-
-
-        // ----------------------------------------------------
-        // TRANSAÇÕES
-        // ----------------------------------------------------
-
-        ultimasTransacoes:
-            Array.isArray(
-                dados?.ultimas_transacoes
-            )
-                ? dados.ultimas_transacoes
-                : [],
-
-
-        // ----------------------------------------------------
-        // CATEGORIAS
-        // ----------------------------------------------------
-
-        categorias:
-            Array.isArray(
-                dados?.categorias
-            )
-                ? dados.categorias
-                : [],
-
-
-        // ----------------------------------------------------
-        // EVOLUÇÃO
-        // ----------------------------------------------------
-
-        evolucao:
-            Array.isArray(
-                dados?.evolucao
-            )
-                ? dados.evolucao
-                : [],
-
-
-        // ----------------------------------------------------
-        // CONTAS
-        // ----------------------------------------------------
-
-        contas:
-            Array.isArray(
-                dados?.contas
-            )
-                ? dados.contas
-                : [],
-
-
-        // ----------------------------------------------------
-        // CARTÕES
-        // ----------------------------------------------------
-
-        cartoes:
-            Array.isArray(
-                dados?.cartoes
-            )
-                ? dados.cartoes
-                : []
-    };
-
-
-    console.log(
-        "Dados financeiros Atuais",
-        dadosFinanceirosAtuais
-    );
+    // Observa apenas os filhos diretos do contêiner da SPA.
+    // Alterações dentro do chat não disparam a limpeza.
+    observadorMYA.observe(pai, {
+        childList: true
+    });
 }
 
 // ============================================================
@@ -1166,217 +302,189 @@ function criarLoading() {
     return loading;
 }
 
+
+
 // ============================================================
 // RECONHECIMENTO DE VOZ
 // ============================================================
 
-window.SpeechRecognition =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
+function inicializarReconhecimentoVoz(signal) {
+    const SpeechRecognitionAPI =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
 
-    if (!window.SpeechRecognition) {
-
+    if (!SpeechRecognitionAPI) {
         console.warn(
             "Seu navegador não suporta reconhecimento de voz."
         );
+        return;
+    }
 
-    } else {
+    if (!buttonAudio) {
+        console.error(
+            'Elemento "#buttonAudo" não encontrado.'
+        );
+        return;
+    }
 
-        const recognition =
-            new window.SpeechRecognition();
-        const imageAudio =
-            document.getElementById("imageAudio")
+    const recognition = new SpeechRecognitionAPI();
+    reconhecimentoVoz = recognition;
 
-        recognition.lang = "pt-BR";
+    recognition.lang = "pt-BR";
+    recognition.interimResults = false;
+    recognition.continuous = false;
 
-        // Não envia resultados parciais
-        recognition.interimResults = false;
+    let reconhecendo = false;
 
-        // Para depois de reconhecer a frase
-        recognition.continuous = false;
+    buttonAudio.addEventListener(
+        "click",
+        () => {
+            if (reconhecendo) {
+                return;
+            }
 
-        const btnIniciar =
-            document.getElementById("buttonAudo");
+            try {
+                if (imageAudio) {
+                    imageAudio.src =
+                        "../Imagens-Audios/homepage/carregandoAudio.gif";
+                }
 
-        if (!btnIniciar) {
+                recognition.start();
+                reconhecendo = true;
+                buttonAudio.classList.add("gravando");
+
+                console.log(
+                    "Reconhecimento de voz iniciado."
+                );
+            } catch (erro) {
+                console.error(
+                    "Erro ao iniciar reconhecimento de voz:",
+                    erro
+                );
+            }
+        },
+        { signal }
+    );
+
+    recognition.addEventListener(
+        "result",
+        evento => {
+            const transcricao = Array.from(evento.results)
+                .map(result => result[0])
+                .map(result => result.transcript)
+                .join("")
+                .trim();
+
+            if (!transcricao || !userInput) {
+                return;
+            }
+
+            userInput.value = transcricao;
+            userInput.focus();
+        }
+    );
+
+    recognition.addEventListener(
+        "error",
+        evento => {
+            if (imageAudio) {
+                imageAudio.src =
+                    "../Imagens-Audios/homepage/microfone.png";
+            }
 
             console.error(
-                'Elemento "#buttonAudo" não encontrado.'
+                "Erro no reconhecimento de voz:",
+                evento.error
             );
 
-        } else {
-
-            let reconhecendo = false;
-
-            btnIniciar.addEventListener(
-                "click",
-                () => {
-
-                    if (reconhecendo) {
-                        return;
-                    }
-
-                    try {
-                        imageAudio.src = "../Imagens-Audios/homepage/carregandoAudio.gif"
-
-                        recognition.start();
-
-                        reconhecendo = true;
-
-                        btnIniciar.classList.add(
-                            "gravando"
-                        );
-
-                        console.log(
-                            "Reconhecimento de voz iniciado."
-                        );
-
-                    } catch (erro) {
-
-                        console.error(
-                            "Erro ao iniciar reconhecimento de voz:",
-                            erro
-                        );
-
-                    }
-
-                }
-            );
-
-            recognition.addEventListener("result", evento => {
-
-                const transcricao = Array.from(evento.results)
-                    .map(result => result[0])
-                    .map(result => result.transcript)
-                    .join("")
-                    .trim();
-
-                if (!transcricao || !userInput) {
-                    return;
-                }
-
-                userInput.value = transcricao;
-
-                userInput.focus();
-
-            });
-
-
-            recognition.addEventListener(
-                "error",
-                evento => {
-                    imageAudio.src = "../Imagens-Audios/homepage/microfone.png"
-                    
-                    console.error(
-                        "Erro no reconhecimento de voz:",
-                        evento.error
-                    );
-
-                    reconhecendo = false;
-
-                    btnIniciar.classList.remove(
-                        "gravando"
-                    );
-
-                }
-            );
-
-            recognition.addEventListener(
-                "end",
-                () => {
-                    imageAudio.src = "../Imagens-Audios/homepage/microfone.png"
-
-                    reconhecendo = false;
-
-                    btnIniciar.classList.remove(
-                        "gravando"
-                    );
-
-                    console.log(
-                        "Reconhecimento de voz encerrado."
-                    );
-
-                }
-            );
-
+            reconhecendo = false;
+            buttonAudio.classList.remove("gravando");
         }
+    );
+
+    recognition.addEventListener(
+        "end",
+        () => {
+            if (imageAudio) {
+                imageAudio.src =
+                    "../Imagens-Audios/homepage/microfone.png";
+            }
+
+            reconhecendo = false;
+            buttonAudio.classList.remove("gravando");
+
+            console.log(
+                "Reconhecimento de voz encerrado."
+            );
+        }
+    );
 }
 
 // ============================================================
 // ENVIAR MENSAGEM PARA A MYA
 // ============================================================
 
-mensagemErroMYAcansada = " A MYA está temporariamente com alta demanda. Aguarde alguns segundos e tente novamente. "
-
 async function enviarMensagem(mensagem) {
-
     if (
         enviandoMensagem ||
-        !mensagem
+        !mensagem ||
+        !chatContainer
     ) {
         return;
     }
 
     enviandoMensagem = true;
 
+    const sessaoDaRequisicao = sessaoMYA;
+    const inputDaRequisicao = userInput;
+    const formDaRequisicao = chatForm;
+    const inputImagemDaRequisicao = imageInput;
+    const previewDaRequisicao = imagePreview;
+    const previewImagemDaRequisicao = imagePreviewImg;
+    const imagemAtual = imagemSelecionada || null;
+
     if (myaPage) {
         myaPage.classList.add("mya-started");
     }
 
-    if (userInput) {
-        userInput.disabled = true;
+    if (inputDaRequisicao) {
+        inputDaRequisicao.disabled = true;
     }
 
     const botaoEnviar =
-        chatForm?.querySelector(
-            ".buttonMya"
-        );
+        formDaRequisicao?.querySelector(".buttonMya");
 
     if (botaoEnviar) {
         botaoEnviar.disabled = true;
     }
 
-    const imagemAtual =
-        imagemSelecionada || null;
-
     if (imagemAtual) {
-
         adicionarMensagem(
-            `${mensagem}\n📎 ${imagemAtual.name}`,
+            mensagem + "\n📎 " + imagemAtual.name,
             "user"
         );
-
     } else {
-
         adicionarMensagem(
             mensagem,
             "user"
         );
-
     }
 
-    if (userInput) {
-        userInput.value = "";
+    if (inputDaRequisicao) {
+        inputDaRequisicao.value = "";
     }
 
-    const loading =
-        criarLoading();
-
-    controllerAtual =
-        new AbortController();
+    const loading = criarLoading();
+    loadingAtual = loading;
+    controllerAtual = new AbortController();
 
     try {
-
         const contextoFinanceiro = {
-            mes_anterior:
-                dadosFinanceirosAnteriores,
-
-            mes_atual:
-                dadosFinanceirosAtuais
+            mes_anterior: dadosFinanceirosAnteriores,
+            mes_atual: dadosFinanceirosAtuais
         };
 
-        const formData =
-            new FormData();
+        const formData = new FormData();
 
         formData.append(
             "pergunta",
@@ -1385,85 +493,23 @@ async function enviarMensagem(mensagem) {
 
         formData.append(
             "contexto_financeiro",
-            JSON.stringify(
-                contextoFinanceiro
-            )
+            JSON.stringify(contextoFinanceiro)
         );
 
         if (imagemAtual) {
-
             formData.append(
                 "imagem",
                 imagemAtual
             );
-
         }
 
-        const resposta =
-            await fetch(
-                `${API_URL}/mya`,
-                {
-                    method: "POST",
+        const dados = await enviarMensagemMYA(
+            formData,
+            controllerAtual.signal
+        );
 
-                    credentials:
-                        "include",
-
-                    signal:
-                        controllerAtual.signal,
-
-                    body:
-                        formData
-                }
-            );
-
-        if (resposta.status === 401) {
-            throw new Error(
-                "Sua sessão expirou. Faça login novamente."
-            );};
-
-        if (resposta.status === 429) {
-            adicionarMensagem(
-                mensagemErroMYAcansada,
-                "error"
-            );
-
-            throw new Error(
-                "A MYA está sobrecarregada. Tente novamente mais tarde."
-            );};
-
-        let dados = null;
-
-        try {
-
-            dados =
-                await resposta.json();
-
-        } catch {
-
-            throw new Error(
-                "O servidor retornou uma resposta inválida."
-            );
-
-        }
-
-        if (!resposta.ok) {
-
-            throw new Error(
-                dados?.detail ||
-                `Erro ${resposta.status} ao conversar com a MYA.`
-            );
-
-        }
-
-        if (
-            !dados ||
-            typeof dados.resposta !== "string"
-        ) {
-
-            throw new Error(
-                "A MYA não retornou uma resposta válida."
-            );
-
+        if (sessaoDaRequisicao !== sessaoMYA) {
+            return;
         }
 
         adicionarMensagem(
@@ -1473,33 +519,29 @@ async function enviarMensagem(mensagem) {
 
         imagemSelecionada = null;
 
-
-        if (imageInput) {
-            imageInput.value = "";
+        if (inputImagemDaRequisicao) {
+            inputImagemDaRequisicao.value = "";
         }
 
-        if (imagePreviewImg) {
-            URL.revokeObjectURL(
-            imagePreviewImg.src
-        );
-
-        imagePreviewImg.src = "";
+        if (urlImagemPreview) {
+            URL.revokeObjectURL(urlImagemPreview);
+            urlImagemPreview = null;
         }
 
-        if (imagePreview) {
-            imagePreview.classList.add(
-            "hidden"
-            );
+        if (previewImagemDaRequisicao) {
+            previewImagemDaRequisicao.src = "";
+        }
+
+        if (previewDaRequisicao) {
+            previewDaRequisicao.classList.add("hidden");
         }
 
     } catch (erro) {
-
         if (
-            erro.name === "AbortError"
+            erro.name === "AbortError" ||
+            sessaoDaRequisicao !== sessaoMYA
         ) {
-
             return;
-
         }
 
         console.error(
@@ -1507,394 +549,409 @@ async function enviarMensagem(mensagem) {
             erro
         );
 
+        if (erro.status === 429) {
+            adicionarMensagem(
+                mensagemErroMYAcansada,
+                "error"
+            );
+        }
+
         adicionarMensagem(
-            
             "Não foi possível falar com a MYA.",
             "error"
         );
 
-        if (
-            erro.message &&
-            erro.message.includes(
-                "sessão expirou"
-            )
-        ) {
-
-            setTimeout(
-                () => {
-
-                    window.location.href =
-                        AUTH_PAGE;
-
-                },
-                1200
-            );
-
-        }
-
     } finally {
-
-    if (loading) {
-
-        if (typeof loading.pararAnimacao === "function") {
-            loading.pararAnimacao();
-        }
-
-        loading.remove();
-    }
-
-    controllerAtual = null;
-
-        enviandoMensagem =
-            false;
-
-        if (userInput) {
-
-            userInput.disabled =
-                false;
-
-            userInput.focus();
-
-        }
-
-        if (botaoEnviar) {
-
-            botaoEnviar.disabled =
-                false;
-
-        }
-
-    }
-
-}
-
-// ============================================================
-// ALTERAR VISUALIZAÇÃO
-// ============================================================
-
-const alterarModo = document.getElementById("alterarModo");
-
-function aplicarModoSalvo() {
-
-    const modo = localStorage.getItem("modoYofi");
-
-    if (modo === "claro") {
-        document.body.classList.add("modo-claro");
-    }
-
-}
-
-aplicarModoSalvo();
-
-
-alterarModo?.addEventListener("click", () => {
-
-    document.body.classList.toggle("modo-claro");
-
-    const modoClaro =
-        document.body.classList.contains("modo-claro");
-
-    localStorage.setItem(
-        "modoYofi",
-        modoClaro ? "claro" : "escuro"
-    );
-
-});
-
-
-// ============================================================
-// FORMULÁRIO DO CHAT
-// ============================================================
-
-if (chatForm) {
-
-    chatForm.addEventListener(
-        "submit",
-        evento => {
-
-            evento.preventDefault();
-
-
-            const mensagem =
-                userInput?.value.trim() ||
-                "";
-
-
-            if (!mensagem) {
-                return;
+        if (loading) {
+            if (typeof loading.pararAnimacao === "function") {
+                loading.pararAnimacao();
             }
 
-
-            enviarMensagem(
-                mensagem
-            );
-
+            loading.remove();
         }
-    );
 
+        if (loadingAtual === loading) {
+            loadingAtual = null;
+        }
+
+        if (sessaoDaRequisicao === sessaoMYA) {
+            controllerAtual = null;
+            enviandoMensagem = false;
+
+            if (inputDaRequisicao) {
+                inputDaRequisicao.disabled = false;
+
+                if (inputDaRequisicao.isConnected) {
+                    inputDaRequisicao.focus();
+                }
+            }
+
+            if (botaoEnviar) {
+                botaoEnviar.disabled = false;
+            }
+        }
+    }
 }
 
-
 // ============================================================
-// ENTER / SHIFT + ENTER
+// EVENTOS DA INTERFACE
 // ============================================================
 
-if (userInput) {
-
-    userInput.addEventListener(
-        "keydown",
-        evento => {
-
-            if (
-                evento.key === "Enter" &&
-                !evento.shiftKey
-            ) {
-
+function prepararEventosChat(signal) {
+    if (chatForm) {
+        chatForm.addEventListener(
+            "submit",
+            evento => {
                 evento.preventDefault();
 
+                const mensagem = userInput?.value.trim() || "";
 
-                if (chatForm) {
-
-                    chatForm.requestSubmit();
-
+                if (!mensagem) {
+                    return;
                 }
 
-            }
-
-        }
-    );
-
-}
-
-if (buttonUpload && imageInput) {
-
-    buttonUpload.addEventListener(
-        "click",
-        () => {
-            imageInput.click();
-        }
-    );
-
-    imageInput.addEventListener(
-        "change",
-        () => {
-
-            const arquivo =
-                imageInput.files?.[0];
-
-            if (!arquivo) {
-                return;
-            }
-
-            const tiposPermitidos = [
-                "image/png",
-                "image/jpeg",
-                "image/webp",
-                "image/gif"
-            ];
-
-            if (
-                !tiposPermitidos.includes(
-                    arquivo.type
-                )
-            ) {
-
-                alert(
-                    "Formato de imagem não permitido."
-                );
-
-                imageInput.value = "";
-                imagemSelecionada = null;
-
-                return;
-            }
-
-            const tamanhoMaximo =
-                5 * 1024 * 1024;
-
-            if (
-                arquivo.size >
-                tamanhoMaximo
-            ) {
-
-                alert(
-                    "A imagem deve ter no máximo 5 MB."
-                );
-
-                imageInput.value = "";
-                imagemSelecionada = null;
-
-                return;
-            }
-
-            imagemSelecionada =
-                arquivo;
-
-            imagePreviewName.textContent =
-                arquivo.name;
-
-            imagePreviewImg.src =
-                URL.createObjectURL(
-                    arquivo
-                );
-
-            imagePreview.classList.remove(
-                "hidden"
-            );
-
-            console.log(
-                "Imagem selecionada:",
-                arquivo.name
-            );
-        }
-    );
-}
-
-if (removeImageBtn) {
-
-    removeImageBtn.addEventListener(
-        "click",
-        () => {
-
-            imagemSelecionada = null;
-
-            if (imageInput) {
-                imageInput.value = "";
-            }
-
-            if (imagePreviewImg) {
-                URL.revokeObjectURL(
-                    imagePreviewImg.src
-                );
-
-                imagePreviewImg.src = "";
-            }
-
-            if (imagePreview) {
-                imagePreview.classList.add(
-                    "hidden"
-                );
-            }
-
-            if (imagePreviewName) {
-                imagePreviewName.textContent =
-                    "Imagem selecionada";
-            }
-        }
-    );
-}
-
-// ============================================================
-// CANCELAR REQUISIÇÃO EM ANDAMENTO
-// ============================================================
-
-window.addEventListener(
-    "beforeunload",
-    () => {
-
-        if (controllerAtual) {
-
-            controllerAtual.abort();
-
-        }
-
-    }
-);
-
-document.addEventListener("DOMContentLoaded",()=>{
-
-    const userInput=document.getElementById("userInput");
-    const chatForm=document.getElementById("chatForm");
-    const myaPage=document.getElementById("myaPage");
-    const promptList=document.querySelector(".prompt-list");
-
-    if(promptList){
-
-        const originalPrompts=Array.from(promptList.children);
-
-        originalPrompts.forEach(prompt=>promptList.appendChild(prompt.cloneNode(true)));
-        originalPrompts.forEach(prompt=>promptList.appendChild(prompt.cloneNode(true)));
-
-        let originalWidth=0;
-
-        const calculateWidth=()=>{
-            originalWidth=0;
-            const items=promptList.children;
-            for(let i=0;i<originalPrompts.length;i++)originalWidth+=items[i].offsetWidth;
-            originalWidth+=8*(originalPrompts.length-1);
-        };
-
-        calculateWidth();
-        window.addEventListener("resize",calculateWidth);
-        promptList.scrollLeft=originalWidth;
-
-        promptList.addEventListener("click",event=>{
-
-            const button=event.target.closest(".prompt-card,.finance-card-prompt");
-            if(!button)return;
-
-                const prompt=button.dataset.prompt;
-                if(!prompt||!userInput)return;
-
-                userInput.value=prompt;
-                userInput.focus();
-                userInput.setSelectionRange(userInput.value.length,userInput.value.length);
-
-        });
-
-        const scrollSpeed=0.5;
-        const animatePrompts=()=>{
-
-            promptList.scrollLeft+=scrollSpeed;
-
-            if(promptList.scrollLeft>=originalWidth*2)
-            promptList.scrollLeft-=originalWidth;
-
-            requestAnimationFrame(animatePrompts);
-
-        };
-
-        requestAnimationFrame(animatePrompts);
-
-        promptList.addEventListener("scroll",()=>{
-
-            if(!originalWidth)return;
-
-            if(promptList.scrollLeft<=0)
-            promptList.scrollLeft+=originalWidth;
-
-            if(promptList.scrollLeft>=originalWidth*2)
-            promptList.scrollLeft-=originalWidth;
-
-        });
-
+                enviarMensagem(mensagem);
+            },
+            { signal }
+        );
     }
 
-});
+    if (userInput) {
+        userInput.addEventListener(
+            "keydown",
+            evento => {
+                if (
+                    evento.key === "Enter" &&
+                    !evento.shiftKey
+                ) {
+                    evento.preventDefault();
+
+                    if (chatForm) {
+                        chatForm.requestSubmit();
+                    }
+                }
+            },
+            { signal }
+        );
+    }
+
+    if (buttonUpload && imageInput) {
+        buttonUpload.addEventListener(
+            "click",
+            () => {
+                imageInput.click();
+            },
+            { signal }
+        );
+
+        imageInput.addEventListener(
+            "change",
+            () => {
+                const arquivo = imageInput.files?.[0];
+
+                if (!arquivo) {
+                    return;
+                }
+
+                const tiposPermitidos = [
+                    "image/png",
+                    "image/jpeg",
+                    "image/webp",
+                    "image/gif"
+                ];
+
+                if (!tiposPermitidos.includes(arquivo.type)) {
+                    alert("Formato de imagem não permitido.");
+                    imageInput.value = "";
+                    imagemSelecionada = null;
+                    return;
+                }
+
+                const tamanhoMaximo = 5 * 1024 * 1024;
+
+                if (arquivo.size > tamanhoMaximo) {
+                    alert("A imagem deve ter no máximo 5 MB.");
+                    imageInput.value = "";
+                    imagemSelecionada = null;
+                    return;
+                }
+
+                if (urlImagemPreview) {
+                    URL.revokeObjectURL(urlImagemPreview);
+                }
+
+                imagemSelecionada = arquivo;
+                urlImagemPreview = URL.createObjectURL(arquivo);
+
+                if (imagePreviewName) {
+                    imagePreviewName.textContent = arquivo.name;
+                }
+
+                if (imagePreviewImg) {
+                    imagePreviewImg.src = urlImagemPreview;
+                }
+
+                if (imagePreview) {
+                    imagePreview.classList.remove("hidden");
+                }
+
+                console.log(
+                    "Imagem selecionada:",
+                    arquivo.name
+                );
+            },
+            { signal }
+        );
+    }
+
+    if (removeImageBtn) {
+        removeImageBtn.addEventListener(
+            "click",
+            () => {
+                imagemSelecionada = null;
+
+                if (imageInput) {
+                    imageInput.value = "";
+                }
+
+                if (urlImagemPreview) {
+                    URL.revokeObjectURL(urlImagemPreview);
+                    urlImagemPreview = null;
+                }
+
+                if (imagePreviewImg) {
+                    imagePreviewImg.src = "";
+                }
+
+                if (imagePreview) {
+                    imagePreview.classList.add("hidden");
+                }
+
+                if (imagePreviewName) {
+                    imagePreviewName.textContent =
+                        "Imagem selecionada";
+                }
+            },
+            { signal }
+        );
+    }
+}
 
 // ============================================================
-// INICIALIZAÇÃO
+// PROMPTS E CARROSSEL
 // ============================================================
 
-async function iniciarMYA() {
+function inicializarPrompts(signal) {
+    const promptList = myaPage?.querySelector(".prompt-list");
 
-    atualizarEstadoMenu();
-
-    const autenticado = await verificarLogin();
-
-    if (!autenticado) {
+    if (!promptList) {
         return;
     }
 
-    await carregarDashboardAnterior();
-    await carregarDashboardAtual();
+    const originalPrompts = Array.from(promptList.children);
+
+    if (!originalPrompts.length) {
+        return;
+    }
+
+    originalPrompts.forEach(prompt => {
+        promptList.appendChild(prompt.cloneNode(true));
+    });
+
+    originalPrompts.forEach(prompt => {
+        promptList.appendChild(prompt.cloneNode(true));
+    });
+
+    let originalWidth = 0;
+
+    const calculateWidth = () => {
+        originalWidth = 0;
+
+        const items = promptList.children;
+
+        for (let i = 0; i < originalPrompts.length; i++) {
+            originalWidth += items[i].offsetWidth;
+        }
+
+        originalWidth += 8 * (originalPrompts.length - 1);
+    };
+
+    calculateWidth();
+    promptList.scrollLeft = originalWidth;
+
+    window.addEventListener(
+        "resize",
+        calculateWidth,
+        { signal }
+    );
+
+    promptList.addEventListener(
+        "click",
+        evento => {
+            const button = evento.target.closest(
+                ".prompt-card, .finance-card-prompt"
+            );
+
+            if (!button) {
+                return;
+            }
+
+            const prompt = button.dataset.prompt;
+
+            if (!prompt || !userInput) {
+                return;
+            }
+
+            userInput.value = prompt;
+            userInput.focus();
+            userInput.setSelectionRange(
+                userInput.value.length,
+                userInput.value.length
+            );
+        },
+        { signal }
+    );
+
+    const scrollSpeed = 0.5;
+
+    const animatePrompts = () => {
+        if (signal.aborted || !promptList.isConnected) {
+            animationFrameMYA = null;
+            return;
+        }
+
+        promptList.scrollLeft += scrollSpeed;
+
+        if (
+            originalWidth > 0 &&
+            promptList.scrollLeft >= originalWidth * 2
+        ) {
+            promptList.scrollLeft -= originalWidth;
+        }
+
+        animationFrameMYA =
+            window.requestAnimationFrame(animatePrompts);
+    };
+
+    animationFrameMYA =
+        window.requestAnimationFrame(animatePrompts);
+
+    promptList.addEventListener(
+        "scroll",
+        () => {
+            if (!originalWidth) {
+                return;
+            }
+
+            if (promptList.scrollLeft <= 0) {
+                promptList.scrollLeft += originalWidth;
+            }
+
+            if (promptList.scrollLeft >= originalWidth * 2) {
+                promptList.scrollLeft -= originalWidth;
+            }
+        },
+        { signal }
+    );
+}
+
+// ============================================================
+// INICIALIZAÇÃO PÚBLICA
+// ============================================================
+
+export async function iniciarMYA() {
+    const pagina = document.getElementById("myaPage");
+
+    if (!pagina) {
+        console.warn(
+            'Não foi possível inicializar a MYA: elemento "#myaPage" não encontrado.'
+        );
+        return;
+    }
+
+    // Chamadas repetidas para a mesma instância não duplicam listeners.
+    if (
+        paginaInicializada === pagina &&
+        eventosMYA &&
+        !eventosMYA.signal.aborted
+    ) {
+        return;
+    }
+
+    if (paginaInicializada) {
+        limparInicializacaoMYA();
+    } else {
+        sessaoMYA++;
+    }
+
+    paginaInicializada = pagina;
+
+    // Os elementos são capturados novamente a cada instância da página.
+    chatContainer = pagina.querySelector("#chatContainer");
+    chatForm = pagina.querySelector("#chatForm");
+    userInput = pagina.querySelector("#userInput");
+    buttonUpload = pagina.querySelector(".buttonUpload");
+    imageInput = pagina.querySelector("#imageInput");
+    imagePreview = pagina.querySelector("#imagePreview");
+    imagePreviewImg = pagina.querySelector("#imagePreviewImg");
+    imagePreviewName = pagina.querySelector("#imagePreviewName");
+    removeImageBtn = pagina.querySelector("#removeImageBtn");
+    imageAudio = pagina.querySelector("#imageAudio");
+    buttonAudio = pagina.querySelector("#buttonAudo");
+
+    imagemSelecionada = null;
+    enviandoMensagem = false;
+    dadosFinanceirosAnteriores = criarDadosFinanceirosVazios();
+    dadosFinanceirosAtuais = criarDadosFinanceirosVazios();
+
+    eventosMYA = new AbortController();
+    const { signal } = eventosMYA;
+    const sessaoDaPagina = sessaoMYA;
+
+    observarRemocaoMYA(pagina);
+
+    window.addEventListener(
+        "pagehide",
+        () => {
+            if (paginaInicializada === pagina) {
+                limparInicializacaoMYA();
+            }
+        },
+        {
+            once: true,
+            signal
+        }
+    );
+
+    prepararEventosChat(signal);
+    inicializarReconhecimentoVoz(signal);
+    inicializarPrompts(signal);
 
     if (userInput) {
         userInput.focus();
     }
 
+    try {
+        const contexto = await carregarContextoFinanceiroMYA();
+
+        // Não permite que uma resposta antiga altere uma nova instância da MYA.
+        if (
+            sessaoDaPagina === sessaoMYA &&
+            paginaInicializada === pagina &&
+            pagina.isConnected
+        ) {
+            dadosFinanceirosAnteriores = contexto.mes_anterior;
+            dadosFinanceirosAtuais = contexto.mes_atual;
+        }
+    } catch (erro) {
+        console.error(
+            "Erro ao carregar o contexto financeiro da MYA:",
+            erro
+        );
+    }
 }
 
-
-
+// Compatibilidade temporária: o dashboard atual importa o módulo sem chamar
+// iniciarMYA(). Na próxima etapa, ele passará a chamar o export a cada entrada.
 iniciarMYA();
+
