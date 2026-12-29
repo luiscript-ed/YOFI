@@ -1,4 +1,3 @@
-from datetime import datetime
 import psycopg2
 import os
 
@@ -9,27 +8,27 @@ def criar_notificacao(usuario_id, titulo, mensagem):
         os.getenv("DATABASE_URL")
     )
 
-    cursor = conn.cursor()
+    try:
+        with conn.cursor() as cursor:
+            cursor.execute(
+                """
+                INSERT INTO notificacoes
+                (usuario_id, titulo, mensagem, data)
 
-    data = datetime.now().strftime("%d/%m/%Y %H:%M")
+                VALUES (%s, %s, %s, NOW())
+                """,
+                (
+                    usuario_id,
+                    titulo,
+                    mensagem
+                )
+            )
 
-    cursor.execute(
-        """
-        INSERT INTO notificacoes
-        (usuario_id, titulo, mensagem, data)
+        conn.commit()
 
-        VALUES (%s, %s, %s, %s)
-        """,
-        (
-            usuario_id,
-            titulo,
-            mensagem,
-            data
-        )
-    )
+    except Exception:
+        conn.rollback()
+        raise
 
-    conn.commit()
-
-    cursor.close()
-    conn.close()
-    
+    finally:
+        conn.close()

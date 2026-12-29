@@ -1,0 +1,1171 @@
+/* Título */
+.title {
+    text-align: center;
+    color: #9333EA;
+    font-size: 2.5em;
+    font-weight: bold;
+    margin-bottom: 20px;
+    margin-top: 60px;
+}
+
+/* Container do Chat */
+.chat-container {
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+    margin-top: 20vw;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    align-content: center;
+    border-radius: 100px;
+}
+
+.containerMya {
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: auto; /* Centraliza horizontal e verticalmente quando o pai usa flex */
+}
+
+/* Animação de rotação */
+@keyframes girarBorda {
+    0% {
+        transform: rotate(10deg);
+    }
+    20% {
+        transform: rotate(70deg);
+    } 
+    40% {
+        transform: rotate(120deg);
+    }
+    60% {
+        transform: rotate(170deg);
+    }
+    80% {
+        transform: rotate(220deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Container que segura o efeito */
+.wrapper-gemini {
+    position: relative;
+    padding: 3px; /* Define a espessura da borda animada */
+    border-radius: 35px; /* Garante cantos arredondados */
+    overflow: hidden; /* Esconde o excesso da div que vai girar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 700px;
+}
+
+/* Pseudo-elemento com a animação roxa */
+.wrapper-gemini::before {
+    content: '';
+    position: absolute;
+    top: -150%;
+    left: -150%;
+    width: 400%;
+    height: 400%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0%,
+        #7333ea 25%, /* Roxo principal */
+        #8e63f8 50%, /* Roxo claro brilhante */
+        #390979 75%, /* Roxo escuro */
+        transparent 100%
+    );
+    animation: girarBorda 5s linear infinite;
+    z-index: 1;
+}
+
+/* Fundo interno para o conteúdo não ser coberto pela animação */
+.wrapper-gemini > * {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    background: #15151d; /* Cor de fundo do seu card */
+    border: none;
+    border-radius: 999px; /* Um pouco menor que o pai para encaixar perfeitamente */
+}
+
+/* Animação de rotação */
+@keyframes girarBorda {
+    0% {
+        transform: rotate(0deg);
+    }
+    40% {
+        transform: rotate(100deg);
+    }
+    80% {
+        transform: rotate(200deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Bolhas de mensagem */
+.message-bubble {
+    color: rgb(246, 223, 255);
+    padding: 10px 15px;
+    border-radius: 12px;
+    margin: 5px 0;
+    max-width: 70%;
+    word-wrap: break-word;
+}
+
+.user-message {
+    background: linear-gradient(135deg, #a84ee0c5, #881cec);
+    align-self: flex-end;
+    text-align: right;
+    max-width: 65%;
+}
+
+.bot-message {
+    background-color: #f9f0ff00;
+    align-self: flex-start;
+    text-align: left;
+    max-width: 100%;
+}
+
+.error-message {
+    background-color: #ff8686a6;
+    color: #e30000;
+    align-self: center;
+    text-align: center;
+    font-size: 0.9em;
+    max-width: 65%;
+}
+
+/* Formulário de Input */
+.chat-form {
+    width: 100%;
+    max-width: 700px;
+    height: 56px;
+
+    display: flex;
+    align-items: center;
+
+    background-color: white;
+    border-radius: 999px;
+
+    padding: 5px;
+    overflow: hidden;
+}
+
+/* Campo branco */
+.input-text {
+    flex: 1;
+
+    height: 100%;
+    padding: 12px 18px;
+
+    border: none;
+    border-radius: 999px;
+
+    background-color: transparent;
+
+    font-size: 1em;
+    outline: none;
+}
+
+.input-text:focus {
+    border: none;
+    outline: none;
+}
+
+/* Botão redondo */
+
+.buttonMya, .buttonUpload {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    margin-left: 8px;
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--purple);
+    color: white;
+
+    border: none;
+    border-radius: 50%;
+
+    padding: 0;
+
+    font-size: 1em;
+    cursor: pointer;
+
+    transition: background 0.2s, transform 0.2s;
+}
+
+.buttonMya p {
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.buttonUpload img {
+    width: 60%;
+    height: 60%;
+}
+
+.buttonAudio img {
+    width: 60%;
+    height: 60%;
+}
+
+.mya-loading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mya-loading-logo {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.mya-loading-text {
+    display: inline-block;
+}
+
+.buttonAudio {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    margin-left: 8px;
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #2b005239; 
+    color: white;
+
+    border: none;
+    border-radius: 50%;
+
+    padding: 0;
+
+    font-size: 1em;
+    cursor: pointer;
+
+    transition: background 0.2s, transform 0.2s;
+}
+.buttonMya:hover {
+    background-color: var(--purple-light);
+    transform: scale(1.1);
+}
+
+.image-preview {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.image-preview.hidden {
+    display: none;
+}
+
+.image-preview-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 8px 10px;
+    background: linear-gradient(135deg, #f2e3ff, #5f23f8);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.image-preview-content img {
+    width: 46px;
+    height: 46px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.image-preview-info {
+    min-width: 0;
+    max-width: 220px;
+}
+
+.image-preview-info span {
+    display: block;
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.remove-image-btn {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+    flex-shrink: 0;
+}
+
+.remove-image-btn:hover {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+}
+
+@media (max-width: 600px) {
+    .image-preview-content {
+        width: 100%;
+    }
+
+    .image-preview-info {
+        max-width: none;
+        flex: 1;
+    }
+}
+
+/* =========================================================
+CONTEÚDO
+========================================================= */
+
+.main-content {
+width: min(1250px, 100%);
+
+margin: 0 auto;
+
+padding: 42px 32px 60px;
+
+}
+
+.page-header {
+margin-bottom: 30px;
+}
+
+.page-eyebrow {
+display: inline-block;
+
+margin-bottom: 8px;
+
+color: var(--purple-light);
+
+font-size: 11px;
+font-weight: 800;
+
+letter-spacing: 1.8px;
+
+}
+
+.page-header h1 {
+margin-bottom: 8px;
+
+font-size: clamp(30px, 4vw, 42px);
+
+line-height: 1.1;
+
+}
+
+.page-header p {
+color: var(--text-secondary);
+
+font-size: 14px;
+
+}
+
+/* =========================================================
+SEÇÕES
+========================================================= */
+
+.budget-form-section,
+.budgets-section {
+background: var(--bg-card);
+
+border: 1px solid var(--border);
+
+border-radius: var(--radius);
+
+padding: 24px;
+
+margin-bottom: 24px;
+
+
+}
+
+.section-header {
+margin-bottom: 22px;
+}
+
+.section-header h2 {
+margin-bottom: 5px;
+
+font-size: 19px;
+
+}
+
+.section-header p {
+color: var(--text-secondary);
+
+
+font-size: 13px;
+
+}
+
+/* =========================================================
+FORMULÁRIO
+========================================================= */
+
+.budget-form {
+display: grid;
+
+
+grid-template-columns:
+    minmax(180px, 1.5fr)
+    minmax(150px, 1fr)
+    minmax(150px, 1fr)
+    minmax(120px, 0.7fr);
+
+gap: 16px;
+
+
+}
+
+.form-group {
+display: flex;
+flex-direction: column;
+
+
+gap: 8px;
+
+
+}
+
+.form-group label {
+color: var(--text-secondary);
+
+
+font-size: 12px;
+font-weight: 600;
+
+
+}
+
+.form-group input,
+.form-group select {
+width: 100%;
+
+height: 46px;
+
+border: 1px solid var(--border);
+border-radius: 11px;
+background: #101017;
+
+color: var(--text-primary);
+padding: 0 13px;
+font-family: inherit;
+
+outline: none;
+
+transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+
+}
+
+.form-group input:focus,
+.form-group select:focus {
+border-color: var(--purple);
+
+box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+}
+
+.money-input {
+position: relative;
+}
+
+.money-input span {
+position: absolute;
+
+
+left: 13px;
+top: 50%;
+
+transform: translateY(-50%);
+
+color: var(--text-muted);
+
+font-size: 13px;
+
+
+}
+
+.money-input input {
+padding-left: 38px;
+}
+
+.form-actions {
+grid-column: 1 / -1;
+
+
+display: flex;
+
+gap: 10px;
+
+margin-top: 4px;
+
+
+}
+
+.primary-btn,
+.secondary-btn {
+height: 44px;
+
+padding: 0 20px;
+
+border-radius: 11px;
+
+border: none;
+
+font-family: inherit;
+
+font-weight: 700;
+
+cursor: pointer;
+
+transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.primary-btn {
+background: var(--purple);
+
+
+color: white;
+
+
+}
+
+.secondary-btn {
+background: #23232b;
+
+color: var(--text-primary);
+
+border: 1px solid var(--border);
+
+
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+transform: translateY(-1px);
+}
+
+.primary-btn:disabled {
+opacity: 0.6;
+
+cursor: wait;
+
+
+}
+
+.hidden {
+display: none !important;
+}
+
+.form-message {
+min-height: 20px;
+
+
+margin-top: 14px;
+
+font-size: 13px;
+
+
+}
+
+.form-message.success {
+color: var(--success);
+}
+
+.form-message.error {
+color: #f87171;
+}
+
+#userInput {
+    animation: cursorRoxo 2s infinite ease-in-out;
+}
+
+@keyframes cursorRoxo {
+    0% {
+        caret-color: #ce97ff;
+    }
+
+    50% {
+        caret-color: #a84ee0;
+    }
+
+    100% {
+        caret-color: #240046;
+    }
+}
+
+/* =========================================================
+RESUMO
+========================================================= */
+
+.budget-summary {
+display: grid;
+
+grid-template-columns: repeat(4, 1fr);
+
+gap: 16px;
+
+margin-bottom: 24px;
+
+
+}
+
+.summary-card {
+background: var(--bg-card);
+
+
+border: 1px solid var(--border);
+
+border-radius: var(--radius);
+
+padding: 20px;
+
+
+}
+
+.summary-card span {
+display: block;
+
+
+margin-bottom: 8px;
+
+color: var(--text-secondary);
+
+font-size: 12px;
+
+
+}
+
+.summary-card strong {
+font-size: 23px;
+}
+
+
+
+/* =========================================================
+RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 1050px) {
+
+.budget-form {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.budget-summary {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+}
+
+@media (max-width: 800px) {
+
+.sidebar {
+    transform: translateX(-100%);
+}
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+.app {
+    margin-left: 0;
+}
+
+.app.sidebar-closed {
+    margin-left: 0;
+}
+
+.main-content {
+    padding: 30px 20px 50px;
+}
+
+.budgets-grid {
+    grid-template-columns: 1fr;
+}
+
+    .containerMya {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .finance-cards {
+        gap: 9px;
+    }
+
+    .finance-card {
+        padding: 14px;
+    }
+
+    .finance-card-icon {
+        width: 34px;
+        height: 34px;
+
+        margin-bottom: 10px;
+
+        font-size: 16px;
+    }
+
+    .finance-card h3 {
+        font-size: 13px;
+    }
+
+    .finance-card p {
+        font-size: 10px;
+    }
+
+    .finance-card-prompt {
+        font-size: 10px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+.topbar {
+    padding: 0 14px;
+}
+
+.topbar-logo {
+    font-size: 22px;
+}
+
+.main-content {
+    padding: 25px 14px 40px;
+}
+
+.budget-form-section,
+.budgets-section {
+    padding: 18px;
+}
+
+.budget-form {
+    grid-template-columns: 1fr;
+}
+
+.budget-summary {
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+}
+
+.summary-card {
+    padding: 15px;
+}
+
+.summary-card strong {
+    font-size: 18px;
+}
+
+.form-actions {
+    flex-direction: column;
+}
+
+.primary-btn,
+.secondary-btn {
+    width: 100%;
+}
+
+.notification-panel {
+    right: -5px;
+}
+
+    .containerMya {
+        padding: 25px 10px 35px;
+    }
+
+    .containerMya .title {
+        font-size: 32px;
+    }
+
+    .mya-subtitle {
+        font-size: 12px;
+
+        max-width: 90%;
+    }
+
+    .finance-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .finance-card {
+        padding: 11px;
+        border-radius: 14px;
+    }
+
+    .finance-card-icon {
+        width: 30px;
+        height: 30px;
+
+        border-radius: 9px;
+
+        font-size: 14px;
+    }
+
+    .finance-card h3 {
+        font-size: 11px;
+    }
+
+    .finance-card p {
+        font-size: 9px;
+        line-height: 1.4;
+    }
+
+    .finance-card-prompt {
+        font-size: 9px;
+    }
+
+}
+
+@media (max-width: 410px) {
+
+.budget-summary {
+    grid-template-columns: 1fr;
+}
+    .containerMya {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    .finance-card {
+        padding: 8px;
+    }
+
+    .finance-card h3 {
+        font-size: 10px;
+    }
+
+    .finance-card p {
+        font-size: 8px;
+    }
+
+    .finance-card-prompt {
+        font-size: 8px;
+    }
+}
+
+/* =========================================================
+   MYA - NOVA INTERFACE
+   ========================================================= */
+
+/* Subtítulo */
+
+.mya-subtitle {
+    margin-bottom: 24px;
+
+    text-align: center;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    max-width: 650px;
+}
+
+
+/* =========================================================
+   PROMPTS PRONTOS
+   ========================================================= */
+
+.mya-suggestions {
+    width: 100%;
+    margin-bottom: 18px;
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    border: 30%;
+}
+  .mya-suggestions::-webkit-scrollbar {
+    display: none;
+  }
+
+.prompt-list {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 8px;
+
+    flex-wrap: nowrap;
+
+    overflow-x: auto;
+
+    padding: 4px 2px 8px;
+
+    scrollbar-width: none;
+
+    /* IMPORTANTE */
+    scroll-behavior: auto;
+}
+
+.prompt-list::-webkit-scrollbar {
+    display: none;
+}
+
+.prompt-card {
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    min-height: 36px;
+
+    padding: 7px 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 999px;
+
+    background: var(--bg-card);
+
+    color: var(--text-secondary);
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.prompt-card span:first-child {
+    font-size: 13px;
+}
+
+.prompt-card:hover {
+    background: rgba(139, 92, 246, 0.13);
+    border-color: var(--purple);
+
+    color: var(--text-primary);
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   CHAT
+   ========================================================= */
+
+.chat-container {
+    width: 100%;
+    max-width: 850px;
+
+    min-height: 0;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    justify-content: flex-start;
+
+    border-radius: 30px;
+}
+
+
+/* =========================================================
+   INPUT
+   ========================================================= */
+
+.wrapper-gemini {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 0 auto;
+
+    padding: 3px;
+
+    border-radius: 999px;
+}
+
+.wrapper-gemini > * {
+    width: 100%;
+}
+
+
+/* =========================================================
+   CARDS FINANCEIROS
+   ========================================================= */
+
+.finance-cards {
+    width: 100%;
+    max-width: 1000px;
+
+    margin-top: 22px;
+
+    display: grid;
+
+    /*
+       Sempre 3 colunas.
+       Mesmo em telas menores elas continuam lado a lado.
+    */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+.finance-card {
+    min-width: 0;
+
+    padding: 19px;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.finance-card:hover {
+    transform: translateY(-3px);
+
+    border-color: rgba(139, 92, 246, 0.55);
+
+    background: var(--bg-card-hover);
+}
+
+
+/* Ícone */
+
+.finance-card-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 13px;
+
+    border-radius: 12px;
+
+    background: rgba(139, 92, 246, 0.13);
+
+    font-size: 19px;
+}
+
+
+/* Título */
+
+.finance-card h3 {
+    margin-bottom: 8px;
+
+    color: var(--text-primary);
+
+    font-size: 15px;
+    font-weight: 700;
+
+    line-height: 1.3;
+}
+
+
+/* Descrição */
+
+.finance-card p {
+    margin-bottom: 16px;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+
+    line-height: 1.55;
+}
+
+
+/* Botão */
+
+.finance-card-prompt {
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--purple-light);
+
+    font-family: inherit;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.finance-card-prompt:hover {
+    color: var(--text-primary);
+
+    transform: translateX(2px);
+}
+
+
+/* =========================================================
+   ESCONDER TELA INICIAL DEPOIS DA PRIMEIRA MENSAGEM
+   ========================================================= */
+
+.containerMya.mya-started .mya-suggestions,
+.containerMya.mya-started .finance-cards {
+    display: none;
+}
+
+/* Botão de envio: estado visual sem mensagem */
+.buttonMya:disabled { opacity: 0.45; cursor: not-allowed; }
+.buttonMya:not(:disabled) { opacity: 1; cursor: pointer; transition: opacity 0.2s ease, background 0.2s ease; }

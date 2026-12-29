@@ -1,0 +1,692 @@
+/* =========================================================
+CONTEÚDO PRINCIPAL
+========================================================= */
+
+.main-content {
+width: min(1400px, calc(100% - 48px));
+margin: 0 auto;
+padding: 34px 0 50px;
+}
+
+/* =========================================================
+RESPONSIVIDADE - TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+:root {
+--sidebar-width: 240px;
+}
+
+.sidebar {
+width: var(--sidebar-width);
+}
+
+.app {
+margin-left: var(--sidebar-width);
+}
+
+.topbar {
+padding: 0 20px;
+}
+
+.main-content {
+width: min(100% - 32px, 1000px);
+}
+
+.notification-panel {
+width: 320px;
+}
+}
+
+/* =========================================================
+CALENDÁRIO / AGENDA
+========================================================= */
+
+.calendar-section {
+    width: 100%;
+    background: #101014;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================================
+CABEÇALHO DO CALENDÁRIO
+========================================================= */
+
+.calendar-header {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-input);
+}
+
+.calendar-month-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.calendar-month-info h2 {
+    color: var(--text-primary);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.calendar-month-info span {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.calendar-nav-btn {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.calendar-nav-btn:hover {
+    background: #1b1b21;
+    color: var(--text-primary);
+}
+
+.calendar-nav-btn:first-child {
+    left: 20px;
+}
+
+.calendar-nav-btn:last-child {
+    right: 20px;
+}
+
+
+/* =========================================================
+DIAS DA SEMANA
+========================================================= */
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+}
+
+.calendar-weekdays div {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    border-right: 1px solid var(--bg-card);
+}
+
+.calendar-weekdays div:last-child {
+    border-right: none;
+}
+
+
+/* =========================================================
+GRADE DO CALENDÁRIO
+========================================================= */
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-auto-rows: 125px;
+}
+
+
+/* =========================================================
+CÉLULA DO DIA
+========================================================= */
+
+.calendar-day {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+
+    min-width: 0;
+    padding: 10px;
+    border-right: 1px solid var(--bg-card);
+    border-bottom: 1px solid var(--bg-card);
+    background: var(--bg-card-hover);
+    transition: background 0.2s ease;
+
+
+    scrollbar-width: none; 
+    -ms-overflow-style: none;
+}
+
+.calendar-day::-webkit-scrollbar {
+  display: none;
+}
+
+.calendar-day:hover {
+    background: var(--caledario);
+}
+
+.calendar-day:nth-child(7n) {
+    border-right: none;
+}
+
+.calendar-day-number {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 7px;
+    border-radius: 50%;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.calendar-day.today .calendar-day-number {
+    background: var(--purple);
+    color: #fff;
+}
+
+
+/* =========================================================
+DIAS FORA DO MÊS
+========================================================= */
+
+.calendar-day.other-month {
+    background: var(--otherMonth);
+}
+
+.calendar-day.other-month .calendar-day-number {
+    color: var(--text-muted);
+}
+
+
+/* =========================================================
+LISTA DE TRANSAÇÕES
+========================================================= */
+
+.calendar-events {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.calendar-events::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+
+/* =========================================================
+TAG DA TRANSAÇÃO
+========================================================= */
+
+.calendar-event {
+    width: 100%;
+    min-height: 28px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border: none;
+    border-radius: 7px;
+    color: #fff;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    overflow: hidden;
+    transition:
+        transform 0.15s ease,
+        filter 0.15s ease;
+}
+
+.calendar-event:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.12);
+}
+
+.calendar-event-icon {
+    flex-shrink: 0;
+    font-size: 12px;
+}
+
+.calendar-event-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+CORES DOS TIPOS
+========================================================= */
+
+.calendar-event.ganho {
+    background: rgba(52, 211, 153, 0.78);
+    color: #07150f;
+}
+
+.calendar-event.gasto {
+    background: rgba(248, 113, 113, 0.82);
+    color: #210909;
+}
+
+.calendar-event.custo {
+    background: rgba(251, 146, 60, 0.88);
+    color: #211006;
+}
+
+.calendar-event.reservada {
+    background: rgba(139, 92, 246, 0.82);
+    color: #fff;
+}
+
+
+/* =========================================================
+MAIS TRANSAÇÕES
+========================================================= */
+
+.calendar-more {
+    margin-top: 2px;
+    padding: 3px 5px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.calendar-more:hover {
+    color: var(--purple-light);
+}
+
+
+/* =========================================================
+POPUP DE TRANSAÇÃO
+========================================================= */
+
+.transaction-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: var(--bg-main);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 5000;
+}
+
+.transaction-modal-content {
+    position: relative;
+    width: min(500px, 100%);
+    background: #18181d;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 26px;
+    box-shadow: 0 30px 100px rgba(0, 0, 0, 0.55);
+    animation: transactionModalIn 0.2s ease;
+}
+
+@keyframes transactionModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.transaction-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 25px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.transaction-modal-close:hover {
+    background: #25252c;
+    color: var(--text-primary);
+}
+
+
+/* =========================================================
+CABEÇALHO DO POPUP
+========================================================= */
+
+.transaction-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-right: 35px;
+    margin-bottom: 25px;
+}
+
+.transaction-modal-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: rgba(139, 92, 246, 0.15);
+    color: var(--purple-light);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.transaction-modal-header h3 {
+    color: var(--text-primary);
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.transaction-modal-header span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+
+/* =========================================================
+DETALHES
+========================================================= */
+
+.transaction-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.transaction-detail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.transaction-detail:last-child {
+    border-bottom: none;
+}
+
+.transaction-detail span {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.transaction-detail strong {
+    color: var(--text-primary);
+    font-size: 14px;
+    text-align: right;
+}
+
+
+/* =========================================================
+RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .calendar-days {
+        grid-auto-rows: 105px;
+    }
+
+    .calendar-day {
+        padding: 7px;
+    }
+
+    .calendar-event {
+        padding: 4px 6px;
+        font-size: 10px;
+    }
+
+    .calendar-event-icon {
+        font-size: 11px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .calendar-section {
+        border-radius: 14px;
+    }
+
+    .calendar-header {
+        height: 65px;
+    }
+
+    .calendar-month-info h2 {
+        font-size: 18px;
+    }
+
+    .calendar-weekdays div {
+        font-size: 9px;
+    }
+
+    .calendar-days {
+        grid-auto-rows: 85px;
+    }
+
+    .calendar-day {
+        padding: 5px;
+    }
+
+    .calendar-day-number {
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+    }
+
+    .calendar-event {
+        min-height: 24px;
+        justify-content: center;
+        padding: 3px;
+    }
+
+    .calendar-event-text {
+        display: none;
+    }
+
+    .calendar-event-icon {
+        font-size: 13px;
+    }
+
+    .transaction-modal-content {
+        padding: 22px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .calendar-header {
+        height: 58px;
+    }
+
+    .calendar-month-info h2 {
+        font-size: 16px;
+    }
+
+    .calendar-month-info span {
+        font-size: 12px;
+    }
+
+    .calendar-nav-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 25px;
+    }
+
+    .calendar-nav-btn:first-child {
+        left: 8px;
+    }
+
+    .calendar-nav-btn:last-child {
+        right: 8px;
+    }
+
+    .calendar-days {
+        grid-auto-rows: 72px;
+    }
+
+    .calendar-day {
+        padding: 4px;
+    }
+
+    .calendar-day-number {
+        width: 22px;
+        height: 22px;
+        font-size: 10px;
+    }
+}
+
+/* =========================================================
+RESPONSIVIDADE - MOBILE
+========================================================= */
+
+@media (max-width: 800px) {
+
+.sidebar {
+transform: translateX(-100%);
+box-shadow:
+20px 0 50px rgba(0, 0, 0, 0.4);
+}
+
+.sidebar.open {
+transform: translateX(0);
+}
+
+.app {
+margin-left: 0;
+width: 100%;
+}
+
+.topbar {
+grid-template-columns:
+auto
+1fr
+auto;
+gap: 10px;
+padding: 0 14px;
+}
+
+.menu-btn {
+display: block;
+}
+
+.topbar-logo {
+justify-self: center;
+font-size: 22px;
+}
+
+.month-info {
+min-width: 110px;
+}
+
+.main-content {
+width: calc(100% - 24px);
+padding-top: 82px;
+}
+}
+
+/* =========================================================
+MOBILE PEQUENO
+========================================================= */
+
+@media (max-width: 480px) {
+
+.topbar {
+height: 64px;
+}
+
+.topbar-logo {
+font-size: 20px;
+}
+
+.notification-btn {
+width: 38px;
+height: 38px;
+}
+
+.main-content {
+width: calc(100% - 18px);
+padding-top: 78px;
+}
+
+.notification-panel {
+position: fixed;
+top: 64px;
+left: 9px;
+right: 9px;
+width: auto;
+max-height: 70vh;
+}
+
+.sidebar {
+width: min(290px, 88vw);
+}
+}
+
+/* =========================================================
+RESUMO DO MÊS
+========================================================= */
+
+.month-summary {
+display: grid;
+grid-template-columns:
+repeat(3, minmax(0, 1fr));
+gap: 18px;
+margin-bottom: 28px;
+}
+/* Ajustes de tema do calendário */
+.calendar-day:hover { background: var(--bg-card); }
+.calendar-day.other-month { background: var(--bg-main); }
+body.modo-claro .calendar-day:hover { background: var(--bg-card-hover); }
+body.modo-claro .calendar-day.other-month { background: var(--bg-main); }
+body.modo-claro .calendar-day.other-month .calendar-day-number { color: var(--text-muted); }
+body.modo-claro .calendar-day { border-color: var(--border); }

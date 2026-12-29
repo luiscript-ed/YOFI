@@ -1,0 +1,727 @@
+/* =========================================================
+   CONTEÚDO
+   ========================================================= */
+
+.main-content {
+    width: min(1250px, 100%);
+
+    margin: 0 auto;
+
+    padding: 42px 32px 60px;
+}
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-eyebrow {
+    display: inline-block;
+
+    margin-bottom: 8px;
+
+    color: var(--purple-light);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.8px;
+}
+
+.page-header h1 {
+    margin-bottom: 8px;
+
+    font-size: clamp(30px, 4vw, 42px);
+
+    line-height: 1.1;
+}
+
+.page-header p {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   FORMULÁRIO
+   ========================================================= */
+
+.goal-form-section {
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    padding: 24px;
+
+    margin-bottom: 24px;
+}
+
+.section-header {
+    margin-bottom: 22px;
+}
+
+.section-header h2 {
+    margin-bottom: 5px;
+
+    font-size: 19px;
+}
+
+.section-header p {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+}
+
+.goal-form {
+    display: grid;
+
+    grid-template-columns:
+        1.5fr
+        1fr
+        1fr
+        1fr
+        1fr;
+
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.form-group label {
+    color: var(--text-secondary);
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+
+    height: 46px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 11px;
+
+    background: var(--bg-input);
+
+    color: var(--text-primary);
+
+    padding: 0 13px;
+
+    font-family: inherit;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--purple);
+
+    box-shadow:
+        0 0 0 3px var(--purple-light);
+}
+
+.form-group input[type="date"] {
+    color-scheme: dark;
+}
+
+.money-input {
+    position: relative;
+}
+
+.money-input span {
+    position: absolute;
+
+    left: 13px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+}
+
+.money-input input {
+    padding-left: 38px;
+}
+
+.form-actions {
+    grid-column: 1 / -1;
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 4px;
+}
+
+.primary-btn,
+.secondary-btn {
+    height: 44px;
+
+    padding: 0 20px;
+
+    border-radius: 11px;
+
+    font-family: inherit;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.primary-btn {
+    border: none;
+
+    background: var(--purple);
+
+    color: white;
+}
+
+.secondary-btn {
+    border: 1px solid var(--border);
+
+    background: var(--bg-input);
+
+    color: var(--text-primary);
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+    transform: translateY(-1px);
+}
+
+.primary-btn:disabled {
+    opacity: 0.6;
+
+    cursor: wait;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.form-message {
+    min-height: 20px;
+
+    margin-top: 14px;
+
+    font-size: 13px;
+}
+
+.form-message.success {
+    color: var(--success);
+}
+
+.form-message.error {
+    color: #f87171;
+}
+
+
+/* =========================================================
+   RESUMO
+   ========================================================= */
+
+.goal-summary {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 16px;
+
+    margin-bottom: 24px;
+}
+
+.summary-card {
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    padding: 20px;
+}
+
+.summary-card span {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+}
+
+.summary-card strong {
+    font-size: 23px;
+}
+
+
+/* =========================================================
+   OBJETIVOS
+   ========================================================= */
+
+.goals-section {
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    padding: 24px;
+}
+
+.goals-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+.goal-card {
+    position: relative;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--bg-card) 0%,
+            var(--bg-card-hover) 60%,
+            var(--bg-card) 100%
+        );
+
+    border: 1px solid var(--border);
+
+    border-radius: 17px;
+
+    padding: 21px;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.goal-card:hover {
+    transform: translateY(-3px);
+
+    border-color: var(--border);
+}
+
+.goal-card.inactive {
+    opacity: 0.55;
+}
+
+.goal-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 150px;
+    height: 150px;
+
+    right: -55px;
+    top: -65px;
+
+    border-radius: 50%;
+
+    background: rgba(var(--purple-rgb), 0.10);
+
+    pointer-events: none;
+}
+
+.goal-header {
+    position: relative;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 14px;
+
+    z-index: 1;
+
+    margin-bottom: 18px;
+}
+
+.goal-title {
+    min-width: 0;
+}
+
+.goal-title h3 {
+    margin-bottom: 5px;
+
+    font-size: 17px;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+.goal-title span {
+    color: var(--text-muted);
+
+    font-size: 11px;
+}
+
+.goal-status {
+    padding: 5px 9px;
+
+    border-radius: 999px;
+
+    background: rgba(74, 222, 128, 0.1);
+
+    color: var(--success);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.goal-card.inactive .goal-status {
+    background: var(--text-primary);
+
+    color: #f87171;
+}
+
+.goal-values {
+    position: relative;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    z-index: 1;
+}
+
+.goal-value span {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--text-muted);
+
+    font-size: 10px;
+}
+
+.goal-value strong {
+    font-size: 15px;
+}
+
+.goal-progress {
+    position: relative;
+
+    margin-top: 18px;
+
+    z-index: 1;
+}
+
+.goal-progress-bar {
+    width: 100%;
+
+    height: 9px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background: var(--bg-input);
+}
+
+.goal-progress-fill {
+    width: 0%;
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--purple),
+            var(--purple-light)
+        );
+
+    transition: width 0.5s ease;
+}
+
+.goal-progress-label {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 8px;
+
+    color: var(--text-muted);
+
+    font-size: 10px;
+}
+
+.goal-deadline {
+    position: relative;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding-top: 14px;
+
+    margin-top: 16px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    z-index: 1;
+}
+
+.goal-deadline span {
+    color: var(--text-muted);
+
+    font-size: 10px;
+}
+
+.goal-deadline strong {
+    color: var(--text-secondary);
+
+    font-size: 11px;
+}
+
+.goal-actions {
+    position: relative;
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 8px;
+
+    margin-top: 17px;
+
+    z-index: 2;
+}
+
+.goal-action {
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+
+    background: var(--bg-card);
+
+    color: var(--text-secondary);
+
+    padding: 7px 11px;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.goal-action:hover {
+    background: var(--bg-card-hover);
+
+    color: var(--text-primary);
+}
+
+.goal-action.toggle:hover {
+    color: var(--purple-light);
+
+    border-color: rgba(139, 92, 246, 0.3);
+}
+
+.goal-action.delete:hover {
+    color: #f87171;
+
+    border-color: rgba(248, 113, 113, 0.3);
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+
+    padding: 50px 20px;
+
+    text-align: center;
+
+    color: var(--text-muted);
+
+    border: 1px dashed var(--border);
+
+    border-radius: 14px;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 1150px) {
+
+    .goal-form {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .form-group-wide {
+        grid-column: 1 / -1;
+    }
+
+}
+
+@media (max-width: 1000px) {
+
+    .goals-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .goal-summary {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .app {
+        margin-left: 0;
+    }
+
+    .app.sidebar-closed {
+        margin-left: 0;
+    }
+
+    .main-content {
+        padding:
+            30px
+            20px
+            50px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .goal-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group-wide {
+        grid-column: auto;
+    }
+
+    .goal-summary {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .topbar {
+        padding: 0 14px;
+    }
+
+    .topbar-logo {
+        font-size: 22px;
+    }
+
+    .main-content {
+        padding:
+            25px
+            14px
+            40px;
+    }
+
+    .goal-form-section,
+    .goals-section {
+        padding: 18px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        width: 100%;
+    }
+
+    .goal-values {
+        flex-direction: column;
+    }
+
+    .goal-deadline {
+        flex-direction: column;
+    }
+
+    .notification-panel {
+        right: -5px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .goal-card {
+        padding: 17px;
+    }
+
+    .goal-header {
+        flex-direction: column;
+    }
+
+    .goal-actions {
+        justify-content: stretch;
+    }
+
+    .goal-action {
+        flex: 1;
+    }
+
+}

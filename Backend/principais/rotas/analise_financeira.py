@@ -1,8 +1,18 @@
 import psycopg2
 import os
+import json
+
+from fastapi import (
+    Request,
+    APIRouter,
+    HTTPException,
+    Form,
+    File,
+    UploadFile
+)
+
 from principais.rotas.mya import perguntar_mya
-from principais.schemas.mya import PerguntaMYA
-from fastapi import Request, APIRouter
+from principais.utils.autenticacao import obter_usuario_autenticado
 
 from principais.utils.autenticacao import obter_usuario_autenticado
 
@@ -336,12 +346,34 @@ async def analise(
 
 @router.post("/mya")
 async def conversar_mya(
-    dados: PerguntaMYA,
-    request: Request
+    request: Request,
+    pergunta: str = Form(...),
+    contexto_financeiro: str = Form("{}"),
+    imagem: UploadFile | None = File(None)
     ):
 
     usuario_id = obter_usuario_autenticado(request)
-    resposta = await perguntar_mya(dados.pergunta)
+
+    try:
+
+        contexto = json.loads(contexto_financeiro)
+
+        if not isinstance(contexto, dict):
+            raise ValueError
+
+    except (json.JSONDecodeError, ValueError):
+
+        raise HTTPException(
+            status_code=400,
+            detail="Contexto financeiro inválido."
+        )
+
+    resposta = await perguntar_mya(
+        pergunta=pergunta,
+        usuario_id=usuario_id,
+        contexto_financeiro=contexto,
+        imagem=imagem
+    )
 
     return {
         "resposta": resposta

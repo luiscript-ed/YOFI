@@ -1,0 +1,535 @@
+/* =========================================================
+   FORMULÁRIO
+   ========================================================= */
+
+.display {
+    display: none;
+}
+
+.display-on {
+    display: block;
+}
+
+.movimentacao-container {
+    width: 90%;
+    max-width: 700px;
+    margin: 0 auto;
+    padding-top: 80px;
+}
+
+.movimentacao-header {
+    margin-bottom: 40px;
+}
+
+.movimentacao-header h1 {
+    font-size: 34px;
+
+    color: #a855f7;
+
+    margin-bottom: 8px;
+}
+
+.movimentacao-header p {
+    font-size: 16px;
+
+    color: #94a3b8;
+}
+
+.movimentacao-form {
+    width: 100%;
+}
+
+.campo {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-bottom: 28px;
+}
+
+.campo label {
+    font-size: 15px;
+
+    font-weight: bold;
+
+    color: var(--text-primary);
+}
+
+.opcional {
+    font-size: 12px;
+
+    font-weight: normal;
+
+    color: #64748b;
+
+    margin-left: 5px;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+
+    padding: 14px 0;
+
+    background: transparent;
+
+    border: none;
+
+    border-bottom: 1px solid var(--border);
+
+    outline: none;
+
+    color: var(--text-primary);
+
+    font-size: 17px;
+
+    transition: 0.2s;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-bottom-color: #8b5cf6;
+}
+
+.campo input::placeholder {
+    color: #64748b;
+}
+
+.campo select {
+    cursor: pointer;
+}
+
+.campo select option {
+    background: var(--bg-main);
+    color: var(--text-primary);
+}
+
+
+/* =========================================================
+   VALOR
+   ========================================================= */
+
+.valor-campo {
+    margin-bottom: 35px;
+}
+
+.valor-input {
+    display: flex;
+
+    align-items: center;
+
+    border-bottom: 2px solid #8b5cf6;
+}
+
+.valor-input span {
+    font-size: 25px;
+
+    font-weight: bold;
+
+    color: #a855f7;
+
+    margin-right: 10px;
+}
+
+.valor-input input {
+    border: none;
+
+    padding: 5px 0;
+
+    font-size: 32px;
+
+    font-weight: bold;
+
+    color: var(--text-primary);
+}
+
+.valor-input input:focus {
+    border: none;
+}
+
+
+/* =========================================================
+   ORIGEM / DESTINO
+   ========================================================= */
+
+.movimentacao-origem-destino {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+}
+
+.movimentacao-origem-destino .campo {
+    margin-bottom: 28px;
+}
+
+
+/* =========================================================
+   BOTÃO
+   ========================================================= */
+
+.botao-salvar {
+    width: 100%;
+
+    padding: 15px;
+
+    margin-top: 10px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #c084fc
+        );
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.botao-salvar:hover {
+    transform: translateY(-2px);
+}
+
+.botao-salvar:active {
+    transform: scale(0.98);
+}
+
+.botao-salvar:disabled {
+    opacity: 0.6;
+
+    cursor: wait;
+
+    transform: none;
+}
+
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+
+.categoria-footer {
+    position: relative;
+
+  
+    margin-top: 2%;
+    left: 0;
+
+    width: 100%;
+
+    background: var(--bg-main);
+
+    border-top: 1px solid var(--border);
+
+    padding: 12px 20px;
+
+    z-index: 1000;
+}
+
+.categoria-container {
+    width: 100%;
+
+    max-width: 700px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, 1fr);
+
+    gap: 20px;
+    margin-bottom: -20%;
+}
+
+.categoria-btn {
+    background: transparent;
+
+    border: none;
+
+    border-radius: 8px;
+
+    padding: 12px;
+
+    color: #94a3b8;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 4px;
+}
+
+.categoria-btn:hover {
+    background: rgba(139, 92, 246, 0.08);
+
+    color: var(--text-primary);
+}
+
+.categoria-btn.ativo {
+    background: rgba(139, 92, 246, 0.15);
+
+    color: #c084fc;
+}
+
+.categoria-titulo {
+    font-size: 16px;
+
+    font-weight: bold;
+}
+
+.categoria-descricao {
+    font-size: 11px;
+
+    color: #64748b;
+}
+
+.categoria-btn.ativo .categoria-descricao {
+    color: #a78bfa;
+}
+
+/* =========================================================
+   RECORRÊNCIAS / CUSTOS
+   ========================================================= */
+
+.recorrencia-box {
+    margin: 5px 0 28px;
+    padding: 18px;
+    background: rgba(139, 92, 246, 0.06);
+    border: 1px solid #3b2a5c;
+    border-radius: 12px;
+}
+
+.recorrencia-header {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 18px;
+}
+
+.recorrencia-header strong {
+    color: var(--text-primary);
+    font-size: 15px;
+}
+
+.recorrencia-header span {
+    color: #716e79;
+    font-size: 12px;
+}
+
+.datas-recorrencia {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.datas-recorrencia .campo {
+    margin-bottom: 0;
+}
+
+.datas-recorrencia .campo label {
+    font-size: 12px;
+    color: #a8a5b0;
+}
+
+.datas-recorrencia .campo input {
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   CAMPOS DE DATA
+   ========================================================= */
+
+#dataAnualCusto .campo,
+#datasMensaisCusto .campo {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .datas-recorrencia {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .datas-recorrencia {
+        grid-template-columns: 1fr;
+    }
+
+    .recorrencia-box {
+        padding: 14px;
+    }
+
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    :root {
+        --sidebar-width: 240px;
+    }
+
+    .sidebar {
+        width: var(--sidebar-width);
+    }
+
+    .app {
+        margin-left: var(--sidebar-width);
+    }
+
+    .topbar {
+        padding: 0 20px;
+    }
+
+    .notification-panel {
+        width: 320px;
+    }
+}
+
+
+@media (max-width: 800px) {
+
+    .sidebar {
+        transform: translateX(-100%);
+
+        box-shadow:
+            20px 0 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .app {
+        margin-left: 0;
+    }
+
+    .app.sidebar-closed {
+        margin-left: 0;
+    }
+
+    .topbar {
+        gap: 10px;
+
+        padding: 0 14px;
+    }
+
+    .menu-btn {
+        display: flex;
+    }
+
+    .topbar-logo {
+        font-size: 22px;
+    }
+
+    .movimentacao-container {
+        padding-top: 50px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .movimentacao-container {
+        width: 90%;
+    }
+
+    .movimentacao-header h1 {
+        font-size: 28px;
+    }
+
+    .movimentacao-origem-destino {
+        grid-template-columns: 1fr;
+
+        gap: 0;
+    }
+
+    .categoria-footer {
+        padding: 8px;
+    }
+
+    .categoria-container {
+        gap: 4px;
+    }
+
+    .categoria-btn {
+        padding: 10px 5px;
+    }
+
+    .categoria-titulo {
+        font-size: 14px;
+    }
+
+    .categoria-descricao {
+        font-size: 9px;
+    }
+
+    .valor-input input {
+        font-size: 28px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .topbar {
+        height: 64px;
+    }
+
+    .topbar-logo {
+        font-size: 20px;
+    }
+
+    .notification-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .notification-panel {
+        position: fixed;
+
+        top: 64px;
+        left: 9px;
+        right: 9px;
+
+        width: auto;
+
+        max-height: 70vh;
+    }
+
+    .sidebar {
+        width: min(290px, 88vw);
+    }
+}

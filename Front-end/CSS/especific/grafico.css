@@ -1,0 +1,21 @@
+/* =========================================================
+CONTEÚDO PRINCIPAL
+========================================================= */
+
+.main-content {
+width: min(1400px, calc(100% - 48px));
+margin: 0 auto;
+padding: 34px 0 50px;
+}
+
+/* =========================================================
+RESUMO DO MÊS
+========================================================= */
+
+.month-summary {
+display: grid;
+grid-template-columns:
+repeat(3, minmax(0, 1fr));
+gap: 18px;
+margin-bottom: 28px;
+}
